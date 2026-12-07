@@ -1,5 +1,14 @@
 # Pack Organizer changelog
 
+## 0.1.5 — Full backups and easier item management
+- Added full-app JSON backup and restore, including the gear library, all backpacks, item quantities, per-backpack types, categories and settings.
+- Changed the dark interface from green-tinted charcoal to neutral black/grey.
+- Added drag-and-drop item movement between categories and relative placement inside a category.
+- Added touch-friendly category selection and up/down item ordering controls.
+- Made the Heaviest items section collapsible.
+- Added an Add to action on every gear-list item to choose a destination backpack.
+- Improved mobile spacing, navigation, statistics layout, item controls, dialogs and gear-list actions.
+
 ## 0.1.4 — Backpack-specific item controls
 - Item type can be overridden independently in each backpack; gear-library types remain unchanged.
 - Added per-item quantities and separate base, consumable, worn, pack and skin-out weights.
