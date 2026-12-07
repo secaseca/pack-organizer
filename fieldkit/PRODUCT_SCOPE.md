@@ -1,35 +1,25 @@
 # Pack Organizer — product scope
 
-## Workflow
-1. Maintain one reusable gear library.
-2. Create multiple independent backpacks.
-3. Add gear from a category search or use **Add to** on the gear page to select a backpack; gear-page additions go to Uncategorized.
-4. Adding an item already in a backpack merges duplicates, increments total quantity and moves the item to the searched category.
-5. Change an item's type and quantity independently per backpack.
-6. Move and reorder items between categories using drag-and-drop.
-7. Rename, collapse, add, remove and reorder backpack-specific categories.
-8. Mark items optional to keep them visible while excluding them from weight totals.
-9. Use packing mode to tick packed items; only packed checkboxes are editable in that mode, and clicking anywhere on an item row toggles its checkbox.
-10. Review base, consumable, worn, pack and skin-out weights; set a base-weight goal and inspect the seven heaviest items.
-11. Export/import the gear library, individual backpacks or complete app data as JSON; full backups also support clipboard copy and pasted JSON restore.
+## Normal backpack mode
+- Maintain a reusable gear list and multiple independent backpacks.
+- Add gear from category search or the gear page; gear-page additions go to Uncategorized.
+- Existing gear additions increment quantity and move the row to the searched category.
+- One plain-text item-name summary opens the row's options.
+- On mobile, a separate small subline shows `opt`, `C`, `W` and quantity as applicable.
+- Item options include type, optional status, quantity and item ordering; category movement uses drag-and-drop.
 
-## Item labels and packing mode
-- Item names are plain clickable text that open item options.
-- Mobile status labels use full wording, including “optional” and “worn”.
-- Packing rows are static and separate type, quantity and weight into distinct columns.
-- Packing mode removes item editing controls and drag handles; the packed checkbox is the only editable item control.
-
-## Interface
-- Backpack contents use a compact table-like layout.
-- On narrow screens, row actions are grouped into a per-item menu while quantity and weight remain visible.
-- Alerts, confirmations and rename prompts use in-app dialogs.
+## Packing mode
+- Uses a separate static row structure with columns for checkbox, item name, type, quantity and weight.
+- Only the packed checkbox is editable.
+- Tapping anywhere in the row toggles the packed checkbox.
+- Item-name options, category editing and drag handles are absent while packing.
+- Column placement is explicitly defined for desktop, tablet and narrow mobile widths.
 
 ## Data model
 - Gear: id, name, weight in grams, default type (`base`, `worn`, `consumable`), notes.
 - Backpack: id, name, categories, baseGoal, collapsedCategories, items.
 - Backpack item: gearId, category, quantity, backpack-specific type, optional, packed.
-- A full backup contains the reusable gear library and every backpack.
-- Data is stored locally in the browser. No account, sync, API or server.
+- Data is stored locally in browser `localStorage`; full backup contains the gear library and every backpack.
 
-## Excluded from this version
-Trip planner, storage zones/kits, refill/restock, stock depletion, consumable deductions, AI, photo scanning, evacuation presets, archive and marketing/onboarding flows.
+## Excluded
+Trip planner, storage zones/kits, refill/restock, stock depletion, AI, photo scanning, evacuation presets and archive workflows.
