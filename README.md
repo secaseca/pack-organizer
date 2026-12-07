@@ -9,9 +9,9 @@ Open the app at [`fieldkit/index.html`](fieldkit/index.html). The app uses brows
 - Create multiple independent backpacks. Add items inside categories or use **Add to** on the gear page to choose a backpack; gear-page additions go to Uncategorized.
 - Search suggestions identify items already in the current backpack. Adding an existing item merges duplicates, increases its quantity and moves it to the searched category.
 - Set an item's type and quantity independently inside each backpack.
-- Packing checkboxes remain visible but are disabled outside packing mode.
-- Click an item name to open its options. On mobile, optional/type/quantity indicators appear beside the name when space allows; long names move optional/type indicators below the name and show quantity beside the weight.
-- Category movement uses drag-and-drop.
+- Click an item name to open its options; the name is plain clickable text rather than a button-shaped control.
+- On mobile, optional and type statuses use full labels. For long names they appear below the name, while quantity sits before the weight.
+- Packing mode shows static item details and permits changes only through packed checkboxes. Tapping anywhere on an item row toggles its checkbox.
 - Review base, consumable, worn, pack and skin-out weights, set a base-weight goal, and inspect the seven heaviest items.
 - Export/import the gear list, individual backpacks or a complete **full backup**. Full backups can be copied to the clipboard and restored from pasted JSON.
 
