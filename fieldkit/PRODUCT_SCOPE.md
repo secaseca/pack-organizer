@@ -14,14 +14,15 @@
 11. Export/import the gear library, individual backpacks or complete app data as JSON; full backups also support clipboard copy and pasted JSON restore.
 
 ## Mobile item actions
-- Quantity, type, optional status and ordering live in a compact item popover.
-- The popover is positioned within the viewport; only one item popover can be open at a time.
-- A single-line status shows the active type, quantity and optional state.
-- Category selection is not exposed as an item control; use drag-and-drop to move items between categories.
+- Clicking the item name opens its options popover.
+- The one-line summary shows optional/type/quantity when space permits.
+- For long item names, optional/type indicators move to a smaller line below the name and quantity appears immediately before the weight.
+- Only one item popover can be open at a time; it is positioned inside the viewport.
+- Category movement uses drag-and-drop; there is no category selector in the item options.
 
 ## Interface
 - Backpack contents use a compact table-like layout.
-- On narrow screens, row actions are grouped into a per-item menu while quantity and weight remain visible.
+- On narrow screens, quantity and weight remain visible in each item row.
 - Alerts, confirmations and rename prompts use in-app dialogs.
 
 ## Data model
