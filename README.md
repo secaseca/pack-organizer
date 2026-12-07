@@ -5,16 +5,17 @@ A small, local-first backpack planner adapted from FieldKit.
 Open the app at [`fieldkit/index.html`](fieldkit/index.html). The app uses browser `localStorage`; it does not have accounts, cloud sync or a backend.
 
 ## Workflow
-- Maintain one reusable gear list with default item types, weights and notes.
-- Create multiple independent backpacks; add gear from a search field at the end of each category, or create a new gear-list entry when there is no match.
-- Set an item's type separately inside each backpack (base, consumable or worn) and adjust its quantity without changing the reusable gear record.
-- Rename, collapse, add, delete and drag to reorder backpack-specific categories.
+- Maintain one reusable gear list with default types, weights and notes.
+- Create multiple independent backpacks. Add items inside categories or use **Add to** on the gear page to choose a backpack.
+- Set an item's type and quantity independently inside each backpack.
+- Drag items between categories and into a specific position within a category. On touch screens, use the category selector and up/down controls.
+- Rename, collapse, add, delete and drag to reorder categories.
 - Mark items optional to keep them visible while excluding them from weight totals.
 - Use packing mode to tick packed items.
-- Review base, consumable, worn, pack (base + consumable) and skin-out (pack + worn) weights, set a base-weight goal, and inspect the seven heaviest items.
-- Export the gear list and each backpack as separate JSON files from **Backups**.
+- Review base, consumable, worn, pack and skin-out weights, set a base-weight goal, and inspect the seven heaviest items.
+- Export the gear list, individual backpacks or a **full backup** containing all app data from **Backups**.
 
-To restore everything on another browser/device, import the gear-list JSON first, then import each backpack JSON. Backpack files refer to gear by ID, so importing a backpack without its matching gear list is blocked. Backpack exports preserve quantities, backpack-specific item types, base-weight goals and collapsed categories.
+A full backup restores the gear list and all backpacks together, replacing the data currently stored in that browser. Individual backpack files require their matching gear list to be imported first.
 
 ## Hosting
 This is a static site. Enable GitHub Pages for the `main` branch with the repository root as the source; the root `index.html` redirects to the app.
