@@ -2,11 +2,116 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#141916"><meta name="application-version" content="0.1.4">
+<meta name="theme-color" content="#080808"><meta name="application-version" content="0.1.5">
 <title>Pack Organizer</title><link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e5e9e4;background:#141916;font-synthesis:none;--bg:#141916;--card:#1d2520;--surface:#242e28;--line:#344139;--muted:#a0aaa1;--text:#e5e9e4;--accent:#8eb99a;--accent-strong:#355e43;--soft:#26372c;--yellow:#e4bd53}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}header{position:sticky;top:0;z-index:5;background:#141916ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.shell{max-width:980px;margin:auto;padding:0 20px}.top{height:64px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:750;font-size:19px;letter-spacing:-.4px}.save{font-size:12px;color:var(--muted)}nav{display:flex;gap:8px;padding:0 0 12px}.tab{border:0;background:transparent;color:var(--muted);padding:9px 14px;border-radius:10px;font-size:14px}.tab.active{background:#355e43;color:#fff}.main{padding-top:26px;padding-bottom:70px}h1{font-size:31px;letter-spacing:-1.1px;margin:0}h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:0}.sub{color:var(--muted);font-size:13px;margin:5px 0 0}.heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--text)}.btn.primary{background:#426c4d;border-color:#426c4d;color:white}.btn.soft{background:#26372c;border-color:#3a5140;color:#b9d5bf}.btn.danger{color:#e59a91}.btn.small{padding:7px 10px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:13px}.row{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row-main{flex:1;min-width:0}.row-main b{display:block;font-size:14px;font-weight:600}.row-main small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.weight{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.actions{display:flex;gap:5px;align-items:center}.iconbtn{border:0;background:transparent;color:var(--muted);font-size:17px;padding:7px}.gear-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gear-option{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;text-align:left;min-width:0}.gear-option:hover{border-color:#72977b}.gear-option b{display:block;font-size:13px}.gear-option small{color:var(--muted);font-size:11px}.chip{font-size:10px;color:#b9d5bf;background:var(--soft);border-radius:50px;padding:4px 7px}.totals{display:flex;gap:18px;flex-wrap:wrap;margin:15px 0;color:var(--muted);font-size:12px}.totals strong{color:var(--text);font-size:15px;display:block}.category{margin-top:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.category-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}.category-title{border:0;background:transparent;padding:5px 0;color:var(--text);font-size:14px;font-weight:700;text-align:left;flex:1}.collapse-btn{border:0;background:transparent;color:var(--muted);padding:5px 8px;font-size:13px}.empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:600;color:var(--muted)}.field input,.field select,.field textarea,.search,.inlineform input,.goal-row input,.inline-add input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#151d18;color:var(--text);min-height:40px}.field textarea{min-height:75px;resize:vertical}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none!important}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:15px}.toolbar .search{max-width:300px}.switch{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.switch input,.optional input{accent-color:var(--accent);width:18px;height:18px}.back{background:none;border:0;color:var(--accent);padding:0 0 18px;font-size:13px}.stats-layout{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center}.donut{width:170px;height:170px;position:relative}.donut svg{transform:rotate(-90deg);width:100%;height:100%}.donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.donut-center strong{font-size:23px;letter-spacing:-1px}.donut-center small{color:var(--muted);font-size:11px}.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:13px}.legend-row{display:flex;align-items:center;gap:7px;font-size:11px}.legend-row small{color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%}.optional{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}.packing input{width:19px;height:19px;accent-color:var(--accent)}.note{font-size:12px;color:var(--muted);margin:7px 0 0}.empty-state{text-align:center;padding:35px 10px;color:var(--muted);font-size:13px}.inlineform{display:flex;gap:8px}.inlineform input{flex:1;min-width:0}.weight-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:12px 0}.metric{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}.metric strong{display:block;font-size:15px;white-space:nowrap;letter-spacing:-.3px}.metric small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.goal-row{display:flex;align-items:center;gap:9px;margin:12px 0;font-size:12px;color:var(--muted)}.goal-row label{white-space:nowrap}.goal-row input{width:105px;min-height:34px;padding:6px 8px}.goal-row span{font-size:11px}.top-heaviest{border-top:1px solid var(--line);margin-top:17px;padding-top:13px}.top-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.top-item{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:12px;border-bottom:1px solid #2c3730}.top-item:last-child{border-bottom:0}.top-item b{font-weight:550;flex:1}.top-item small{color:var(--muted)}.type-controls{display:flex;gap:3px}.type-icon{width:25px;height:25px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);font-size:11px;font-weight:500;padding:0}.type-icon.selected{font-weight:900;color:#d7f0dc;background:#2c4934;border-color:#5f8c69}.qty-input{width:52px;min-height:29px;height:29px;border:1px solid var(--line);border-radius:7px;background:#151d18;color:var(--text);padding:3px 5px;text-align:center;font-size:12px}.inline-add{position:relative;padding:9px 0 3px}.inline-add input{min-height:37px;font-size:12px}.suggestions{position:relative;z-index:2;display:grid;gap:4px;padding-top:5px}.suggestion{width:100%;border:1px solid var(--line);border-radius:8px;background:#28352d;color:var(--text);padding:8px 10px;text-align:left;font-size:12px}.suggestion small{display:block;color:var(--muted);margin-top:2px}.manage-list{display:grid;gap:7px;margin:13px 0}.manage-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--surface)}.manage-item.dragging{opacity:.45}.drag-handle{cursor:grab;color:var(--muted);font-size:16px}.manage-item b{flex:1;font-size:13px}.manage-item button{border:0;background:transparent;color:var(--muted);padding:5px 7px}.dialog-panel{width:min(440px,calc(100vw - 28px));max-height:85vh;overflow:auto;margin:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:17px}.dialog-panel .heading{align-items:center;margin-bottom:12px}dialog{border:0;padding:0;background:transparent;color:var(--text);max-width:calc(100vw - 20px)}dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.row.pack-row{gap:7px}.row.pack-row .row-main{min-width:75px}.pack-note{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.section-collapse{display:none}@media(max-width:700px){.shell{padding:0 15px}.main{padding-top:20px}.heading{align-items:flex-start}h1{font-size:27px}.stats-layout{grid-template-columns:112px 1fr;gap:12px}.donut{width:108px;height:108px}.donut-center strong{font-size:17px}.weight-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric strong{font-size:13px}.panel{padding:13px}.row.pack-row{gap:5px}.pack-row .weight{font-size:10px}.type-icon{width:23px;height:23px}.qty-input{width:43px}.optional{font-size:10px}.actions .btn{padding:7px 9px}.field-row{grid-template-columns:1fr 1fr}.gear-grid{grid-template-columns:1fr}.goal-row{flex-wrap:wrap}.goal-row span{width:100%}}
+:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f0f0f0;background:#080808;font-synthesis:none;--bg:#080808;--card:#111111;--surface:#191919;--line:#303030;--muted:#a0a0a0;--text:#f0f0f0;--accent:#dedede;--accent-strong:#454545;--soft:#252525;--yellow:#d2d2d2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}header{position:sticky;top:0;z-index:5;background:#080808ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.shell{max-width:980px;margin:auto;padding:0 20px}.top{height:64px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:750;font-size:19px;letter-spacing:-.4px}.save{font-size:12px;color:var(--muted)}nav{display:flex;gap:8px;padding:0 0 12px}.tab{border:0;background:transparent;color:var(--muted);padding:9px 14px;border-radius:10px;font-size:14px}.tab.active{background:#303030;color:#fff}.main{padding-top:26px;padding-bottom:70px}h1{font-size:31px;letter-spacing:-1.1px;margin:0}h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:0}.sub{color:var(--muted);font-size:13px;margin:5px 0 0}.heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--text)}.btn.primary{background:#383838;border-color:#383838;color:white}.btn.soft{background:#252525;border-color:#454545;color:#e0e0e0}.btn.danger{color:#e59a91}.btn.small{padding:7px 10px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:13px}.row{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row-main{flex:1;min-width:0}.row-main b{display:block;font-size:14px;font-weight:600}.row-main small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.weight{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.actions{display:flex;gap:5px;align-items:center}.iconbtn{border:0;background:transparent;color:var(--muted);font-size:17px;padding:7px}.gear-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gear-option{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;text-align:left;min-width:0}.gear-option:hover{border-color:#777777}.gear-option b{display:block;font-size:13px}.gear-option small{color:var(--muted);font-size:11px}.chip{font-size:10px;color:#e0e0e0;background:var(--soft);border-radius:50px;padding:4px 7px}.totals{display:flex;gap:18px;flex-wrap:wrap;margin:15px 0;color:var(--muted);font-size:12px}.totals strong{color:var(--text);font-size:15px;display:block}.category{margin-top:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.category-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}.category-title{border:0;background:transparent;padding:5px 0;color:var(--text);font-size:14px;font-weight:700;text-align:left;flex:1}.collapse-btn{border:0;background:transparent;color:var(--muted);padding:5px 8px;font-size:13px}.empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:600;color:var(--muted)}.field input,.field select,.field textarea,.search,.inlineform input,.goal-row input,.inline-add input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#080808;color:var(--text);min-height:40px}.field textarea{min-height:75px;resize:vertical}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none!important}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:15px}.toolbar .search{max-width:300px}.switch{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.switch input,.optional input{accent-color:var(--accent);width:18px;height:18px}.back{background:none;border:0;color:var(--accent);padding:0 0 18px;font-size:13px}.stats-layout{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center}.donut{width:170px;height:170px;position:relative}.donut svg{transform:rotate(-90deg);width:100%;height:100%}.donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.donut-center strong{font-size:23px;letter-spacing:-1px}.donut-center small{color:var(--muted);font-size:11px}.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:13px}.legend-row{display:flex;align-items:center;gap:7px;font-size:11px}.legend-row small{color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%}.optional{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}.packing input{width:19px;height:19px;accent-color:var(--accent)}.note{font-size:12px;color:var(--muted);margin:7px 0 0}.empty-state{text-align:center;padding:35px 10px;color:var(--muted);font-size:13px}.inlineform{display:flex;gap:8px}.inlineform input{flex:1;min-width:0}.weight-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:12px 0}.metric{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}.metric strong{display:block;font-size:15px;white-space:nowrap;letter-spacing:-.3px}.metric small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.goal-row{display:flex;align-items:center;gap:9px;margin:12px 0;font-size:12px;color:var(--muted)}.goal-row label{white-space:nowrap}.goal-row input{width:105px;min-height:34px;padding:6px 8px}.goal-row span{font-size:11px}.top-heaviest{border-top:1px solid var(--line);margin-top:17px;padding-top:13px}.top-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.top-item{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:12px;border-bottom:1px solid #303030}.top-item:last-child{border-bottom:0}.top-item b{font-weight:550;flex:1}.top-item small{color:var(--muted)}.type-controls{display:flex;gap:3px}.type-icon{width:25px;height:25px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);font-size:11px;font-weight:500;padding:0}.type-icon.selected{font-weight:900;color:#eeeeee;background:#373737;border-color:#747474}.qty-input{width:52px;min-height:29px;height:29px;border:1px solid var(--line);border-radius:7px;background:#080808;color:var(--text);padding:3px 5px;text-align:center;font-size:12px}.inline-add{position:relative;padding:9px 0 3px}.inline-add input{min-height:37px;font-size:12px}.suggestions{position:relative;z-index:2;display:grid;gap:4px;padding-top:5px}.suggestion{width:100%;border:1px solid var(--line);border-radius:8px;background:#272727;color:var(--text);padding:8px 10px;text-align:left;font-size:12px}.suggestion small{display:block;color:var(--muted);margin-top:2px}.manage-list{display:grid;gap:7px;margin:13px 0}.manage-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--surface)}.manage-item.dragging{opacity:.45}.drag-handle{cursor:grab;color:var(--muted);font-size:16px}.manage-item b{flex:1;font-size:13px}.manage-item button{border:0;background:transparent;color:var(--muted);padding:5px 7px}.dialog-panel{width:min(440px,calc(100vw - 28px));max-height:85vh;overflow:auto;margin:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:17px}.dialog-panel .heading{align-items:center;margin-bottom:12px}dialog{border:0;padding:0;background:transparent;color:var(--text);max-width:calc(100vw - 20px)}dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.row.pack-row{gap:7px}.row.pack-row .row-main{min-width:75px}.pack-note{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.section-collapse{display:none}@media(max-width:700px){.shell{padding:0 15px}.main{padding-top:20px}.heading{align-items:flex-start}h1{font-size:27px}.stats-layout{grid-template-columns:112px 1fr;gap:12px}.donut{width:108px;height:108px}.donut-center strong{font-size:17px}.weight-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric strong{font-size:13px}.panel{padding:13px}.row.pack-row{gap:5px}.pack-row .weight{font-size:10px}.type-icon{width:23px;height:23px}.qty-input{width:43px}.optional{font-size:10px}.actions .btn{padding:7px 9px}.field-row{grid-template-columns:1fr 1fr}.gear-grid{grid-template-columns:1fr}.goal-row{flex-wrap:wrap}.goal-row span{width:100%}}
+
+/* Neutral black theme */
+:root{--bg:#080808;--card:#111;--surface:#191919;--line:#303030;--muted:#a0a0a0;--text:#f1f1f1;--accent:#dedede;--accent-strong:#444;--soft:#252525}
+body{background:#080808;color:#f1f1f1}
+header{background:#080808ed;border-color:#292929}
+.tab.active{background:#303030;color:#fff}
+.btn.primary{background:#383838;border-color:#555;color:#fff}
+.btn.soft{background:#242424;border-color:#444;color:#eee}
+.type-icon.selected{color:#fff;background:#363636;border-color:#777}
+.chip{color:#eee;background:#303030}
+.back{color:#ddd}
+.type-icon{color:#aaa}
+.suggestion{background:#252525}
+.metric{background:#181818;border-color:#303030}
+.drop-target{outline:2px solid #bbb;outline-offset:-2px;background:#202020}
+.pack-row.drop-before{box-shadow:inset 0 2px #eee}
+.pack-row.drop-after{box-shadow:inset 0 -2px #eee}
+.pack-row.dragging{opacity:.35}
+.item-drag-handle{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;color:#888;cursor:grab;user-select:none;touch-action:none;font-size:17px}
+.mobile-item-controls{display:none}
+.move-category{min-width:0;max-width:155px;border:1px solid var(--line);border-radius:7px;background:#171717;color:var(--text);padding:5px 7px;font-size:11px;min-height:30px}
+.reorder-controls{display:inline-flex;gap:3px}
+.reorder-controls button{border:1px solid var(--line);background:#191919;color:#ddd;border-radius:6px;min-width:30px;min-height:30px;padding:2px 6px}
+.top-heaviest{border-top:1px solid var(--line);margin-top:17px;padding-top:13px}
+.top-heaviest summary{list-style:none;cursor:pointer}
+.top-heaviest summary::-webkit-details-marker{display:none}
+.top-heaviest summary:after{content:"＋";margin-left:auto;color:var(--muted);font-size:13px}
+.top-heaviest[open] summary:after{content:"−"}
+.top-control{margin:8px 0}
+.top-item{border-color:#303030}
+.gear-row .actions{flex-wrap:wrap}
+.gear-row .actions .btn{white-space:nowrap}
+#addToPackSelect{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:#171717;color:var(--text)}
+@media(max-width:700px){
+ .shell{width:100%;padding-left:12px;padding-right:12px}
+ .top{height:56px}
+ .brand{font-size:17px}
+ .save{font-size:10px}
+ nav{gap:4px;padding-bottom:9px}
+ .tab{flex:1;padding:9px 5px;font-size:12px}
+ .main{padding-top:17px;padding-bottom:38px}
+ .heading{flex-wrap:wrap;align-items:flex-start;gap:10px;margin-bottom:16px}
+ .heading>.actions{width:100%;display:flex}
+ .heading>.actions>.btn{flex:1}
+ h1{font-size:25px;letter-spacing:-.7px}
+ h2{font-size:17px}
+ .panel{padding:12px;border-radius:13px}
+ .stats-layout{grid-template-columns:1fr;gap:8px}
+ .stats-layout>.donut{width:112px;height:112px;margin:0 auto 6px}
+ .donut-center strong{font-size:18px}
+ .weight-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .metric{padding:8px 7px}
+ .metric strong{font-size:13px}
+ .metric small{font-size:10px}
+ .goal-row{flex-wrap:wrap;gap:7px}
+ .goal-row span{width:100%}
+ .row:not(.pack-row){gap:7px;flex-wrap:wrap;padding:9px 0}
+ .row:not(.pack-row)>.row-main{flex:1 1 50%;min-width:0}
+ .gear-row .actions{width:100%;justify-content:flex-end}
+ .gear-row .actions .btn{flex:1}
+ .row.pack-row{display:flex;flex-wrap:wrap;gap:6px 7px;padding:10px 0;min-height:0}
+ .pack-row>.packing{order:1;display:flex;align-items:center}
+ .pack-row>.row-main{order:2;flex:1 1 calc(100% - 55px);min-width:0}
+ .pack-row>.item-drag-handle{order:0;width:18px}
+ .pack-row>.type-controls{order:3;margin-left:25px}
+ .pack-row>.qty-input{order:4}
+ .pack-row>.optional{order:5}
+ .pack-row>.mobile-item-controls{order:6;display:flex;align-items:center;gap:5px;flex:1 1 100%;margin-left:25px;min-width:0}
+ .pack-row>.mobile-item-controls .move-category{flex:1;max-width:none}
+ .pack-row>.weight{order:7;margin-left:auto}
+ .pack-row>button.iconbtn{order:8}
+ .pack-row .weight{font-size:11px}
+ .type-icon{width:27px;height:27px}
+ .qty-input{width:48px;height:29px}
+ .optional{font-size:11px}
+ .packing input{width:18px;height:18px}
+ .item-drag-handle{width:22px;font-size:18px}
+ .category{padding:9px;margin-top:11px}
+ .category-head{margin-bottom:5px}
+ .category-title{font-size:13px}
+ .inline-add input{min-height:42px}
+ .suggestion{padding:10px}
+ .toolbar{gap:7px}
+ .toolbar .search{max-width:none;flex:1 1 100%}
+ .toolbar>.btn,.toolbar>label{flex:1;text-align:center}
+ .field-row{grid-template-columns:1fr}
+ .gear-grid{grid-template-columns:1fr}
+ .inlineform{flex-wrap:wrap}
+ .inlineform input{flex:1 1 100%}
+ .inlineform button{flex:1}
+ .dialog-panel{width:calc(100vw - 24px);max-width:440px;max-height:calc(100dvh - 28px);padding:13px}
+ dialog{max-width:calc(100vw - 12px)}
+ .dialog-actions{flex-wrap:wrap}
+ .dialog-actions .btn{flex:1}
+ .top-item{gap:7px}
+}
+@media(max-width:380px){
+ .shell{padding-left:9px;padding-right:9px}
+ .tab{font-size:11px;padding-left:3px;padding-right:3px}
+ .metric strong{font-size:12px}
+ .pack-row>.mobile-item-controls{margin-left:19px}
+ .move-category{font-size:10px}
+ .pack-row .optional{font-size:10px}
+}
+
 </style></head>
 <body>
 <header><div class="shell"><div class="top"><div class="brand">Pack Organizer</div><div class="save" id="saveState">Saved on this device</div></div><nav><button class="tab active" data-view="backpacks">Backpacks</button><button class="tab" data-view="gear">Gear list</button><button class="tab" data-view="data">Backups</button></nav></div></header>
@@ -34,7 +139,7 @@
     <div class="legend" id="legend"></div>
    </div>
   </div>
-  <div class="top-heaviest"><div class="top-head"><h3>Heaviest items</h3><button class="btn small" id="topMode">Base only</button></div><div id="topItems"></div></div>
+  <details class="top-heaviest"><summary class="top-head"><h3>Heaviest items</h3><span class="details-indicator">＋</span></summary><div class="top-control"><button class="btn small" id="topMode">Base only</button></div><div id="topItems"></div></details>
  </div>
  <div class="panel">
   <div class="heading"><div><h2>Backpack contents</h2><p class="sub">Change an item’s type here without changing your gear library.</p></div><div class="actions"><button class="btn" id="manageCategories">Manage categories</button><button class="btn soft" id="packingMode">Packing mode</button></div></div>
@@ -48,12 +153,14 @@
 </section>
 <section id="view-data" class="hidden">
  <div class="heading"><div><h1>Backups</h1><p class="sub">Export files to your computer. Your data stays in this browser.</p></div></div>
+ <div class="panel"><h2>Full backup</h2><p class="sub">Save or restore the complete app: gear library, all backpacks, quantities, categories and settings. Import replaces the current data on this device.</p><div class="toolbar" style="margin-top:14px"><button class="btn primary" id="exportFull">↓ Export full backup</button><label class="btn">↑ Import full backup<input class="hidden" type="file" id="importFull" accept="application/json"></label></div></div>
  <div class="panel"><h2>Gear list</h2><p class="sub">Export or restore your reusable gear library.</p><div class="toolbar" style="margin-top:14px"><button class="btn primary" id="exportGear">↓ Export gear JSON</button><label class="btn">↑ Import gear JSON<input class="hidden" type="file" id="importGear" accept="application/json"></label></div></div>
  <div class="panel"><h2>Backpacks</h2><p class="sub">Each backpack has its own file. Export or restore one independently.</p><label class="btn" style="display:inline-block;margin:12px 0">↑ Import backpack JSON<input class="hidden" type="file" id="importNewPack" accept="application/json"></label><div id="packBackups"></div></div>
  <p class="note">Backups contain data only. They do not sync between devices.</p>
 </section>
 </main>
 <dialog id="gearDialog"><form method="dialog" id="gearForm" class="panel" style="width:min(440px,calc(100vw - 28px));margin:0"><div class="heading"><h2 id="gearDialogTitle">Add gear</h2><button class="iconbtn" value="cancel" aria-label="Close">×</button></div><div class="field"><label for="gName">Name</label><input id="gName" required maxlength="100" placeholder="e.g. Sleeping bag"></div><div class="field-row"><div class="field"><label for="gWeight">Weight (g)</label><input id="gWeight" type="number" min="0" step="0.1" required></div><div class="field"><label for="gType">Type</label><select id="gType"><option value="base">Base</option><option value="worn">Worn</option><option value="consumable">Consumable</option></select></div></div><div class="field"><label for="gNote">Notes</label><textarea id="gNote" placeholder="Brand, model, details…"></textarea></div><div class="inlineform"><button class="btn primary" id="saveGear" value="default">Save gear</button><button class="btn" value="cancel">Cancel</button></div></form></dialog>
+<dialog id="addToDialog"><div class="dialog-panel"><div class="heading"><div><h2>Add gear to backpack</h2><p class="sub" id="addToGearName"></p></div><button class="iconbtn" id="closeAddTo" aria-label="Close">×</button></div><div class="field"><label for="addToPackSelect">Choose backpack</label><select id="addToPackSelect"></select></div><div class="dialog-actions"><button class="btn" id="cancelAddTo">Cancel</button><button class="btn primary" id="confirmAddTo">Add to backpack</button></div></div></dialog>
 <dialog id="packDialog"><form method="dialog" class="panel" style="width:min(400px,calc(100vw - 28px));margin:0"><div class="heading"><h2>New backpack</h2><button class="iconbtn" value="cancel">×</button></div><div class="field"><label for="pName">Backpack name</label><input id="pName" required maxlength="80" placeholder="e.g. 40L hiking pack"></div><div class="inlineform"><button class="btn primary" id="savePack" value="default">Create backpack</button><button class="btn" value="cancel">Cancel</button></div></form></dialog>
 <dialog id="categoryDialog"><div class="dialog-panel"><div class="heading"><div><h2>Manage categories</h2><p class="sub">Drag categories to change their order.</p></div><button class="iconbtn" id="closeCategoryDialog" aria-label="Close">×</button></div><div id="categorySortList" class="manage-list"></div><div class="inlineform"><input id="newCategory" placeholder="New category name" maxlength="40"><button class="btn primary" id="addCategory">Add</button></div><div class="dialog-actions"><button class="btn" id="doneCategories">Done</button></div></div></dialog>
 <script>
@@ -115,7 +222,7 @@ function activeEntries(p){
 function drawDonut(rows,total){
  const r=48,c=2*Math.PI*r;let offset=0,svg='';
  rows.forEach((x,i)=>{const len=total?c*x.value/total:0,color=COLORS[i%COLORS.length];svg+='<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="14" stroke-dasharray="'+len+' '+(c-len)+'" stroke-dashoffset="'+(-offset)+'"/>';offset+=len;});
- $('donut').innerHTML=svg||'<circle cx="60" cy="60" r="48" fill="none" stroke="#344139" stroke-width="14"/>';
+ $('donut').innerHTML=svg||'<circle cx="60" cy="60" r="48" fill="none" stroke="#303030" stroke-width="14"/>';
  $('legend').innerHTML=rows.map((x,i)=>'<div class="legend-row"><i class="dot" style="background:'+COLORS[i%COLORS.length]+'"></i><span>'+esc(x.name)+'</span><small>'+weight(x.value)+'</small></div>').join('')+(total===0?'<p class="note">Add weighted gear to see the category breakdown.</p>':'');
 }
 function renderPack(){
@@ -139,10 +246,11 @@ function renderPack(){
    const typeBtns='<div class="type-controls" title="Backpack-only item type"><button class="type-icon '+(x.type==='consumable'?'selected':'')+'" data-item-type="consumable" data-item-id="'+esc(x.gearId)+'" aria-label="Toggle consumable" title="Consumable (click again for base)">C</button><button class="type-icon '+(x.type==='worn'?'selected':'')+'" data-item-type="worn" data-item-id="'+esc(x.gearId)+'" aria-label="Toggle worn" title="Worn (click again for base)">W</button></div>';
    const qty='<input class="qty-input" type="number" min="1" step="1" value="'+x.qty+'" data-qty="'+esc(x.gearId)+'" aria-label="Quantity of '+esc(x.g.name)+'">';
    const opt='<label class="optional"><input type="checkbox" data-optional="'+esc(x.gearId)+'" '+(x.optional?'checked':'')+'>Optional</label>';
-   return '<div class="row pack-row"><label class="packing"><input type="checkbox" data-packed="'+esc(x.gearId)+'" '+(x.packed?'checked':'')+' '+(packing?'':'disabled')+' aria-label="Packed '+esc(x.g.name)+'"></label><div class="row-main"><b>'+esc(x.g.name)+'</b><small>'+esc(x.g.type)+' in gear list'+(x.g.note?' · <span class="pack-note">'+esc(x.g.note)+'</span>':'')+'</small></div>'+(packing?'<span class="chip">'+esc(x.type)+'</span>':typeBtns+qty+opt)+'<span class="weight">'+(x.optional?'Optional':weight(x.g.weight*x.qty))+'</span>'+(packing?'':'<button class="iconbtn" data-remove-item="'+esc(x.gearId)+'" aria-label="Remove item">×</button>')+'</div>';
+   const mobileControls='<div class="mobile-item-controls"><select class="move-category" data-move-category="'+esc(x.gearId)+'" aria-label="Move '+esc(x.g.name)+' to category">'+p.categories.map(c=>'<option value="'+esc(c)+'" '+(c===x.category?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select><span class="reorder-controls"><button type="button" data-reorder-item="'+esc(x.gearId)+'" data-direction="up" aria-label="Move up">↑</button><button type="button" data-reorder-item="'+esc(x.gearId)+'" data-direction="down" aria-label="Move down">↓</button></span></div>';
+   return '<div class="row pack-row" data-drop-item="'+esc(x.gearId)+'"><span class="item-drag-handle" draggable="true" data-drag-item="'+esc(x.gearId)+'" title="Drag to move">⠿</span><label class="packing"><input type="checkbox" data-packed="'+esc(x.gearId)+'" '+(x.packed?'checked':'')+' '+(packing?'':'disabled')+' aria-label="Packed '+esc(x.g.name)+'"></label><div class="row-main"><b>'+esc(x.g.name)+'</b><small>'+esc(x.g.type)+' in gear list'+(x.g.note?' · <span class="pack-note">'+esc(x.g.note)+'</span>':'')+'</small></div>'+(packing?'<span class="chip">'+esc(x.type)+'</span>':typeBtns+qty+opt+mobileControls)+'<span class="weight">'+(x.optional?'Optional':weight(x.g.weight*x.qty))+'</span>'+(packing?'':'<button class="iconbtn" data-remove-item="'+esc(x.gearId)+'" aria-label="Remove item">×</button>')+'</div>';
   }).join('');
   const add=packing?'':'<div class="inline-add"><input type="search" data-add-search="'+esc(cat)+'" placeholder="Add gear to '+esc(cat)+'…" autocomplete="off"><div class="suggestions"></div></div>';
-  return '<div class="category" data-category="'+esc(cat)+'"><div class="category-head"><button class="category-title" data-rename-category="'+esc(cat)+'" title="Click to rename">'+esc(cat)+'</button><button class="collapse-btn" data-collapse-category="'+esc(cat)+'" aria-label="'+(collapsed?'Expand':'Collapse')+' category">'+(collapsed?'＋':'−')+'</button></div>'+(collapsed?'':'<div class="category-items">'+(items||'<p class="note">No items yet.</p>')+add+'</div>')+'</div>';
+  return '<div class="category" data-category="'+esc(cat)+'" data-drop-category="'+esc(cat)+'"><div class="category-head"><button class="category-title" data-rename-category="'+esc(cat)+'" title="Click to rename">'+esc(cat)+'</button><button class="collapse-btn" data-collapse-category="'+esc(cat)+'" aria-label="'+(collapsed?'Expand':'Collapse')+' category">'+(collapsed?'＋':'−')+'</button></div>'+(collapsed?'':'<div class="category-items">'+(items||'<p class="note">No items yet.</p>')+add+'</div>')+'</div>';
  }).join('')||'<div class="empty">No categories. Use Manage categories to add one.</div>';
  if(!packing)$('packContents').querySelectorAll('[data-add-search]').forEach(input=>input.addEventListener('input',()=>renderSuggestions(input)));
 }
@@ -161,18 +269,42 @@ function renderSuggestions(input){
   box.innerHTML='<button class="suggestion" data-create-gear="1" data-suggest-category="'+esc(cat)+'" data-create-name="'+esc(input.value.trim())+'">＋ Create “'+esc(input.value.trim())+'” in gear list<small>Opens the gear form; it will be added to this category.</small></button>';
  }
 }
-function addGearToPack(id,category){
- const p=pack(),g=state.gear.find(x=>x.id===id);if(!p||!g)return;
+function addGearToPack(id,category,targetPack){
+ const p=targetPack||pack(),g=state.gear.find(x=>x.id===id);if(!p||!g)return;
  const existing=p.items.find(x=>x.gearId===id);
  if(existing){existing.qty=normalQty(existing.qty)+1;existing.category=category;}
  else p.items.push({gearId:id,qty:1,category,type:g.type,optional:false,packed:false});
  p.collapsedCategories=p.collapsedCategories.filter(x=>x!==category);
  save();renderPack();
 }
+function applyItemDrop(sourceId,targetElement,after){
+ const p=pack();if(!p||!sourceId)return;
+ const sourceIndex=p.items.findIndex(x=>x.gearId===sourceId);if(sourceIndex<0)return;
+ const targetRow=targetElement?.closest('[data-drop-item]');
+ const targetCategory=targetRow?.closest('[data-drop-category]')||targetElement?.closest('[data-drop-category]');
+ if(!targetCategory)return;
+ const destination=targetCategory.dataset.dropCategory;
+ if(targetRow&&targetRow.dataset.dropItem===sourceId)return;
+ const moved=p.items.splice(sourceIndex,1)[0];moved.category=destination;
+ if(targetRow){
+  const targetIndex=p.items.findIndex(x=>x.gearId===targetRow.dataset.dropItem);
+  if(targetIndex>=0)p.items.splice(targetIndex+(after?1:0),0,moved);else p.items.push(moved);
+ }else p.items.push(moved);
+ p.collapsedCategories=p.collapsedCategories.filter(c=>c!==destination);
+ save();renderPack();
+}
 function renderGear(){
  const q=$('gearListSearch').value.toLowerCase(),t=$('gearTypeFilter').value;
  const rows=state.gear.filter(g=>(!q||g.name.toLowerCase().includes(q))&&(!t||g.type===t));
- $('gearList').innerHTML=rows.length?rows.map(g=>'<div class="row"><div class="row-main"><b>'+esc(g.name)+'</b><small>'+weight(g.weight)+' · '+esc(g.type)+(g.note?' · '+esc(g.note):'')+'</small></div><div class="actions"><button class="btn small" data-edit-gear="'+esc(g.id)+'">Edit</button><button class="iconbtn" data-delete-gear="'+esc(g.id)+'" aria-label="Delete gear">×</button></div></div>').join(''):'<div class="empty">Your gear list is empty.</div>';
+ $('gearList').innerHTML=rows.length?rows.map(g=>'<div class="row gear-row"><div class="row-main"><b>'+esc(g.name)+'</b><small>'+weight(g.weight)+' · '+esc(g.type)+(g.note?' · '+esc(g.note):'')+'</small></div><div class="actions"><button class="btn small" data-add-to-gear="'+esc(g.id)+'">Add to</button><button class="btn small" data-edit-gear="'+esc(g.id)+'">Edit</button><button class="iconbtn" data-delete-gear="'+esc(g.id)+'" aria-label="Delete gear">×</button></div></div>').join(''):'<div class="empty">Your gear list is empty.</div>';
+}
+let pendingAddToGear=null;
+function openAddToGear(id){
+ const g=state.gear.find(x=>x.id===id);if(!g)return;
+ if(!state.packs.length){alert('Create a backpack first.');return;}
+ pendingAddToGear=id;$('addToGearName').textContent=g.name;
+ $('addToPackSelect').innerHTML=state.packs.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+ $('addToDialog').showModal();
 }
 function renderBackups(){
  $('packBackups').innerHTML=state.packs.length?state.packs.map(p=>'<div class="row"><div class="row-main"><b>'+esc(p.name)+'</b><small>'+p.items.length+' items</small></div><button class="btn small" data-export-pack="'+esc(p.id)+'">Export</button><label class="btn small">Import<input class="hidden" type="file" accept="application/json" data-import-pack="'+esc(p.id)+'"></label></div>').join(''):'<p class="note">Create a backpack to enable individual backups.</p>';
@@ -227,10 +359,12 @@ $('deletePack').onclick=()=>{const p=pack();if(confirm('Delete "'+p.name+'"? Thi
 $('manageCategories').onclick=()=>{renderCategoryManager();$('categoryDialog').showModal()};
 $('closeCategoryDialog').onclick=()=>$('categoryDialog').close();$('doneCategories').onclick=()=>$('categoryDialog').close();
 $('addCategory').onclick=()=>{const p=pack(),n=$('newCategory').value;if(addCategory(p,n)){$('newCategory').value='';renderCategoryManager();renderPack()}};
+$('closeAddTo').onclick=()=>$('addToDialog').close();$('cancelAddTo').onclick=()=>$('addToDialog').close();
+$('confirmAddTo').onclick=()=>{const p=state.packs.find(x=>x.id===$('addToPackSelect').value);if(p&&pendingAddToGear){addGearToPack(pendingAddToGear,p.categories[0]||'Uncategorized',p);$('addToDialog').close();renderBackups();}pendingAddToGear=null;};
 
 $('gearListSearch').oninput=renderGear;$('gearTypeFilter').onchange=renderGear;
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-open-pack],[data-suggest-gear],[data-create-gear],[data-remove-item],[data-edit-gear],[data-delete-gear],[data-export-pack],[data-item-type],[data-collapse-category],[data-rename-category],[data-delete-category]');
+ const b=e.target.closest('[data-open-pack],[data-suggest-gear],[data-create-gear],[data-remove-item],[data-edit-gear],[data-delete-gear],[data-export-pack],[data-item-type],[data-reorder-item],[data-add-to-gear],[data-collapse-category],[data-rename-category],[data-delete-category]');
  if(!b)return;
  if(b.dataset.openPack){activePack=b.dataset.openPack;packing=false;show('pack');}
  if(b.dataset.suggestGear)addGearToPack(b.dataset.suggestGear,b.dataset.suggestCategory);
@@ -240,15 +374,79 @@ document.addEventListener('click',e=>{
  if(b.dataset.deleteGear){const id=b.dataset.deleteGear;if(state.packs.some(p=>p.items.some(x=>x.gearId===id))){alert('Remove this item from backpacks before deleting it.');return}if(confirm('Delete this gear item?')){state.gear=state.gear.filter(x=>x.id!==id);save();renderGear()}}
  if(b.dataset.exportPack){const p=state.packs.find(x=>x.id===b.dataset.exportPack);download({kind:'pack-organizer-backpack',version:1,backpack:p},p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json')}
  if(b.dataset.itemType){const item=pack().items.find(x=>x.gearId===b.dataset.itemId);if(item){item.type=item.type===b.dataset.itemType?'base':b.dataset.itemType;save();renderPack();}}
+ if(b.dataset.addToGear)openAddToGear(b.dataset.addToGear);
+ if(b.dataset.reorderItem){const p=pack(),idx=p.items.findIndex(x=>x.gearId===b.dataset.reorderItem),item=p.items[idx];if(item){const same=p.items.map((x,i)=>({x,i})).filter(o=>o.x.category===item.category);const pos=same.findIndex(o=>o.i===idx),neighbor=same[pos+(b.dataset.direction==='up'?-1:1)];if(neighbor){p.items.splice(idx,1);const target=p.items.findIndex(x=>x.gearId===neighbor.x.gearId);p.items.splice(target+(b.dataset.direction==='down'?1:0),0,item);save();renderPack();}}}
  if(b.dataset.collapseCategory){const p=pack(),cat=b.dataset.collapseCategory;if(p.collapsedCategories.includes(cat))p.collapsedCategories=p.collapsedCategories.filter(x=>x!==cat);else p.collapsedCategories.push(cat);save();renderPack();}
  if(b.dataset.renameCategory){const p=pack(),old=b.dataset.renameCategory,n=prompt('Rename category',old);if(n?.trim()&&n.trim()!==old&&!p.categories.some(c=>c.toLowerCase()===n.trim().toLowerCase())){const next=n.trim();p.categories=p.categories.map(c=>c===old?next:c);p.items.forEach(x=>{if(x.category===old)x.category=next});p.collapsedCategories=p.collapsedCategories.map(c=>c===old?next:c);save();renderPack();}}
  if(b.dataset.deleteCategory){const p=pack(),cat=b.dataset.deleteCategory;if(!confirm('Delete category "'+cat+'"? Its items will move to Uncategorized.'))return;const has=p.items.some(x=>x.category===cat);p.categories=p.categories.filter(x=>x!==cat);p.collapsedCategories=p.collapsedCategories.filter(x=>x!==cat);if(has){if(!p.categories.includes('Uncategorized'))p.categories.push('Uncategorized');p.items.forEach(x=>{if(x.category===cat)x.category='Uncategorized'});}if(!p.categories.length)p.categories=['Uncategorized'];save();renderCategoryManager();renderPack();}
 });
+let draggedItemId=null,touchDraggedItemId=null,touchDragActive=false;
+document.addEventListener('dragstart',e=>{
+ const handle=e.target.closest('[data-drag-item]');if(!handle||packing)return;
+ draggedItemId=handle.dataset.dragItem;e.dataTransfer?.setData('text/plain',draggedItemId);
+ if(e.dataTransfer)e.dataTransfer.effectAllowed='move';
+ handle.closest('.pack-row')?.classList.add('dragging');
+});
+document.addEventListener('dragend',()=>{
+ draggedItemId=null;document.querySelectorAll('.pack-row,.category').forEach(x=>x.classList.remove('dragging','drop-target','drop-before','drop-after'));
+});
+document.addEventListener('dragover',e=>{
+ if(!draggedItemId)return;
+ const row=e.target.closest('[data-drop-item]'),cat=e.target.closest('[data-drop-category]');
+ if(row||cat){e.preventDefault();document.querySelectorAll('.drop-target,.drop-before,.drop-after').forEach(x=>x.classList.remove('drop-target','drop-before','drop-after'));if(row){const r=row.getBoundingClientRect();row.classList.add(e.clientY>r.top+r.height/2?'drop-after':'drop-before');}else cat.classList.add('drop-target');}
+});
+document.addEventListener('drop',e=>{
+ if(!draggedItemId)return;const row=e.target.closest('[data-drop-item]'),target=row||e.target.closest('[data-drop-category]');if(!target)return;
+ e.preventDefault();const r=row?.getBoundingClientRect(),after=!!row&&e.clientY>r.top+r.height/2;
+ applyItemDrop(draggedItemId,target,after);draggedItemId=null;
+});
+document.addEventListener('touchstart',e=>{
+ const handle=e.target.closest('[data-drag-item]');if(!handle||packing)return;
+ touchDraggedItemId=handle.dataset.dragItem;touchDragActive=false;
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+ if(!touchDraggedItemId||!e.touches?.length)return;
+ const t=e.touches[0],target=document.elementFromPoint(t.clientX,t.clientY);
+ if(!target?.closest('[data-drop-category]'))return;
+ touchDragActive=true;e.preventDefault();
+ document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));
+ const row=target.closest('[data-drop-item]');(row||target.closest('[data-drop-category]')).classList.add('drop-target');
+},{passive:false});
+document.addEventListener('touchend',e=>{
+ if(!touchDraggedItemId)return;
+ if(touchDragActive&&e.changedTouches?.length){const t=e.changedTouches[0],target=document.elementFromPoint(t.clientX,t.clientY),row=target?.closest('[data-drop-item]'),dest=row||target?.closest('[data-drop-category]');if(dest)applyItemDrop(touchDraggedItemId,dest,false);}
+ touchDraggedItemId=null;touchDragActive=false;document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));
+});
+document.addEventListener('touchcancel',()=>{touchDraggedItemId=null;touchDragActive=false;document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));});
 document.addEventListener('change',e=>{
  const el=e.target;
  if(el.dataset.packed){const r=pack().items.find(x=>x.gearId===el.dataset.packed);if(r){r.packed=el.checked;save();}}
  if(el.dataset.optional){const r=pack().items.find(x=>x.gearId===el.dataset.optional);if(r){r.optional=el.checked;save();renderPack();}}
  if(el.dataset.qty){const r=pack().items.find(x=>x.gearId===el.dataset.qty);if(r){r.qty=normalQty(el.value);save();renderPack();}}
+ if(el.dataset.moveCategory){const p=pack(),r=p.items.find(x=>x.gearId===el.dataset.moveCategory);if(r){r.category=el.value;p.collapsedCategories=p.collapsedCategories.filter(c=>c!==el.value);save();renderPack();}}
+ if(el.id==='importFull'&&el.files[0])importFile(el.files[0],d=>{
+  if(d.kind!=='pack-organizer-full-backup'||!d.data||!Array.isArray(d.data.gear)||!Array.isArray(d.data.packs))throw 0;
+  const gear=d.data.gear;
+  if(gear.some(g=>!g||typeof g.id!=='string'||!g.id||typeof g.name!=='string'||!g.name.trim()||!Number.isFinite(Number(g.weight))||Number(g.weight)<0||!validType(g.type))||new Set(gear.map(g=>g.id)).size!==gear.length)throw 0;
+  const gearIds=new Set(gear.map(g=>g.id)),gearMap=new Map(gear.map(g=>[g.id,g]));
+  if(d.data.packs.some(p=>!p||typeof p.id!=='string'||!p.id||typeof p.name!=='string'||!Array.isArray(p.items)||new Set(p.items.map(x=>x?.gearId)).size!==p.items.length||p.items.some(x=>!x||!gearIds.has(x.gearId))))throw 0;
+  if(new Set(d.data.packs.map(p=>p.id)).size!==d.data.packs.length)throw 0;
+  const restoredGear=gear.map(g=>({...g,weight:Number(g.weight),note:String(g.note||''),type:g.type}));
+  const restoredPacks=d.data.packs.map(source=>{
+   const categories=Array.isArray(source.categories)?source.categories.filter(c=>typeof c==='string'&&c.trim()).map(c=>c.trim()):[];
+   if(!categories.length)categories.push('Uncategorized');
+   const items=source.items.map(x=>{
+    const category=categories.includes(x.category)?x.category:'Uncategorized';
+    if(!categories.includes(category))categories.push(category);
+    return {...x,qty:normalQty(x.qty),type:validType(x.type)?x.type:gearMap.get(x.gearId).type,category,optional:!!x.optional,packed:!!x.packed};
+   });
+   const baseGoal=source.baseGoal===''||source.baseGoal==null?'':Number(source.baseGoal);
+   if(baseGoal!==''&&(!Number.isFinite(baseGoal)||baseGoal<0))throw 0;
+   return {...source,categories,items,baseGoal,collapsedCategories:Array.isArray(source.collapsedCategories)?source.collapsedCategories.filter(c=>categories.includes(c)):[]};
+  });
+  if(!confirm('Replace all current Pack Organizer data with this full backup? This replaces the gear list and every backpack.'))return;
+  state={gear:restoredGear,packs:restoredPacks};activePack=null;packing=false;save();show('backpacks');alert('Full backup restored.');
+ });
  if(el.id==='importGear'&&el.files[0])importFile(el.files[0],d=>{
   if(d.kind!=='pack-organizer-gear'||!Array.isArray(d.gear)||d.gear.some(g=>!g||typeof g.id!=='string'||!g.id||typeof g.name!=='string'||!Number.isFinite(Number(g.weight))||Number(g.weight)<0||!validType(g.type))||new Set(d.gear.map(g=>g.id)).size!==d.gear.length)throw 0;
   const ids=new Set(d.gear.map(g=>g.id)),referenced=state.packs.flatMap(p=>p.items.map(x=>x.gearId)).filter(id=>!ids.has(id));
@@ -277,6 +475,7 @@ document.addEventListener('change',e=>{
  }
 });
 $('exportGear').onclick=()=>download({kind:'pack-organizer-gear',version:1,gear:state.gear},'gear-list.json');
+$('exportFull').onclick=()=>download({kind:'pack-organizer-full-backup',version:1,exportedAt:new Date().toISOString(),data:{gear:state.gear,packs:state.packs}},'pack-organizer-full-backup.json');
 load();show('backpacks');
 })();
 </script></body></html>
