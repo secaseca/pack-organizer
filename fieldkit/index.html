@@ -119,6 +119,11 @@ header{background:#080808ed;border-color:#292929}
 
 
 /* Flat backpack contents layout */
+#packContents .mobile-more:not([open]) .mobile-more-panel{display:none!important}
+#packContents .mobile-more[open] .mobile-more-panel{display:grid}
+@media(max-width:700px){#packContents .mobile-more-panel .type-controls{display:flex!important}#packContents .mobile-more-panel .optional{display:flex!important}}
+#fullBackupText{width:100%;max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
 
 @media(max-width:700px){
  #packContents .mobile-more-panel .type-controls{display:flex!important}
@@ -269,7 +274,7 @@ header{background:#080808ed;border-color:#292929}
 </main>
 <dialog id="gearDialog"><form method="dialog" id="gearForm" class="panel" style="width:min(440px,calc(100vw - 28px));margin:0"><div class="heading"><h2 id="gearDialogTitle">Add gear</h2><button class="iconbtn" value="cancel" formnovalidate aria-label="Close">×</button></div><div class="field"><label for="gName">Name</label><input id="gName" maxlength="100" placeholder="e.g. Sleeping bag"></div><div class="field-row"><div class="field"><label for="gWeight">Weight (g)</label><input id="gWeight" type="number" min="0" step="0.1"></div><div class="field"><label for="gType">Type</label><select id="gType"><option value="base">Base</option><option value="worn">Worn</option><option value="consumable">Consumable</option></select></div></div><div class="field"><label for="gNote">Notes</label><textarea id="gNote" placeholder="Brand, model, details…"></textarea></div><div class="inlineform"><button class="btn primary" id="saveGear" value="default">Save gear</button><button class="btn" value="cancel" formnovalidate>Cancel</button></div></form></dialog>
 <dialog id="addToDialog"><div class="dialog-panel"><div class="heading"><div><h2>Add gear to backpack</h2><p class="sub" id="addToGearName"></p></div><button class="iconbtn" id="closeAddTo" aria-label="Close">×</button></div><div class="field"><label for="addToPackSelect">Choose backpack</label><select id="addToPackSelect"></select></div><div class="dialog-actions"><button class="btn" id="cancelAddTo">Cancel</button><button class="btn primary" id="confirmAddTo">Add to backpack</button></div></div></dialog>
-<dialog id="packDialog"><form method="dialog" class="panel" style="width:min(400px,calc(100vw - 28px));margin:0"><div class="heading"><h2>New backpack</h2><button class="iconbtn" value="cancel">×</button></div><div class="field"><label for="pName">Backpack name</label><input id="pName" required maxlength="80" placeholder="e.g. 40L hiking pack"></div><div class="inlineform"><button class="btn primary" id="savePack" value="default">Create backpack</button><button class="btn" value="cancel">Cancel</button></div></form></dialog>
+<dialog id="packDialog"><form method="dialog" class="panel" style="width:min(400px,calc(100vw - 28px));margin:0"><div class="heading"><h2>New backpack</h2><button class="iconbtn" value="cancel" formnovalidate>×</button></div><div class="field"><label for="pName">Backpack name</label><input id="pName" maxlength="80" placeholder="e.g. 40L hiking pack"></div><div class="inlineform"><button class="btn primary" id="savePack" value="default">Create backpack</button><button class="btn" value="cancel" formnovalidate>Cancel</button></div></form></dialog>
 <dialog id="categoryDialog"><div class="dialog-panel"><div class="heading"><div><h2>Manage categories</h2><p class="sub">Drag categories to change their order.</p></div><button class="iconbtn" id="closeCategoryDialog" aria-label="Close">×</button></div><div id="categorySortList" class="manage-list"></div><div class="inlineform"><input id="newCategory" placeholder="New category name" maxlength="40"><button class="btn primary" id="addCategory">Add</button></div><div class="dialog-actions"><button class="btn" id="doneCategories">Done</button></div></div></dialog>
 <dialog id="appDialog"><div class="dialog-panel app-dialog-panel"><div class="heading"><h2 id="appDialogTitle">Notice</h2></div><p id="appDialogMessage" class="dialog-message"></p><div id="appDialogInputWrap" class="field hidden"><label id="appDialogInputLabel" for="appDialogInput">Name</label><input id="appDialogInput" maxlength="100" autocomplete="off"></div><div class="dialog-actions"><button class="btn" id="appDialogCancel">Cancel</button><button class="btn primary" id="appDialogOk">OK</button></div></div></dialog>
 <script>
@@ -510,16 +515,14 @@ $('gearForm').addEventListener('submit',async e=>{
  else{savedGear={id:uid(),...data};state.gear.push(savedGear);if(pendingAddCategory&&pack())addGearToPack(savedGear.id,pendingAddCategory);}
  pendingAddCategory=null;save();$('gearDialog').close();renderGear();if(activePack)renderPack();
 });
-$('packDialog').querySelector('form').addEventListener('submit',e=>{
- if(e.submitter?.value==='cancel')return;e.preventDefault();const name=$('pName').value.trim();if(!name)return;
+$('packDialog').querySelector('form').addEventListener('submit',async e=>{
+ if(e.submitter?.value==='cancel')return;e.preventDefault();const name=$('pName').value.trim();if(!name){await uiAlert('Enter a name for this backpack.');$('pName').focus();return;}
  const p={id:uid(),name,categories:[...CATS],items:[],baseGoal:'',collapsedCategories:[]};
  state.packs.push(p);save();$('packDialog').close();activePack=p.id;show('pack');
 });
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.view));
 $('addPack').onclick=()=>$('packDialog').showModal();$('newGear').onclick=()=>openGear();
 $('backPacks').onclick=()=>{packing=false;show('backpacks')};
-$('savePack').onclick=e=>{if(!$('pName').value.trim()){$('pName').reportValidity();e.preventDefault()}};
-$('saveGear').onclick=e=>{if(!$('gName').value.trim()||$('gWeight').value===''){$('gName').reportValidity();e.preventDefault()}};
 $('packingMode').onclick=()=>{packing=!packing;renderPack()};
 $('topMode').onclick=()=>{topMode=topMode==='base'?'all':'base';renderPack()};
 $('baseGoal').addEventListener('change',()=>{const p=pack();const v=Number($('baseGoal').value);p.baseGoal=Number.isFinite(v)&&v>0?v:'';save();renderPack()});
