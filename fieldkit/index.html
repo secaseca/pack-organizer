@@ -119,6 +119,25 @@ header{background:#080808ed;border-color:#292929}
 
 
 /* Flat backpack contents layout */
+
+/* Explicit mobile column placement keeps item names out of the hidden checkbox column */
+@media(max-width:700px){
+ #packContents .row.pack-row>.item-drag-handle{grid-column:1;grid-row:1}
+ #packContents .row.pack-row>.packing{grid-column:2;grid-row:1}
+ #packContents .row.pack-row>.row-main{grid-column:3;grid-row:1}
+ #packContents .row.pack-row>.qty-input{grid-column:4;grid-row:1}
+ #packContents .row.pack-row>.weight{grid-column:5;grid-row:1}
+ #packContents .row.pack-row>.remove-item{grid-column:6;grid-row:1}
+}
+@media(max-width:380px){
+ #packContents .row.pack-row>.item-drag-handle{grid-column:1}
+ #packContents .row.pack-row>.packing{grid-column:2}
+ #packContents .row.pack-row>.row-main{grid-column:3}
+ #packContents .row.pack-row>.qty-input{grid-column:4}
+ #packContents .row.pack-row>.weight{grid-column:5}
+ #packContents .row.pack-row>.remove-item{grid-column:6}
+}
+
 #packContents .mobile-more:not([open]) .mobile-more-panel{display:none!important}
 #packContents .mobile-more[open] .mobile-more-panel{display:grid}
 @media(max-width:700px){#packContents .mobile-more-panel .type-controls{display:flex!important}#packContents .mobile-more-panel .optional{display:flex!important}}
