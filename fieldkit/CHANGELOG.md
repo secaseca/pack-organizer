@@ -1,5 +1,14 @@
 # Pack Organizer changelog
 
+## 0.1.7 — Backpack item controls
+- Reworked adding existing gear to merge duplicate records, increment total quantity and move the item into the searched category.
+- Kept packing checkboxes visible in normal mode while disabling edits until packing mode is enabled.
+- Moved quantity editing into the mobile item-actions popover.
+- Removed the category selector from item actions; category changes are handled by drag-and-drop.
+- Added a one-line mobile summary for active item type, quantity and optional status.
+- Made item popovers viewport-aware and exclusive: opening one closes any other open item menu.
+- Added a styled confirmation before removing an item from a backpack.
+
 ## 0.1.6 — Compact backpack rows and safer data handling
 - Search suggestions mark items already in the current backpack and show their current category. Adding again increments quantity and moves the item to the searched category.
 - Reworked backpack contents into a clean, table-like list with category item count, percentage and total weight.
