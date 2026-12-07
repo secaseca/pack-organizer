@@ -1,5 +1,11 @@
 # Pack Organizer changelog
 
+## 0.1.8 — Item name opens options
+- Removed the ellipsis trigger; clicking the item name opens its options popover on desktop and mobile.
+- Mobile item status appears alongside the name as optional/type/quantity when space allows.
+- When the name is too long, optional/type status moves below the name and quantity appears immediately before the weight.
+- Retained viewport-aware positioning and single-open behavior for item popovers.
+
 ## 0.1.7 — Backpack item controls
 - Reworked adding existing gear to merge duplicate records, increment total quantity and move the item into the searched category.
 - Kept packing checkboxes visible in normal mode while disabling edits until packing mode is enabled.
