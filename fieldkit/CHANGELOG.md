@@ -1,5 +1,14 @@
 # Pack Organizer changelog
 
+## 0.1.9 — Packing mode and item-name polish
+- Removed the button background and shape from desktop item-name click targets; names remain keyboard accessible.
+- Expanded mobile status wording to full labels such as “optional · worn” rather than abbreviated/truncated text.
+- Packing mode now renders static rows with separate item, type, quantity and weight columns.
+- Only packed checkboxes are editable in packing mode; item, quantity, type, category and backpack editing controls are hidden or disabled.
+- Clicking anywhere on a packing-mode item row toggles its packed checkbox.
+- Drag handles and item option popovers are absent from packing rows.
+- Adjusted the type and quantity columns to prevent “base” and “×1” from overlapping.
+
 ## 0.1.8 — Item name opens options
 - Removed the ellipsis trigger; clicking the item name opens its options popover on desktop and mobile.
 - Mobile item status appears alongside the name as optional/type/quantity when space allows.
@@ -24,32 +33,3 @@
 - Added full-backup copy-to-clipboard and pasted-JSON restore.
 - Replaced native alert, confirmation and rename prompts with styled in-app dialogs.
 - Added responsive table, row, search, form and dialog layouts for phone widths while retaining desktop columns.
-
-## 0.1.5 — Full backups and easier item management
-- Added full-app JSON backup and restore, including the gear library, all backpacks, item quantities, per-backpack types, categories and settings.
-- Changed the dark interface from green-tinted charcoal to neutral black/grey.
-- Added drag-and-drop item movement between categories and relative placement inside a category.
-- Added touch-friendly category selection and up/down item ordering controls.
-- Made the Heaviest items section collapsible.
-- Added an Add to action on every gear-list item to choose a destination backpack.
-- Improved mobile spacing, navigation, statistics layout, item controls, dialogs and gear-list actions.
-
-## 0.1.4 — Backpack-specific item controls
-- Item type can be overridden independently in each backpack; gear-library types remain unchanged.
-- Added per-item quantities and separate base, consumable, worn, pack and skin-out weights.
-- Added a base-weight goal and a top-seven heaviest-items list with base-only/all-items filtering.
-- Replaced the separate gear-picker panel with per-category search/add fields, matching gear suggestions and quick gear creation.
-- Category names can be renamed in place; categories can be collapsed, reordered, added and deleted.
-- Added a category manager popup with drag-and-drop ordering; items in deleted categories move to Uncategorized.
-- Switched the default interface to dark mode.
-- Backpack imports/exports preserve quantities, backpack-specific types, base goals and collapsed categories.
-
-## 0.1.3 — Simplified backpack workflow
-- Replaced FieldKit's trip checklist/storage workflow with a reusable gear library and multiple independent backpack lists.
-- Gear records contain name, weight in grams, type (base, worn or consumable) and notes.
-- Backpacks select from the shared gear library and organise items into backpack-specific categories.
-- Optional items remain visible but are excluded from weight totals.
-- Added category-weight donut, base/worn/consumable breakdown, packing mode and packed/unpacked checks.
-- Added separate JSON export/import for the gear library and each backpack, including importing a backpack as a new list.
-- Removed refill/restock, stock depletion, trip planning, storage kits, photo scanning, AI, evacuation presets and archive workflows.
-- Data remains in browser localStorage; no account or backend.
