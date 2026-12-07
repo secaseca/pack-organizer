@@ -1,5 +1,15 @@
 # Pack Organizer changelog
 
+## 0.1.6 — Compact backpack rows and safer data handling
+- Search suggestions mark items already in the current backpack and show their current category. Adding again increments quantity and moves the item to the searched category.
+- Reworked backpack contents into a clean, table-like list with category item count, percentage and total weight.
+- Replaced always-visible mobile item controls with a compact per-item menu; quantity and weight remain visible in each row.
+- Gear-page Add to places the item in Uncategorized in the selected backpack.
+- New gear defaults to 0 g and can be cancelled without entering a name or weight.
+- Added full-backup copy-to-clipboard and pasted-JSON restore.
+- Replaced native alert, confirmation and rename prompts with styled in-app dialogs.
+- Added responsive table, row, search, form and dialog layouts for phone widths while retaining desktop columns.
+
 ## 0.1.5 — Full backups and easier item management
 - Added full-app JSON backup and restore, including the gear library, all backpacks, item quantities, per-backpack types, categories and settings.
 - Changed the dark interface from green-tinted charcoal to neutral black/grey.
@@ -23,7 +33,7 @@
 - Replaced FieldKit's trip checklist/storage workflow with a reusable gear library and multiple independent backpack lists.
 - Gear records contain name, weight in grams, type (base, worn or consumable) and notes.
 - Backpacks select from the shared gear library and organise items into backpack-specific categories.
-- Optional items remain visible but are excluded from total and category weights.
+- Optional items remain visible but are excluded from weight totals.
 - Added category-weight donut, base/worn/consumable breakdown, packing mode and packed/unpacked checks.
 - Added separate JSON export/import for the gear library and each backpack, including importing a backpack as a new list.
 - Removed refill/restock, stock depletion, trip planning, storage kits, photo scanning, AI, evacuation presets and archive workflows.
