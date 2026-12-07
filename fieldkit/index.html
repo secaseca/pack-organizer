@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080808"><meta name="application-version" content="0.1.6">
+<meta name="theme-color" content="#080808"><meta name="application-version" content="0.1.7">
 <title>Pack Organizer</title><link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f0f0f0;background:#080808;font-synthesis:none;--bg:#080808;--card:#111111;--surface:#191919;--line:#303030;--muted:#a0a0a0;--text:#f0f0f0;--accent:#dedede;--accent-strong:#454545;--soft:#252525;--yellow:#d2d2d2}
@@ -119,6 +119,52 @@ header{background:#080808ed;border-color:#292929}
 
 
 /* Flat backpack contents layout */
+
+/* Item controls: compact, viewport-aware mobile menu */
+#packContents .packing{opacity:1!important;pointer-events:auto!important}
+#packContents .packing input:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:700px){
+ #packContents .row.pack-row{grid-template-columns:15px 18px minmax(0,1fr) 0 62px 18px!important}
+ #packContents .row.pack-row>.item-drag-handle{grid-column:1;grid-row:1}
+ #packContents .row.pack-row>.packing{grid-column:2;grid-row:1;display:flex!important;opacity:1!important;pointer-events:auto!important}
+ #packContents .row.pack-row>.row-main{grid-column:3;grid-row:1}
+ #packContents .row.pack-row>.qty-input{display:none!important}
+ #packContents .row.pack-row>.weight{grid-column:5;grid-row:1}
+ #packContents .row.pack-row>.remove-item{grid-column:6;grid-row:1}
+ .packing-mode #packContents .row.pack-row{grid-template-columns:15px 18px minmax(0,1fr) 0 62px 18px!important}
+ #packContents .mobile-more{display:flex;align-items:center;min-width:0;max-width:100%;margin-left:auto}
+ #packContents .mobile-more>summary{list-style:none;display:flex;align-items:center;gap:6px;max-width:100%;min-width:0;height:27px;border:0;background:transparent;padding:0 2px;color:#999;cursor:pointer}
+ #packContents .mobile-more>summary::-webkit-details-marker{display:none}
+ #packContents .mobile-more-dots{flex:none;font-size:13px;letter-spacing:1px}
+ #packContents .mobile-state{display:block;min-width:0;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1;font-size:9px;color:#a0a0a0}
+ #packContents .mobile-more-panel{display:none;position:fixed;z-index:1000;width:min(224px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;grid-template-columns:1fr 1fr;align-items:center;gap:11px;padding:12px;background:#1a1a1a;border:1px solid #484848;border-radius:10px;box-shadow:0 10px 32px #000c}
+ #packContents .mobile-more[open] .mobile-more-panel{display:grid}
+ #packContents .mobile-more-panel .type-controls{display:flex!important;grid-column:1/-1}
+ #packContents .mobile-more-panel .optional{display:flex!important;grid-column:1/-1}
+ #packContents .mobile-more-panel .mobile-qty-label{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-column:1/-1;color:#aaa;font-size:12px}
+ #packContents .mobile-more-panel .mobile-qty-label .qty-input{display:block!important;width:76px;height:36px;min-height:36px;font-size:13px}
+ #packContents .mobile-more-panel .reorder-controls{grid-column:1/-1;justify-self:end}
+ #packContents .mobile-more-panel .reorder-controls button{min-width:38px;min-height:38px}
+ #packContents .row.pack-row>.packing{display:flex!important}
+ #packContents .row-main{display:flex;align-items:center;min-width:0}
+ #packContents .item-main-line{width:100%;min-width:0;gap:5px}
+ #packContents .item-main-line>b{flex:1;min-width:0;font-size:12px}
+ #packContents .type-controls,#packContents .optional{display:none}
+ #packContents .weight{font-size:11px}
+ #packContents .remove-item{width:18px;height:28px;font-size:15px}
+}
+@media(max-width:380px){
+ #packContents .row.pack-row,.packing-mode #packContents .row.pack-row{grid-template-columns:13px 18px minmax(0,1fr) 0 52px 16px!important;gap:4px}
+ #packContents .row.pack-row>.item-drag-handle{grid-column:1}
+ #packContents .row.pack-row>.packing{grid-column:2}
+ #packContents .row.pack-row>.row-main{grid-column:3}
+ #packContents .row.pack-row>.weight{grid-column:5}
+ #packContents .row.pack-row>.remove-item{grid-column:6}
+ #packContents .mobile-state{max-width:56px;font-size:8px}
+ #packContents .item-main-line>b{font-size:11px}
+ #packContents .weight{font-size:10px}
+}
+
 
 /* Explicit mobile column placement keeps item names out of the hidden checkbox column */
 @media(max-width:700px){
@@ -421,10 +467,11 @@ function renderPack(){
   const items=rows.map(x=>{
    const typeBtns='<span class="type-controls" title="Backpack-only item type"><button class="type-icon '+(x.type==='consumable'?'selected':'')+'" data-item-type="consumable" data-item-id="'+esc(x.gearId)+'" aria-label="Toggle consumable" title="Consumable (click again for base)">C</button><button class="type-icon '+(x.type==='worn'?'selected':'')+'" data-item-type="worn" data-item-id="'+esc(x.gearId)+'" aria-label="Toggle worn" title="Worn (click again for base)">W</button></span>';
    const qty='<input class="qty-input" type="number" min="1" step="1" value="'+x.qty+'" data-qty="'+esc(x.gearId)+'" aria-label="Quantity of '+esc(x.g.name)+'">';
+   const qtyMenu='<label class="mobile-qty-label">Quantity'+qty+'</label>';
    const opt='<label class="optional"><input type="checkbox" data-optional="'+esc(x.gearId)+'" '+(x.optional?'checked':'')+'>Optional</label>';
-   const catSelect='<select class="move-category" data-move-category="'+esc(x.gearId)+'" aria-label="Move '+esc(x.g.name)+' to category">'+p.categories.map(c=>'<option value="'+esc(c)+'" '+(c===x.category?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select>';
    const reorder='<span class="reorder-controls"><button type="button" data-reorder-item="'+esc(x.gearId)+'" data-direction="up" aria-label="Move up">↑</button><button type="button" data-reorder-item="'+esc(x.gearId)+'" data-direction="down" aria-label="Move down">↓</button></span>';
-   const more='<details class="mobile-more"><summary aria-label="More item actions">•••</summary><div class="mobile-more-panel">'+typeBtns+opt+catSelect+reorder+'</div></details>';
+   const mobileState=[x.type==='consumable'?'C':x.type==='worn'?'W':'',x.qty+'×',x.optional?'opt':''].filter(Boolean).join(' · ');
+   const more='<details class="mobile-more"><summary aria-label="More item actions"><span class="mobile-more-dots">•••</span><span class="mobile-state">'+esc(mobileState)+'</span></summary><div class="mobile-more-panel">'+typeBtns+opt+qtyMenu+reorder+'</div></details>';
    const packed='<label class="packing"><input type="checkbox" data-packed="'+esc(x.gearId)+'" '+(x.packed?'checked':'')+' '+(packing?'':'disabled')+' aria-label="Packed '+esc(x.g.name)+'"></label>';
    const controls=packing?'<span class="chip">'+esc(x.type)+'</span>':typeBtns+opt+more;
    return '<div class="row pack-row" data-drop-item="'+esc(x.gearId)+'"><span class="item-drag-handle" draggable="true" data-drag-item="'+esc(x.gearId)+'" title="Drag to move" aria-label="Drag to move '+esc(x.g.name)+'">⠿</span>'+packed+'<div class="row-main"><div class="item-main-line"><b>'+esc(x.g.name)+'</b>'+controls+'</div>'+(x.g.note?'<small>'+esc(x.g.note)+'</small>':'')+'</div>'+qty+'<span class="weight">'+(x.optional?'Optional':weight(x.g.weight*x.qty))+'</span>'+(packing?'':'<button class="iconbtn remove-item" data-remove-item="'+esc(x.gearId)+'" aria-label="Remove item">×</button>')+'</div>';
@@ -459,11 +506,15 @@ function renderSuggestions(input){
 }
 function addGearToPack(id,category,targetPack){
  const p=targetPack||pack(),g=state.gear.find(x=>x.id===id);if(!p||!g)return;
- if(!p.categories.includes(category))p.categories.push(category);
- const existing=p.items.find(x=>x.gearId===id);
- if(existing){existing.qty=normalQty(existing.qty)+1;existing.category=category;}
- else p.items.push({gearId:id,qty:1,category,type:g.type,optional:false,packed:false});
- p.collapsedCategories=p.collapsedCategories.filter(x=>x!==category);
+ const destination=String(category||'Uncategorized').trim()||'Uncategorized';
+ if(!p.categories.includes(destination))p.categories.push(destination);
+ const matching=p.items.filter(x=>x.gearId===id);
+ if(matching.length){
+  const first=matching[0],nextQty=matching.reduce((sum,x)=>sum+normalQty(x.qty),0)+1;
+  p.items=p.items.filter(x=>x.gearId!==id);
+  p.items.push({...first,gearId:id,qty:nextQty,category:destination});
+ }else p.items.push({gearId:id,qty:1,category:destination,type:g.type,optional:false,packed:false});
+ p.collapsedCategories=p.collapsedCategories.filter(x=>x!==destination);
  save();
  if(activePack===p.id&&!$('view-pack').classList.contains('hidden'))renderPack();
  if(!$('view-backpacks').classList.contains('hidden'))renderPacks();
@@ -558,9 +609,9 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-open-pack],[data-suggest-gear],[data-create-gear],[data-remove-item],[data-edit-gear],[data-delete-gear],[data-export-pack],[data-item-type],[data-reorder-item],[data-reorder-category],[data-add-to-gear],[data-collapse-category],[data-rename-category],[data-delete-category]');
  if(!b)return;
  if(b.dataset.openPack){activePack=b.dataset.openPack;packing=false;show('pack');}
- if(b.dataset.suggestGear)addGearToPack(b.dataset.suggestGear,b.dataset.suggestCategory);
+ if(b.dataset.suggestGear){const target=b.getAttribute('data-suggest-category')||b.closest('[data-category]')?.dataset.category||'Uncategorized';addGearToPack(b.dataset.suggestGear,target);}
  if(b.dataset.createGear)openGear(null,b.dataset.suggestCategory,b.dataset.createName);
- if(b.dataset.removeItem){const p=pack();p.items=p.items.filter(x=>x.gearId!==b.dataset.removeItem);save();renderPack();}
+ if(b.dataset.removeItem){const p=pack(),id=b.dataset.removeItem,item=state.gear.find(x=>x.id===id);if(!await uiConfirm('Remove '+(item?.name||'this item')+' from '+p.name+'?'))return;p.items=p.items.filter(x=>x.gearId!==id);save();renderPack();}
  if(b.dataset.editGear)openGear(b.dataset.editGear);
  if(b.dataset.deleteGear){const id=b.dataset.deleteGear;if(state.packs.some(p=>p.items.some(x=>x.gearId===id))){uiAlert('Remove this item from backpacks before deleting it.');return}if(await uiConfirm('Delete this gear item?')){state.gear=state.gear.filter(x=>x.id!==id);save();renderGear()}}
  if(b.dataset.exportPack){const p=state.packs.find(x=>x.id===b.dataset.exportPack);download({kind:'pack-organizer-backpack',version:1,backpack:p},p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json')}
@@ -572,6 +623,38 @@ document.addEventListener('click',async e=>{
  if(b.dataset.renameCategory){const p=pack(),old=b.dataset.renameCategory,n=await uiPrompt('Enter the new category name.',old,'Category name');if(n?.trim()&&n.trim()!==old&&!p.categories.some(c=>c.toLowerCase()===n.trim().toLowerCase())){const next=n.trim();p.categories=p.categories.map(c=>c===old?next:c);p.items.forEach(x=>{if(x.category===old)x.category=next});p.collapsedCategories=p.collapsedCategories.map(c=>c===old?next:c);save();renderPack();}}
  if(b.dataset.deleteCategory){const p=pack(),cat=b.dataset.deleteCategory;if(!await uiConfirm('Delete category "'+cat+'"? Its items will move to Uncategorized.'))return;const has=p.items.some(x=>x.category===cat);p.categories=p.categories.filter(x=>x!==cat);p.collapsedCategories=p.collapsedCategories.filter(x=>x!==cat);if(has){if(!p.categories.includes('Uncategorized'))p.categories.push('Uncategorized');p.items.forEach(x=>{if(x.category===cat)x.category='Uncategorized'});}if(!p.categories.length)p.categories=['Uncategorized'];save();renderCategoryManager();renderPack();}
 });
+
+function positionMobileMenu(details){
+ const panel=details.querySelector('.mobile-more-panel'),summary=details.querySelector('summary');
+ if(!panel||!summary)return;
+ panel.style.visibility='hidden';panel.style.position='fixed';panel.style.right='auto';panel.style.bottom='auto';
+ panel.style.left='8px';panel.style.top='8px';
+ requestAnimationFrame(()=>{
+  if(!details.isConnected||!details.open)return;
+  const r=summary.getBoundingClientRect(),w=panel.getBoundingClientRect().width,h=panel.getBoundingClientRect().height;
+  const left=Math.max(8,Math.min(r.right-w,window.innerWidth-w-8));
+  let top=r.bottom+6;
+  if(top+h>window.innerHeight-8&&r.top-h-6>=8)top=r.top-h-6;
+  top=Math.max(8,Math.min(top,window.innerHeight-h-8));
+  panel.style.left=left+'px';panel.style.top=top+'px';panel.style.visibility='visible';
+ });
+}
+document.addEventListener('toggle',e=>{
+ const details=e.target;
+ if(!details.matches?.('.mobile-more'))return;
+ if(details.open){
+  document.querySelectorAll('.mobile-more[open]').forEach(other=>{if(other!==details)other.open=false;});
+  positionMobileMenu(details);
+ }
+},true);
+document.addEventListener('click',e=>{
+ if(e.target.closest('.mobile-more'))return;
+ document.querySelectorAll('.mobile-more[open]').forEach(details=>{details.open=false;});
+});
+window.addEventListener('resize',()=>{
+ document.querySelectorAll('.mobile-more[open]').forEach(positionMobileMenu);
+});
+
 let draggedItemId=null,touchDraggedItemId=null,touchDragActive=false;
 document.addEventListener('dragstart',e=>{
  const handle=e.target.closest('[data-drag-item]');if(!handle||packing)return;
@@ -615,7 +698,6 @@ document.addEventListener('change',e=>{
  if(el.dataset.packed){const r=pack().items.find(x=>x.gearId===el.dataset.packed);if(r){r.packed=el.checked;save();}}
  if(el.dataset.optional){const r=pack().items.find(x=>x.gearId===el.dataset.optional);if(r){r.optional=el.checked;save();renderPack();}}
  if(el.dataset.qty){const r=pack().items.find(x=>x.gearId===el.dataset.qty);if(r){r.qty=normalQty(el.value);save();renderPack();}}
- if(el.dataset.moveCategory){const p=pack(),r=p.items.find(x=>x.gearId===el.dataset.moveCategory);if(r){r.category=el.value;p.collapsedCategories=p.collapsedCategories.filter(c=>c!==el.value);save();renderPack();}}
  if(el.id==='importFull'&&el.files[0])importFile(el.files[0],async d=>{await restoreFullBackupData(d);});
  if(el.id==='importGear'&&el.files[0])importFile(el.files[0],async d=>{
   if(d.kind!=='pack-organizer-gear'||!Array.isArray(d.gear)||d.gear.some(g=>!g||typeof g.id!=='string'||!g.id||typeof g.name!=='string'||!Number.isFinite(Number(g.weight))||Number(g.weight)<0||!validType(g.type))||new Set(d.gear.map(g=>g.id)).size!==d.gear.length)throw 0;
