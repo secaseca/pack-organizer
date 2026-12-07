@@ -1,7 +1,9 @@
 {
   "name": "Pack Organizer",
   "short_name": "Pack Organizer",
+  "id": "./",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f5f5f0",
   "theme_color": "#f5f5f0"
