@@ -139,7 +139,7 @@ header{background:#080808ed;border-color:#292929}
     <div class="legend" id="legend"></div>
    </div>
   </div>
-  <details class="top-heaviest"><summary class="top-head"><h3>Heaviest items</h3><span class="details-indicator">＋</span></summary><div class="top-control"><button class="btn small" id="topMode">Base only</button></div><div id="topItems"></div></details>
+  <details class="top-heaviest"><summary class="top-head"><h3>Heaviest items</h3></summary><div class="top-control"><button class="btn small" id="topMode">Base only</button></div><div id="topItems"></div></details>
  </div>
  <div class="panel">
   <div class="heading"><div><h2>Backpack contents</h2><p class="sub">Change an item’s type here without changing your gear library.</p></div><div class="actions"><button class="btn" id="manageCategories">Manage categories</button><button class="btn soft" id="packingMode">Packing mode</button></div></div>
@@ -275,7 +275,10 @@ function addGearToPack(id,category,targetPack){
  if(existing){existing.qty=normalQty(existing.qty)+1;existing.category=category;}
  else p.items.push({gearId:id,qty:1,category,type:g.type,optional:false,packed:false});
  p.collapsedCategories=p.collapsedCategories.filter(x=>x!==category);
- save();renderPack();
+ save();
+ if(activePack===p.id&&!$('view-pack').classList.contains('hidden'))renderPack();
+ if(!$('view-backpacks').classList.contains('hidden'))renderPacks();
+ if(!$('view-data').classList.contains('hidden'))renderBackups();
 }
 function applyItemDrop(sourceId,targetElement,after){
  const p=pack();if(!p||!sourceId)return;
