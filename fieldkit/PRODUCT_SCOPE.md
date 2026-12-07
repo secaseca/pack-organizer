@@ -9,20 +9,19 @@
 6. Move and reorder items between categories using drag-and-drop.
 7. Rename, collapse, add, remove and reorder backpack-specific categories.
 8. Mark items optional to keep them visible while excluding them from weight totals.
-9. Use packing mode to tick packed items; the checkboxes remain visible but disabled outside packing mode.
+9. Use packing mode to tick packed items; only packed checkboxes are editable in that mode, and clicking anywhere on an item row toggles its checkbox.
 10. Review base, consumable, worn, pack and skin-out weights; set a base-weight goal and inspect the seven heaviest items.
 11. Export/import the gear library, individual backpacks or complete app data as JSON; full backups also support clipboard copy and pasted JSON restore.
 
-## Mobile item actions
-- Clicking the item name opens its options popover.
-- The one-line summary shows optional/type/quantity when space permits.
-- For long item names, optional/type indicators move to a smaller line below the name and quantity appears immediately before the weight.
-- Only one item popover can be open at a time; it is positioned inside the viewport.
-- Category movement uses drag-and-drop; there is no category selector in the item options.
+## Item labels and packing mode
+- Item names are plain clickable text that open item options.
+- Mobile status labels use full wording, including “optional” and “worn”.
+- Packing rows are static and separate type, quantity and weight into distinct columns.
+- Packing mode removes item editing controls and drag handles; the packed checkbox is the only editable item control.
 
 ## Interface
 - Backpack contents use a compact table-like layout.
-- On narrow screens, quantity and weight remain visible in each item row.
+- On narrow screens, row actions are grouped into a per-item menu while quantity and weight remain visible.
 - Alerts, confirmations and rename prompts use in-app dialogs.
 
 ## Data model
