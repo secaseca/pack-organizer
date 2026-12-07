@@ -127,7 +127,7 @@ function renderPack(){
  $('packedWeight').textContent=weight(packWeight);$('skinOutWeight').textContent=weight(skinOut);
  $('baseGoal').value=p.baseGoal||'';
  $('goalStatus').textContent=p.baseGoal?(base<=Number(p.baseGoal)?weight(Number(p.baseGoal)-base)+' under goal':weight(base-Number(p.baseGoal))+' over goal'):'Set a goal in grams';
- const byCategory=p.categories.map(name=>({name,value:included.filter(x=>x.category===name).reduce((s,x)=>s+x.g.weight*x.qty,0)})).filter(x=>x.value>0);
+ const byCategory=p.categories.map(name=>({name,value:included.filter(x=>x.type!=='worn'&&x.category===name).reduce((s,x)=>s+x.g.weight*x.qty,0)})).filter(x=>x.value>0);
  drawDonut(byCategory,packWeight);
  renderTopItems(entries);
  $('packingMode').classList.toggle('primary',packing);$('packingMode').textContent=packing?'Exit packing mode':'Packing mode';
@@ -226,7 +226,7 @@ $('deletePack').onclick=()=>{const p=pack();if(confirm('Delete "'+p.name+'"? Thi
 $('manageCategories').onclick=()=>{renderCategoryManager();$('categoryDialog').showModal()};
 $('closeCategoryDialog').onclick=()=>$('categoryDialog').close();$('doneCategories').onclick=()=>$('categoryDialog').close();
 $('addCategory').onclick=()=>{const p=pack(),n=$('newCategory').value;if(addCategory(p,n)){$('newCategory').value='';renderCategoryManager();renderPack()}};
-$('gearSearch')?.addEventListener('input',e=>{const input=e.target;renderSuggestions(input)});
+
 $('gearListSearch').oninput=renderGear;$('gearTypeFilter').onchange=renderGear;
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-open-pack],[data-suggest-gear],[data-create-gear],[data-remove-item],[data-edit-gear],[data-delete-gear],[data-export-pack],[data-item-type],[data-collapse-category],[data-rename-category],[data-delete-category]');
