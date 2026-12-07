@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080808"><meta name="application-version" content="0.1.5">
+<meta name="theme-color" content="#080808"><meta name="application-version" content="0.1.6">
 <title>Pack Organizer</title><link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f0f0f0;background:#080808;font-synthesis:none;--bg:#080808;--card:#111111;--surface:#191919;--line:#303030;--muted:#a0a0a0;--text:#f0f0f0;--accent:#dedede;--accent-strong:#454545;--soft:#252525;--yellow:#d2d2d2}
@@ -117,6 +117,102 @@ header{background:#080808ed;border-color:#292929}
  .pack-row .optional{font-size:10px}
 }
 
+
+/* Flat backpack contents layout */
+#packContents{width:100%;min-width:0}
+#packContents .category{display:block;border:0;border-radius:0;padding:0;margin:0;background:transparent}
+#packContents .category+.category{border-top:1px solid #292929}
+#packContents .category-head{display:grid;grid-template-columns:minmax(0,1fr) auto 32px;gap:12px;align-items:center;margin:0;padding:12px 10px;background:#151515;border-bottom:1px solid #292929}
+#packContents .category-title{display:flex;align-items:baseline;gap:10px;min-width:0;padding:0;text-align:left}
+#packContents .category-name{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#packContents .category-meta{font-size:11px;font-weight:400;color:#929292;white-space:nowrap}
+#packContents .category-weight{font-size:13px;font-weight:550;white-space:nowrap;font-variant-numeric:tabular-nums}
+#packContents .collapse-btn{min-width:30px;min-height:30px}
+#packContents .category-items{padding:0 10px}
+.contents-table-header{display:grid;grid-template-columns:18px 20px minmax(0,1fr) 48px 82px 22px;gap:9px;align-items:center;padding:0 10px 9px;border-bottom:1px solid #303030;color:#999;font-size:11px}
+.contents-table-header span:nth-child(1){grid-column:3}
+.contents-table-header span:nth-child(2){grid-column:4;text-align:center}
+.contents-table-header span:nth-child(3){grid-column:5;text-align:right}
+#packContents .row.pack-row{display:grid;grid-template-columns:18px 20px minmax(0,1fr) 48px 82px 22px;gap:9px;align-items:center;min-height:53px;padding:8px 10px;border-bottom:1px solid #292929}
+#packContents .item-drag-handle{display:flex;align-items:center;justify-content:center;width:18px;height:34px;color:#777;cursor:grab;user-select:none;touch-action:none;font-size:17px}
+#packContents .packing{display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none}
+#packContents .packing input{width:17px;height:17px;margin:0}
+.packing-mode #packContents .packing{opacity:1;pointer-events:auto}
+#packContents .row-main{min-width:0}
+#packContents .item-main-line{display:flex;align-items:center;gap:9px;min-width:0}
+#packContents .item-main-line>b{font-size:13px;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#packContents .row-main small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:#858585;margin-top:2px}
+#packContents .type-controls{display:inline-flex;flex:none;gap:3px}
+#packContents .type-icon{width:23px;height:22px;border-radius:5px;font-size:10px}
+#packContents .optional{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:10px;white-space:nowrap}
+#packContents .optional input{width:14px;height:14px;margin:0}
+#packContents .qty-input{width:45px;height:29px;min-height:29px;padding:2px 3px;text-align:center;font-size:12px}
+#packContents .weight{justify-self:end;font-size:12px;color:#ccc;font-variant-numeric:tabular-nums}
+#packContents .remove-item{width:22px;height:28px;padding:0;font-size:17px}
+#packContents .inline-add{margin:0;padding:6px 0 11px 27px}
+#packContents .inline-add input{min-height:34px;padding:7px 9px;border:0;border-bottom:1px solid #303030;border-radius:0;background:transparent;font-size:12px}
+#packContents .suggestions{max-width:100%;gap:3px}
+#packContents .suggestion{background:#171717;border-color:#303030;border-radius:6px;padding:8px 10px}
+#packContents .suggestion-top{display:flex;align-items:center;gap:8px;min-width:0}
+#packContents .suggestion-top>b{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#packContents .already-tag{font-size:10px;color:#b8b8b8;border:1px solid #555;border-radius:4px;padding:2px 5px;white-space:nowrap}
+#packContents .suggestion-action{margin-left:auto;font-size:10px;color:#fff;white-space:nowrap}
+#packContents .suggestion small{font-size:10px}
+#packContents .mobile-more{display:none}
+#packContents .pack-row.drop-before{box-shadow:inset 0 2px #eee}
+#packContents .pack-row.drop-after{box-shadow:inset 0 -2px #eee}
+#packContents .pack-row.dragging{opacity:.35}
+@media(max-width:700px){
+ #packContents .category-head{padding:10px 6px;grid-template-columns:minmax(0,1fr) auto 28px;gap:6px}
+ #packContents .category-name{font-size:13px}
+ #packContents .category-meta{font-size:10px}
+ #packContents .category-weight{font-size:12px}
+ #packContents .category-items{padding:0 3px}
+ .contents-table-header{grid-template-columns:15px 0 minmax(0,1fr) 38px 62px 18px;gap:6px;padding:0 6px 7px;font-size:10px}
+ .contents-table-header span:nth-child(1){grid-column:3}
+ .contents-table-header span:nth-child(2){grid-column:4}
+ .contents-table-header span:nth-child(3){grid-column:5}
+ #packContents .row.pack-row{grid-template-columns:15px 0 minmax(0,1fr) 38px 62px 18px;gap:6px;min-height:46px;padding:6px}
+ #packContents .packing{display:none}
+ .packing-mode #packContents .row.pack-row{grid-template-columns:15px 18px minmax(0,1fr) 38px 62px 18px}
+ .packing-mode #packContents .packing{display:flex}
+ #packContents .item-drag-handle{width:15px;height:30px;font-size:15px}
+ #packContents .item-main-line{gap:5px}
+ #packContents .item-main-line>b{font-size:12px}
+ #packContents .row-main small{display:none}
+ #packContents .type-controls,#packContents .optional{display:none}
+ #packContents .mobile-more{display:block;position:relative;flex:none}
+ #packContents .mobile-more>summary{list-style:none;display:flex;align-items:center;justify-content:center;width:25px;height:27px;border:1px solid #303030;border-radius:6px;color:#999;font-size:12px;letter-spacing:1px;cursor:pointer}
+ #packContents .mobile-more>summary::-webkit-details-marker{display:none}
+ #packContents .mobile-more-panel{position:absolute;z-index:10;right:0;top:31px;display:grid;grid-template-columns:auto auto;align-items:center;gap:9px;min-width:190px;padding:10px;background:#1a1a1a;border:1px solid #444;border-radius:8px;box-shadow:0 8px 24px #000b}
+ #packContents .mobile-more-panel .type-controls{display:flex}
+ #packContents .mobile-more-panel .optional{display:flex}
+ #packContents .mobile-more-panel .move-category{grid-column:1/-1;width:100%;max-width:none;min-height:36px;font-size:12px}
+ #packContents .mobile-more-panel .reorder-controls{grid-column:1/-1;justify-self:end}
+ #packContents .qty-input{width:37px;height:27px;min-height:27px;font-size:11px}
+ #packContents .weight{font-size:11px}
+ #packContents .remove-item{width:18px;height:27px;font-size:15px}
+ #packContents .inline-add{padding-left:23px}
+ #packContents .inline-add input{min-height:39px;font-size:12px}
+}
+@media(max-width:380px){
+ #packContents .category-head{grid-template-columns:minmax(0,1fr) auto 25px;gap:4px;padding-left:4px;padding-right:4px}
+ #packContents .category-name{font-size:12px}
+ #packContents .category-meta{font-size:9px}
+ #packContents .category-weight{font-size:11px}
+ #packContents .row.pack-row{grid-template-columns:13px 0 minmax(0,1fr) 34px 52px 16px;gap:4px;padding-left:3px;padding-right:3px}
+ .contents-table-header{grid-template-columns:13px 0 minmax(0,1fr) 34px 52px 16px;gap:4px;padding-left:3px;padding-right:3px}
+ #packContents .qty-input{width:33px}
+ #packContents .weight{font-size:10px}
+ #packContents .item-main-line>b{font-size:11px}
+}
+.app-dialog-panel{width:min(420px,calc(100vw - 28px));padding:20px}
+.app-dialog-panel .heading{margin-bottom:8px}
+.dialog-message{font-size:14px;line-height:1.55;color:#ccc;white-space:pre-wrap;margin:8px 0}
+#appDialogInput{width:100%;min-height:42px;border:1px solid #444;border-radius:8px;background:#080808;color:#f0f0f0;padding:10px}
+.app-dialog-panel .dialog-actions .btn{min-width:82px}
+@media(max-width:700px){.app-dialog-panel{width:calc(100vw - 26px);padding:16px}.app-dialog-panel .dialog-actions{display:flex}.app-dialog-panel .dialog-actions .btn{min-height:42px}}
+
 </style></head>
 <body>
 <header><div class="shell"><div class="top"><div class="brand">Pack Organizer</div><div class="save" id="saveState">Saved on this device</div></div><nav><button class="tab active" data-view="backpacks">Backpacks</button><button class="tab" data-view="gear">Gear list</button><button class="tab" data-view="data">Backups</button></nav></div></header>
@@ -158,16 +254,17 @@ header{background:#080808ed;border-color:#292929}
 </section>
 <section id="view-data" class="hidden">
  <div class="heading"><div><h1>Backups</h1><p class="sub">Export files to your computer. Your data stays in this browser.</p></div></div>
- <div class="panel"><h2>Full backup</h2><p class="sub">Save or restore the complete app: gear library, all backpacks, quantities, categories and settings. Import replaces the current data on this device.</p><div class="toolbar" style="margin-top:14px"><button class="btn primary" id="exportFull">↓ Export full backup</button><label class="btn">↑ Import full backup<input class="hidden" type="file" id="importFull" accept="application/json"></label></div></div>
+ <div class="panel"><h2>Full backup</h2><p class="sub">Save or restore the complete app: gear library, all backpacks, quantities, categories and settings. Import replaces the current data on this device.</p><div class="toolbar" style="margin-top:14px"><button class="btn primary" id="exportFull">↓ Export full backup</button><label class="btn">↑ Import full backup<input class="hidden" type="file" id="importFull" accept="application/json"></label><button class="btn" id="copyFullBackup">Copy backup</button></div><div class="field"><label for="fullBackupText">Paste backup JSON here</label><textarea id="fullBackupText" rows="5" spellcheck="false" placeholder="Paste a Pack Organizer full-backup JSON file here"></textarea></div><button class="btn" id="restorePastedBackup">Restore pasted backup</button></div>
  <div class="panel"><h2>Gear list</h2><p class="sub">Export or restore your reusable gear library.</p><div class="toolbar" style="margin-top:14px"><button class="btn primary" id="exportGear">↓ Export gear JSON</button><label class="btn">↑ Import gear JSON<input class="hidden" type="file" id="importGear" accept="application/json"></label></div></div>
  <div class="panel"><h2>Backpacks</h2><p class="sub">Each backpack has its own file. Export or restore one independently.</p><label class="btn" style="display:inline-block;margin:12px 0">↑ Import backpack JSON<input class="hidden" type="file" id="importNewPack" accept="application/json"></label><div id="packBackups"></div></div>
  <p class="note">Backups contain data only. They do not sync between devices.</p>
 </section>
 </main>
-<dialog id="gearDialog"><form method="dialog" id="gearForm" class="panel" style="width:min(440px,calc(100vw - 28px));margin:0"><div class="heading"><h2 id="gearDialogTitle">Add gear</h2><button class="iconbtn" value="cancel" aria-label="Close">×</button></div><div class="field"><label for="gName">Name</label><input id="gName" required maxlength="100" placeholder="e.g. Sleeping bag"></div><div class="field-row"><div class="field"><label for="gWeight">Weight (g)</label><input id="gWeight" type="number" min="0" step="0.1" required></div><div class="field"><label for="gType">Type</label><select id="gType"><option value="base">Base</option><option value="worn">Worn</option><option value="consumable">Consumable</option></select></div></div><div class="field"><label for="gNote">Notes</label><textarea id="gNote" placeholder="Brand, model, details…"></textarea></div><div class="inlineform"><button class="btn primary" id="saveGear" value="default">Save gear</button><button class="btn" value="cancel">Cancel</button></div></form></dialog>
+<dialog id="gearDialog"><form method="dialog" id="gearForm" class="panel" style="width:min(440px,calc(100vw - 28px));margin:0"><div class="heading"><h2 id="gearDialogTitle">Add gear</h2><button class="iconbtn" value="cancel" formnovalidate aria-label="Close">×</button></div><div class="field"><label for="gName">Name</label><input id="gName" maxlength="100" placeholder="e.g. Sleeping bag"></div><div class="field-row"><div class="field"><label for="gWeight">Weight (g)</label><input id="gWeight" type="number" min="0" step="0.1"></div><div class="field"><label for="gType">Type</label><select id="gType"><option value="base">Base</option><option value="worn">Worn</option><option value="consumable">Consumable</option></select></div></div><div class="field"><label for="gNote">Notes</label><textarea id="gNote" placeholder="Brand, model, details…"></textarea></div><div class="inlineform"><button class="btn primary" id="saveGear" value="default">Save gear</button><button class="btn" value="cancel" formnovalidate>Cancel</button></div></form></dialog>
 <dialog id="addToDialog"><div class="dialog-panel"><div class="heading"><div><h2>Add gear to backpack</h2><p class="sub" id="addToGearName"></p></div><button class="iconbtn" id="closeAddTo" aria-label="Close">×</button></div><div class="field"><label for="addToPackSelect">Choose backpack</label><select id="addToPackSelect"></select></div><div class="dialog-actions"><button class="btn" id="cancelAddTo">Cancel</button><button class="btn primary" id="confirmAddTo">Add to backpack</button></div></div></dialog>
 <dialog id="packDialog"><form method="dialog" class="panel" style="width:min(400px,calc(100vw - 28px));margin:0"><div class="heading"><h2>New backpack</h2><button class="iconbtn" value="cancel">×</button></div><div class="field"><label for="pName">Backpack name</label><input id="pName" required maxlength="80" placeholder="e.g. 40L hiking pack"></div><div class="inlineform"><button class="btn primary" id="savePack" value="default">Create backpack</button><button class="btn" value="cancel">Cancel</button></div></form></dialog>
 <dialog id="categoryDialog"><div class="dialog-panel"><div class="heading"><div><h2>Manage categories</h2><p class="sub">Drag categories to change their order.</p></div><button class="iconbtn" id="closeCategoryDialog" aria-label="Close">×</button></div><div id="categorySortList" class="manage-list"></div><div class="inlineform"><input id="newCategory" placeholder="New category name" maxlength="40"><button class="btn primary" id="addCategory">Add</button></div><div class="dialog-actions"><button class="btn" id="doneCategories">Done</button></div></div></dialog>
+<dialog id="appDialog"><div class="dialog-panel app-dialog-panel"><div class="heading"><h2 id="appDialogTitle">Notice</h2></div><p id="appDialogMessage" class="dialog-message"></p><div id="appDialogInputWrap" class="field hidden"><label id="appDialogInputLabel" for="appDialogInput">Name</label><input id="appDialogInput" maxlength="100" autocomplete="off"></div><div class="dialog-actions"><button class="btn" id="appDialogCancel">Cancel</button><button class="btn primary" id="appDialogOk">OK</button></div></div></dialog>
 <script>
 (()=>{'use strict';
 const KEY='pack_organizer_v1', CATS=['Shelter','Sleeping','Clothing','Cooking','Water','Food','Navigation','Electronics','Safety','Hygiene','Other'];
@@ -211,9 +308,49 @@ function download(obj,name){
  const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
 }
+function appDialog({kind='alert',title='Notice',message='',value='',label='Name',ok='OK'}){
+ return new Promise(resolve=>{
+  const d=$('appDialog'),wrap=$('appDialogInputWrap'),input=$('appDialogInput'),cancel=$('appDialogCancel'),accept=$('appDialogOk');
+  $('appDialogTitle').textContent=title;$('appDialogMessage').textContent=message;
+  wrap.classList.toggle('hidden',kind!=='prompt');$('appDialogInputLabel').textContent=label;input.value=value;
+  cancel.classList.toggle('hidden',kind==='alert');accept.textContent=ok;
+  let settled=false;const finish=result=>{if(settled)return;settled=true;d.close();resolve(result);};
+  cancel.onclick=()=>finish(null);accept.onclick=()=>finish(kind==='prompt'?input.value:(kind==='confirm'));
+  d.oncancel=e=>{e.preventDefault();finish(null);};
+  d.showModal();if(kind==='prompt'){input.focus();input.select();}else accept.focus();
+ });
+}
+const uiAlert=message=>appDialog({kind:'alert',title:'Pack Organizer',message});
+const uiConfirm=message=>appDialog({kind:'confirm',title:'Please confirm',message,ok:'Continue'}).then(x=>x===true);
+const uiPrompt=(message,value,label='Name')=>appDialog({kind:'prompt',title:'Edit name',message,value,label,ok:'Save'});
 function importFile(file,done){
- const r=new FileReader();r.onload=()=>{try{done(JSON.parse(r.result));}catch(e){alert('Invalid backup file or unsupported format.');}};
- r.onerror=()=>alert('Could not read file.');r.readAsText(file);
+ const reader=new FileReader();
+ reader.onload=()=>{try{Promise.resolve(done(JSON.parse(reader.result))).catch(e=>{console.warn(e);uiAlert('Invalid backup file or unsupported format.');});}catch(e){console.warn(e);uiAlert('Invalid backup file or unsupported format.');}};
+ reader.onerror=()=>uiAlert('Could not read file.');
+ reader.readAsText(file);
+}
+async function restoreFullBackupData(d){
+ if(d.kind!=='pack-organizer-full-backup'||!d.data||!Array.isArray(d.data.gear)||!Array.isArray(d.data.packs))throw new Error('Invalid full backup format');
+ const gear=d.data.gear;
+ if(gear.some(g=>!g||typeof g.id!=='string'||!g.id||typeof g.name!=='string'||!g.name.trim()||!Number.isFinite(Number(g.weight))||Number(g.weight)<0||!validType(g.type))||new Set(gear.map(g=>g.id)).size!==gear.length)throw new Error('Invalid gear records in backup');
+ const gearIds=new Set(gear.map(g=>g.id)),gearMap=new Map(gear.map(g=>[g.id,g]));
+ if(d.data.packs.some(p=>!p||typeof p.id!=='string'||!p.id||typeof p.name!=='string'||!Array.isArray(p.items)||new Set(p.items.map(x=>x?.gearId)).size!==p.items.length||p.items.some(x=>!x||!gearIds.has(x.gearId))))throw new Error('Invalid backpack records in backup');
+ if(new Set(d.data.packs.map(p=>p.id)).size!==d.data.packs.length)throw new Error('Duplicate backpack IDs');
+ const restoredGear=gear.map(g=>({...g,weight:Number(g.weight),note:String(g.note||''),type:g.type}));
+ const restoredPacks=d.data.packs.map(source=>{
+  const categories=Array.isArray(source.categories)?[...new Set(source.categories.filter(c=>typeof c==='string'&&c.trim()).map(c=>c.trim()))]:[];
+  if(!categories.length)categories.push('Uncategorized');
+  const items=source.items.map(x=>{
+   const category=categories.includes(x.category)?x.category:'Uncategorized';
+   if(!categories.includes(category))categories.push(category);
+   return {...x,qty:normalQty(x.qty),type:validType(x.type)?x.type:gearMap.get(x.gearId).type,category,optional:!!x.optional,packed:!!x.packed};
+  });
+  const baseGoal=source.baseGoal===''||source.baseGoal==null?'':Number(source.baseGoal);
+  if(baseGoal!==''&&(!Number.isFinite(baseGoal)||baseGoal<0))throw new Error('Invalid base weight goal');
+  return {...source,categories,items,baseGoal,collapsedCategories:Array.isArray(source.collapsedCategories)?source.collapsedCategories.filter(c=>categories.includes(c)):[]};
+ });
+ if(!await uiConfirm('Replace all current Pack Organizer data with this full backup? This replaces the gear list and every backpack.'))return false;
+ state={gear:restoredGear,packs:restoredPacks};activePack=null;packing=false;save();show('backpacks');await uiAlert('Full backup restored.');return true;
 }
 function renderPacks(){
  $('packList').innerHTML=state.packs.length?state.packs.map(p=>{
@@ -241,22 +378,30 @@ function renderPack(){
  $('baseGoal').value=p.baseGoal||'';
  $('goalStatus').textContent=p.baseGoal?(base<=Number(p.baseGoal)?weight(Number(p.baseGoal)-base)+' under goal':weight(base-Number(p.baseGoal))+' over goal'):'Set a goal in grams';
  const byCategory=p.categories.map(name=>({name,value:included.filter(x=>x.type!=='worn'&&x.category===name).reduce((s,x)=>s+x.g.weight*x.qty,0)})).filter(x=>x.value>0);
- drawDonut(byCategory,packWeight);
- renderTopItems(entries);
+ drawDonut(byCategory,packWeight);renderTopItems(entries);
+ $('view-pack').classList.toggle('packing-mode',packing);
  $('packingMode').classList.toggle('primary',packing);$('packingMode').textContent=packing?'Exit packing mode':'Packing mode';
  $('manageCategories').classList.toggle('hidden',packing);
- $('packContents').innerHTML=p.categories.map((cat,index)=>{
+ const header='<div class="contents-table-header"><span>Item</span><span>Qty</span><span>Weight</span></div>';
+ const categories=p.categories.map(cat=>{
   const rows=entries.filter(x=>x.category===cat),collapsed=p.collapsedCategories.includes(cat);
+  const categoryWeight=rows.filter(x=>!x.optional).reduce((sum,x)=>sum+x.g.weight*x.qty,0);
+  const pct=skinOut?Math.round(categoryWeight/skinOut*100):0;
   const items=rows.map(x=>{
-   const typeBtns='<div class="type-controls" title="Backpack-only item type"><button class="type-icon '+(x.type==='consumable'?'selected':'')+'" data-item-type="consumable" data-item-id="'+esc(x.gearId)+'" aria-label="Toggle consumable" title="Consumable (click again for base)">C</button><button class="type-icon '+(x.type==='worn'?'selected':'')+'" data-item-type="worn" data-item-id="'+esc(x.gearId)+'" aria-label="Toggle worn" title="Worn (click again for base)">W</button></div>';
+   const typeBtns='<span class="type-controls" title="Backpack-only item type"><button class="type-icon '+(x.type==='consumable'?'selected':'')+'" data-item-type="consumable" data-item-id="'+esc(x.gearId)+'" aria-label="Toggle consumable" title="Consumable (click again for base)">C</button><button class="type-icon '+(x.type==='worn'?'selected':'')+'" data-item-type="worn" data-item-id="'+esc(x.gearId)+'" aria-label="Toggle worn" title="Worn (click again for base)">W</button></span>';
    const qty='<input class="qty-input" type="number" min="1" step="1" value="'+x.qty+'" data-qty="'+esc(x.gearId)+'" aria-label="Quantity of '+esc(x.g.name)+'">';
    const opt='<label class="optional"><input type="checkbox" data-optional="'+esc(x.gearId)+'" '+(x.optional?'checked':'')+'>Optional</label>';
-   const mobileControls='<div class="mobile-item-controls"><select class="move-category" data-move-category="'+esc(x.gearId)+'" aria-label="Move '+esc(x.g.name)+' to category">'+p.categories.map(c=>'<option value="'+esc(c)+'" '+(c===x.category?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select><span class="reorder-controls"><button type="button" data-reorder-item="'+esc(x.gearId)+'" data-direction="up" aria-label="Move up">↑</button><button type="button" data-reorder-item="'+esc(x.gearId)+'" data-direction="down" aria-label="Move down">↓</button></span></div>';
-   return '<div class="row pack-row" data-drop-item="'+esc(x.gearId)+'"><span class="item-drag-handle" draggable="true" data-drag-item="'+esc(x.gearId)+'" title="Drag to move">⠿</span><label class="packing"><input type="checkbox" data-packed="'+esc(x.gearId)+'" '+(x.packed?'checked':'')+' '+(packing?'':'disabled')+' aria-label="Packed '+esc(x.g.name)+'"></label><div class="row-main"><b>'+esc(x.g.name)+'</b><small>'+esc(x.g.type)+' in gear list'+(x.g.note?' · <span class="pack-note">'+esc(x.g.note)+'</span>':'')+'</small></div>'+(packing?'<span class="chip">'+esc(x.type)+'</span>':typeBtns+qty+opt+mobileControls)+'<span class="weight">'+(x.optional?'Optional':weight(x.g.weight*x.qty))+'</span>'+(packing?'':'<button class="iconbtn" data-remove-item="'+esc(x.gearId)+'" aria-label="Remove item">×</button>')+'</div>';
+   const catSelect='<select class="move-category" data-move-category="'+esc(x.gearId)+'" aria-label="Move '+esc(x.g.name)+' to category">'+p.categories.map(c=>'<option value="'+esc(c)+'" '+(c===x.category?'selected':'')+'>'+esc(c)+'</option>').join('')+'</select>';
+   const reorder='<span class="reorder-controls"><button type="button" data-reorder-item="'+esc(x.gearId)+'" data-direction="up" aria-label="Move up">↑</button><button type="button" data-reorder-item="'+esc(x.gearId)+'" data-direction="down" aria-label="Move down">↓</button></span>';
+   const more='<details class="mobile-more"><summary aria-label="More item actions">•••</summary><div class="mobile-more-panel">'+typeBtns+opt+catSelect+reorder+'</div></details>';
+   const packed='<label class="packing"><input type="checkbox" data-packed="'+esc(x.gearId)+'" '+(x.packed?'checked':'')+' '+(packing?'':'disabled')+' aria-label="Packed '+esc(x.g.name)+'"></label>';
+   const controls=packing?'<span class="chip">'+esc(x.type)+'</span>':typeBtns+opt+more;
+   return '<div class="row pack-row" data-drop-item="'+esc(x.gearId)+'"><span class="item-drag-handle" draggable="true" data-drag-item="'+esc(x.gearId)+'" title="Drag to move" aria-label="Drag to move '+esc(x.g.name)+'">⠿</span>'+packed+'<div class="row-main"><div class="item-main-line"><b>'+esc(x.g.name)+'</b>'+controls+'</div>'+(x.g.note?'<small>'+esc(x.g.note)+'</small>':'')+'</div>'+qty+'<span class="weight">'+(x.optional?'Optional':weight(x.g.weight*x.qty))+'</span>'+(packing?'':'<button class="iconbtn remove-item" data-remove-item="'+esc(x.gearId)+'" aria-label="Remove item">×</button>')+'</div>';
   }).join('');
-  const add=packing?'':'<div class="inline-add"><input type="search" data-add-search="'+esc(cat)+'" placeholder="Add gear to '+esc(cat)+'…" autocomplete="off"><div class="suggestions"></div></div>';
-  return '<div class="category" data-category="'+esc(cat)+'" data-drop-category="'+esc(cat)+'"><div class="category-head"><button class="category-title" data-rename-category="'+esc(cat)+'" title="Click to rename">'+esc(cat)+'</button><button class="collapse-btn" data-collapse-category="'+esc(cat)+'" aria-label="'+(collapsed?'Expand':'Collapse')+' category">'+(collapsed?'＋':'−')+'</button></div>'+(collapsed?'':'<div class="category-items">'+(items||'<p class="note">No items yet.</p>')+add+'</div>')+'</div>';
- }).join('')||'<div class="empty">No categories. Use Manage categories to add one.</div>';
+  const add=packing?'':'<div class="inline-add"><input type="search" data-add-search="'+esc(cat)+'" placeholder="＋ Add to '+esc(cat)+'…" autocomplete="off" aria-label="Search gear to add to '+esc(cat)+'"><div class="suggestions"></div></div>';
+  return '<section class="category" data-category="'+esc(cat)+'" data-drop-category="'+esc(cat)+'"><div class="category-head"><button class="category-title" data-rename-category="'+esc(cat)+'" title="Click to rename"><span class="category-name">'+esc(cat)+'</span><small class="category-meta">'+rows.length+' items · '+pct+'%</small></button><strong class="category-weight">'+weight(categoryWeight)+'</strong><button class="collapse-btn" data-collapse-category="'+esc(cat)+'" aria-label="'+(collapsed?'Expand':'Collapse')+' category">'+(collapsed?'＋':'−')+'</button></div>'+(collapsed?'':'<div class="category-items">'+(items||'<p class="note">No items yet.</p>')+add+'</div>')+'</section>';
+ }).join('');
+ $('packContents').innerHTML=header+categories;
  if(!packing)$('packContents').querySelectorAll('[data-add-search]').forEach(input=>input.addEventListener('input',()=>renderSuggestions(input)));
 }
 function renderTopItems(entries){
@@ -267,15 +412,23 @@ function renderTopItems(entries){
 function renderSuggestions(input){
  const cat=input.dataset.addSearch,q=input.value.trim().toLowerCase(),box=input.parentElement.querySelector('.suggestions');
  if(!q){box.innerHTML='';return;}
- const matches=state.gear.filter(g=>g.name.toLowerCase().includes(q)).sort((a,b)=>a.name.toLowerCase().indexOf(q)-b.name.toLowerCase().indexOf(q)).slice(0,6);
+ const p=pack();
+ const matches=state.gear.filter(g=>g.name.toLowerCase().includes(q)).sort((a,b)=>a.name.toLowerCase().indexOf(q)-b.name.toLowerCase().indexOf(q)).slice(0,8);
  if(matches.length){
-  box.innerHTML=matches.map(g=>'<button class="suggestion" data-suggest-gear="'+esc(g.id)+'" data-suggest-category="'+esc(cat)+'">'+esc(g.name)+'<small>'+weight(g.weight)+' · '+esc(g.type)+'</small></button>').join('');
+  box.innerHTML=matches.map(g=>{
+   const existing=p?.items.find(x=>x.gearId===g.id);
+   const tag=existing?'<span class="already-tag">Already in '+esc(existing.category)+'</span>':'';
+   const action=existing?'Add +1':'Add';
+   const move=existing&&existing.category!==cat?' · moves to '+esc(cat):'';
+   return '<button class="suggestion" data-suggest-gear="'+esc(g.id)+'" data-suggest-category="'+esc(cat)+'"><span class="suggestion-top"><b>'+esc(g.name)+'</b>'+tag+'<span class="suggestion-action">'+action+'</span></span><small>'+weight(g.weight)+' · '+esc(g.type)+move+'</small></button>';
+  }).join('');
  }else{
   box.innerHTML='<button class="suggestion" data-create-gear="1" data-suggest-category="'+esc(cat)+'" data-create-name="'+esc(input.value.trim())+'">＋ Create “'+esc(input.value.trim())+'” in gear list<small>Opens the gear form; it will be added to this category.</small></button>';
  }
 }
 function addGearToPack(id,category,targetPack){
  const p=targetPack||pack(),g=state.gear.find(x=>x.id===id);if(!p||!g)return;
+ if(!p.categories.includes(category))p.categories.push(category);
  const existing=p.items.find(x=>x.gearId===id);
  if(existing){existing.qty=normalQty(existing.qty)+1;existing.category=category;}
  else p.items.push({gearId:id,qty:1,category,type:g.type,optional:false,packed:false});
@@ -309,7 +462,7 @@ function renderGear(){
 let pendingAddToGear=null;
 function openAddToGear(id){
  const g=state.gear.find(x=>x.id===id);if(!g)return;
- if(!state.packs.length){alert('Create a backpack first.');return;}
+ if(!state.packs.length){uiAlert('Create a backpack first.');return;}
  pendingAddToGear=id;$('addToGearName').textContent=g.name;
  $('addToPackSelect').innerHTML=state.packs.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
  $('addToDialog').showModal();
@@ -321,7 +474,7 @@ function openGear(id,category,initialName){
  editingGear=id||null;pendingAddCategory=category??null;
  const g=state.gear.find(x=>x.id===id);
  $('gearDialogTitle').textContent=g?'Edit gear':'Add gear';
- $('gName').value=g?.name||initialName||'';$('gWeight').value=g?.weight??'';$('gType').value=g?.type||'base';$('gNote').value=g?.note||'';
+ $('gName').value=g?.name||initialName||'';$('gWeight').value=g?.weight??0;$('gType').value=g?.type||'base';$('gNote').value=g?.note||'';
  $('gearDialog').showModal();
 }
 function addCategory(p,name){
@@ -362,16 +515,16 @@ $('saveGear').onclick=e=>{if(!$('gName').value.trim()||$('gWeight').value===''){
 $('packingMode').onclick=()=>{packing=!packing;renderPack()};
 $('topMode').onclick=()=>{topMode=topMode==='base'?'all':'base';renderPack()};
 $('baseGoal').addEventListener('change',()=>{const p=pack();const v=Number($('baseGoal').value);p.baseGoal=Number.isFinite(v)&&v>0?v:'';save();renderPack()});
-$('renamePack').onclick=()=>{const p=pack(),n=prompt('Backpack name',p.name);if(n?.trim()){p.name=n.trim();save();renderPack()}};
-$('deletePack').onclick=()=>{const p=pack();if(confirm('Delete "'+p.name+'"? This cannot be undone.')){state.packs=state.packs.filter(x=>x.id!==p.id);save();show('backpacks')}};
+$('renamePack').onclick=async()=>{const p=pack(),n=await uiPrompt('Enter a new backpack name.',p.name,'Backpack name');if(n?.trim()){p.name=n.trim();save();renderPack()}};
+$('deletePack').onclick=async()=>{const p=pack();if(await uiConfirm('Delete "'+p.name+'"? This cannot be undone.')){state.packs=state.packs.filter(x=>x.id!==p.id);save();show('backpacks')}};
 $('manageCategories').onclick=()=>{renderCategoryManager();$('categoryDialog').showModal()};
 $('closeCategoryDialog').onclick=()=>$('categoryDialog').close();$('doneCategories').onclick=()=>$('categoryDialog').close();
 $('addCategory').onclick=()=>{const p=pack(),n=$('newCategory').value;if(addCategory(p,n)){$('newCategory').value='';renderCategoryManager();renderPack()}};
 $('closeAddTo').onclick=()=>$('addToDialog').close();$('cancelAddTo').onclick=()=>$('addToDialog').close();
-$('confirmAddTo').onclick=()=>{const p=state.packs.find(x=>x.id===$('addToPackSelect').value);if(p&&pendingAddToGear){addGearToPack(pendingAddToGear,p.categories[0]||'Uncategorized',p);$('addToDialog').close();renderBackups();}pendingAddToGear=null;};
+$('confirmAddTo').onclick=()=>{const p=state.packs.find(x=>x.id===$('addToPackSelect').value);if(p&&pendingAddToGear){addGearToPack(pendingAddToGear,'Uncategorized',p);$('addToDialog').close();renderBackups();}pendingAddToGear=null;};
 
 $('gearListSearch').oninput=renderGear;$('gearTypeFilter').onchange=renderGear;
-document.addEventListener('click',e=>{
+document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-open-pack],[data-suggest-gear],[data-create-gear],[data-remove-item],[data-edit-gear],[data-delete-gear],[data-export-pack],[data-item-type],[data-reorder-item],[data-reorder-category],[data-add-to-gear],[data-collapse-category],[data-rename-category],[data-delete-category]');
  if(!b)return;
  if(b.dataset.openPack){activePack=b.dataset.openPack;packing=false;show('pack');}
@@ -379,15 +532,15 @@ document.addEventListener('click',e=>{
  if(b.dataset.createGear)openGear(null,b.dataset.suggestCategory,b.dataset.createName);
  if(b.dataset.removeItem){const p=pack();p.items=p.items.filter(x=>x.gearId!==b.dataset.removeItem);save();renderPack();}
  if(b.dataset.editGear)openGear(b.dataset.editGear);
- if(b.dataset.deleteGear){const id=b.dataset.deleteGear;if(state.packs.some(p=>p.items.some(x=>x.gearId===id))){alert('Remove this item from backpacks before deleting it.');return}if(confirm('Delete this gear item?')){state.gear=state.gear.filter(x=>x.id!==id);save();renderGear()}}
+ if(b.dataset.deleteGear){const id=b.dataset.deleteGear;if(state.packs.some(p=>p.items.some(x=>x.gearId===id))){uiAlert('Remove this item from backpacks before deleting it.');return}if(await uiConfirm('Delete this gear item?')){state.gear=state.gear.filter(x=>x.id!==id);save();renderGear()}}
  if(b.dataset.exportPack){const p=state.packs.find(x=>x.id===b.dataset.exportPack);download({kind:'pack-organizer-backpack',version:1,backpack:p},p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json')}
  if(b.dataset.itemType){const item=pack().items.find(x=>x.gearId===b.dataset.itemId);if(item){item.type=item.type===b.dataset.itemType?'base':b.dataset.itemType;save();renderPack();}}
  if(b.dataset.addToGear)openAddToGear(b.dataset.addToGear);
  if(b.dataset.reorderCategory){const p=pack(),idx=p.categories.indexOf(b.dataset.reorderCategory),target=idx+(b.dataset.direction==='up'?-1:1);if(idx>=0&&target>=0&&target<p.categories.length){const moved=p.categories.splice(idx,1)[0];p.categories.splice(target,0,moved);save();renderCategoryManager();renderPack();}}
  if(b.dataset.reorderItem){const p=pack(),idx=p.items.findIndex(x=>x.gearId===b.dataset.reorderItem),item=p.items[idx];if(item){const same=p.items.map((x,i)=>({x,i})).filter(o=>o.x.category===item.category);const pos=same.findIndex(o=>o.i===idx),neighbor=same[pos+(b.dataset.direction==='up'?-1:1)];if(neighbor){p.items.splice(idx,1);const target=p.items.findIndex(x=>x.gearId===neighbor.x.gearId);p.items.splice(target+(b.dataset.direction==='down'?1:0),0,item);save();renderPack();}}}
  if(b.dataset.collapseCategory){const p=pack(),cat=b.dataset.collapseCategory;if(p.collapsedCategories.includes(cat))p.collapsedCategories=p.collapsedCategories.filter(x=>x!==cat);else p.collapsedCategories.push(cat);save();renderPack();}
- if(b.dataset.renameCategory){const p=pack(),old=b.dataset.renameCategory,n=prompt('Rename category',old);if(n?.trim()&&n.trim()!==old&&!p.categories.some(c=>c.toLowerCase()===n.trim().toLowerCase())){const next=n.trim();p.categories=p.categories.map(c=>c===old?next:c);p.items.forEach(x=>{if(x.category===old)x.category=next});p.collapsedCategories=p.collapsedCategories.map(c=>c===old?next:c);save();renderPack();}}
- if(b.dataset.deleteCategory){const p=pack(),cat=b.dataset.deleteCategory;if(!confirm('Delete category "'+cat+'"? Its items will move to Uncategorized.'))return;const has=p.items.some(x=>x.category===cat);p.categories=p.categories.filter(x=>x!==cat);p.collapsedCategories=p.collapsedCategories.filter(x=>x!==cat);if(has){if(!p.categories.includes('Uncategorized'))p.categories.push('Uncategorized');p.items.forEach(x=>{if(x.category===cat)x.category='Uncategorized'});}if(!p.categories.length)p.categories=['Uncategorized'];save();renderCategoryManager();renderPack();}
+ if(b.dataset.renameCategory){const p=pack(),old=b.dataset.renameCategory,n=await uiPrompt('Enter the new category name.',old,'Category name');if(n?.trim()&&n.trim()!==old&&!p.categories.some(c=>c.toLowerCase()===n.trim().toLowerCase())){const next=n.trim();p.categories=p.categories.map(c=>c===old?next:c);p.items.forEach(x=>{if(x.category===old)x.category=next});p.collapsedCategories=p.collapsedCategories.map(c=>c===old?next:c);save();renderPack();}}
+ if(b.dataset.deleteCategory){const p=pack(),cat=b.dataset.deleteCategory;if(!await uiConfirm('Delete category "'+cat+'"? Its items will move to Uncategorized.'))return;const has=p.items.some(x=>x.category===cat);p.categories=p.categories.filter(x=>x!==cat);p.collapsedCategories=p.collapsedCategories.filter(x=>x!==cat);if(has){if(!p.categories.includes('Uncategorized'))p.categories.push('Uncategorized');p.items.forEach(x=>{if(x.category===cat)x.category='Uncategorized'});}if(!p.categories.length)p.categories=['Uncategorized'];save();renderCategoryManager();renderPack();}
 });
 let draggedItemId=null,touchDraggedItemId=null,touchDragActive=false;
 document.addEventListener('dragstart',e=>{
@@ -433,58 +586,46 @@ document.addEventListener('change',e=>{
  if(el.dataset.optional){const r=pack().items.find(x=>x.gearId===el.dataset.optional);if(r){r.optional=el.checked;save();renderPack();}}
  if(el.dataset.qty){const r=pack().items.find(x=>x.gearId===el.dataset.qty);if(r){r.qty=normalQty(el.value);save();renderPack();}}
  if(el.dataset.moveCategory){const p=pack(),r=p.items.find(x=>x.gearId===el.dataset.moveCategory);if(r){r.category=el.value;p.collapsedCategories=p.collapsedCategories.filter(c=>c!==el.value);save();renderPack();}}
- if(el.id==='importFull'&&el.files[0])importFile(el.files[0],d=>{
-  if(d.kind!=='pack-organizer-full-backup'||!d.data||!Array.isArray(d.data.gear)||!Array.isArray(d.data.packs))throw 0;
-  const gear=d.data.gear;
-  if(gear.some(g=>!g||typeof g.id!=='string'||!g.id||typeof g.name!=='string'||!g.name.trim()||!Number.isFinite(Number(g.weight))||Number(g.weight)<0||!validType(g.type))||new Set(gear.map(g=>g.id)).size!==gear.length)throw 0;
-  const gearIds=new Set(gear.map(g=>g.id)),gearMap=new Map(gear.map(g=>[g.id,g]));
-  if(d.data.packs.some(p=>!p||typeof p.id!=='string'||!p.id||typeof p.name!=='string'||!Array.isArray(p.items)||new Set(p.items.map(x=>x?.gearId)).size!==p.items.length||p.items.some(x=>!x||!gearIds.has(x.gearId))))throw 0;
-  if(new Set(d.data.packs.map(p=>p.id)).size!==d.data.packs.length)throw 0;
-  const restoredGear=gear.map(g=>({...g,weight:Number(g.weight),note:String(g.note||''),type:g.type}));
-  const restoredPacks=d.data.packs.map(source=>{
-   const categories=Array.isArray(source.categories)?source.categories.filter(c=>typeof c==='string'&&c.trim()).map(c=>c.trim()):[];
-   if(!categories.length)categories.push('Uncategorized');
-   const items=source.items.map(x=>{
-    const category=categories.includes(x.category)?x.category:'Uncategorized';
-    if(!categories.includes(category))categories.push(category);
-    return {...x,qty:normalQty(x.qty),type:validType(x.type)?x.type:gearMap.get(x.gearId).type,category,optional:!!x.optional,packed:!!x.packed};
-   });
-   const baseGoal=source.baseGoal===''||source.baseGoal==null?'':Number(source.baseGoal);
-   if(baseGoal!==''&&(!Number.isFinite(baseGoal)||baseGoal<0))throw 0;
-   return {...source,categories,items,baseGoal,collapsedCategories:Array.isArray(source.collapsedCategories)?source.collapsedCategories.filter(c=>categories.includes(c)):[]};
-  });
-  if(!confirm('Replace all current Pack Organizer data with this full backup? This replaces the gear list and every backpack.'))return;
-  state={gear:restoredGear,packs:restoredPacks};activePack=null;packing=false;save();show('backpacks');alert('Full backup restored.');
- });
- if(el.id==='importGear'&&el.files[0])importFile(el.files[0],d=>{
+ if(el.id==='importFull'&&el.files[0])importFile(el.files[0],async d=>{await restoreFullBackupData(d);});
+ if(el.id==='importGear'&&el.files[0])importFile(el.files[0],async d=>{
   if(d.kind!=='pack-organizer-gear'||!Array.isArray(d.gear)||d.gear.some(g=>!g||typeof g.id!=='string'||!g.id||typeof g.name!=='string'||!Number.isFinite(Number(g.weight))||Number(g.weight)<0||!validType(g.type))||new Set(d.gear.map(g=>g.id)).size!==d.gear.length)throw 0;
   const ids=new Set(d.gear.map(g=>g.id)),referenced=state.packs.flatMap(p=>p.items.map(x=>x.gearId)).filter(id=>!ids.has(id));
-  if(referenced.length){alert('Cannot restore this gear list: some items are used in your backpacks. Restore matching backpack backups or remove those items first.');return}
-  if(!confirm('Replace your current gear list with '+d.gear.length+' items?'))return;
-  state.gear=d.gear.map(g=>({...g,weight:Number(g.weight),note:String(g.note||''),type:g.type}));save();renderGear();renderBackups();alert('Gear list restored.');
+  if(referenced.length){uiAlert('Cannot restore this gear list: some items are used in your backpacks. Restore matching backpack backups or remove those items first.');return}
+  if(!await uiConfirm('Replace your current gear list with '+d.gear.length+' items?'))return;
+  state.gear=d.gear.map(g=>({...g,weight:Number(g.weight),note:String(g.note||''),type:g.type}));save();renderGear();renderBackups();uiAlert('Gear list restored.');
  });
- if(el.id==='importNewPack'&&el.files[0])importFile(el.files[0],d=>{
+ if(el.id==='importNewPack'&&el.files[0])importFile(el.files[0],async d=>{
   if(d.kind!=='pack-organizer-backpack'||!d.backpack||!Array.isArray(d.backpack.items))throw 0;
   const source=d.backpack;if(source.items.some(x=>!x||typeof x.gearId!=='string')||new Set(source.items.map(x=>x.gearId)).size!==source.items.length)throw 0;
-  const missing=source.items.filter(x=>!state.gear.some(g=>g.id===x.gearId));if(missing.length){alert('Restore the matching gear list first. This backpack refers to '+missing.length+' gear item(s) not currently in your library.');return}
+  const missing=source.items.filter(x=>!state.gear.some(g=>g.id===x.gearId));if(missing.length){uiAlert('Restore the matching gear list first. This backpack refers to '+missing.length+' gear item(s) not currently in your library.');return}
   const categories=Array.isArray(source.categories)&&source.categories.length?source.categories.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()):[...CATS];if(!categories.length)categories.push('Uncategorized');
   const restored={...source,id:state.packs.some(p=>p.id===source.id)?uid():(source.id||uid()),name:String(source.name||'Imported backpack').slice(0,80),categories,baseGoal:source.baseGoal??'',collapsedCategories:Array.isArray(source.collapsedCategories)?source.collapsedCategories:[],items:source.items.map(x=>({...x,qty:normalQty(x.qty),type:validType(x.type)?x.type:state.gear.find(g=>g.id===x.gearId).type,category:categories.includes(x.category)?x.category:categories[0],optional:!!x.optional,packed:!!x.packed}))};
-  state.packs.push(restored);save();renderBackups();alert('Backpack imported.');
+  state.packs.push(restored);save();renderBackups();uiAlert('Backpack imported.');
  });
  if(el.dataset.importPack&&el.files[0]){
   const id=el.dataset.importPack;importFile(el.files[0],d=>{
    if(d.kind!=='pack-organizer-backpack'||!d.backpack||!Array.isArray(d.backpack.items))throw 0;
    const i=state.packs.findIndex(p=>p.id===id);if(i<0)throw 0;
-   const missing=d.backpack.items.filter(x=>!x||!state.gear.some(g=>g.id===x.gearId));if(missing.length){alert('Cannot restore this backpack: '+missing.length+' gear item(s) are missing. Import the matching gear list first.');return}
+   const missing=d.backpack.items.filter(x=>!x||!state.gear.some(g=>g.id===x.gearId));if(missing.length){uiAlert('Cannot restore this backpack: '+missing.length+' gear item(s) are missing. Import the matching gear list first.');return}
    const categories=Array.isArray(d.backpack.categories)&&d.backpack.categories.length?d.backpack.categories:[...CATS];
    if(d.backpack.items.some(x=>!x||typeof x.gearId!=='string')||new Set(d.backpack.items.map(x=>x.gearId)).size!==d.backpack.items.length)throw 0;
    const restored={...d.backpack,id,categories,baseGoal:d.backpack.baseGoal??'',collapsedCategories:Array.isArray(d.backpack.collapsedCategories)?d.backpack.collapsedCategories:[],items:d.backpack.items.map(x=>({...x,qty:normalQty(x.qty),type:validType(x.type)?x.type:state.gear.find(g=>g.id===x.gearId).type,category:categories.includes(x.category)?x.category:categories[0],optional:!!x.optional,packed:!!x.packed}))};
-   state.packs[i]=restored;save();renderBackups();alert('Backpack restored.');
+   state.packs[i]=restored;save();renderBackups();uiAlert('Backpack restored.');
   });
  }
 });
 $('exportGear').onclick=()=>download({kind:'pack-organizer-gear',version:1,gear:state.gear},'gear-list.json');
-$('exportFull').onclick=()=>download({kind:'pack-organizer-full-backup',version:1,exportedAt:new Date().toISOString(),data:{gear:state.gear,packs:state.packs}},'pack-organizer-full-backup.json');
+function makeFullBackup(){return {kind:'pack-organizer-full-backup',version:1,exportedAt:new Date().toISOString(),data:{gear:state.gear,packs:state.packs}};}
+$('exportFull').onclick=()=>download(makeFullBackup(),'pack-organizer-full-backup.json');
+$('copyFullBackup').onclick=async()=>{
+ const json=JSON.stringify(makeFullBackup(),null,2);$('fullBackupText').value=json;
+ try{await navigator.clipboard.writeText(json);await uiAlert('Full backup copied to the clipboard.');}
+ catch(e){$('fullBackupText').focus();$('fullBackupText').select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}if(ok)await uiAlert('Full backup copied to the clipboard.');else await uiAlert('The backup is in the text field. Select and copy it manually.');}
+};
+$('restorePastedBackup').onclick=async()=>{
+ const raw=$('fullBackupText').value.trim();if(!raw){await uiAlert('Paste a full backup JSON into the text field first.');return;}
+ try{await restoreFullBackupData(JSON.parse(raw));}catch(e){console.warn(e);await uiAlert('The pasted text is not a valid Pack Organizer full backup.');}
+};
 load();show('backpacks');
 })();
 </script></body></html>
