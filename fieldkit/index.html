@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f5f5f0"><meta name="application-version" content="0.1.3">
+<meta name="theme-color" content="#141916"><meta name="application-version" content="0.1.3">
 <title>Pack Organizer</title><link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#20231f;background:#f5f5f0;font-synthesis:none;--bg:#f5f5f0;--card:#fff;--line:#e4e5de;--muted:#777d73;--accent:#355b43;--soft:#e9efe7;--yellow:#e4bd53}
-*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit}button{cursor:pointer}header{position:sticky;top:0;z-index:5;background:#f5f5f0ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.shell{max-width:980px;margin:auto;padding:0 20px}.top{height:64px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:750;font-size:19px;letter-spacing:-.4px}.save{font-size:12px;color:var(--muted)}nav{display:flex;gap:8px;padding:0 0 12px}.tab{border:0;background:transparent;color:var(--muted);padding:9px 14px;border-radius:10px;font-size:14px}.tab.active{background:#263f31;color:white}.main{padding-top:26px;padding-bottom:70px}h1{font-size:31px;letter-spacing:-1.1px;margin:0}h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:0}.sub{color:var(--muted);font-size:13px;margin:5px 0 0}.heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-size:13px;color:#29332b}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.soft{background:var(--soft);border-color:#dbe5d9;color:#304c37}.btn.danger{color:#a53c33}.btn.small{padding:7px 10px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:13px}.row{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row-main{flex:1;min-width:0}.row-main b{display:block;font-size:14px;font-weight:600}.row-main small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.weight{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.actions{display:flex;gap:5px;align-items:center}.iconbtn{border:0;background:transparent;color:var(--muted);font-size:17px;padding:7px}.gear-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gear-option{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px;text-align:left;min-width:0}.gear-option:hover{border-color:#9bb39e}.gear-option .check{width:20px;height:20px;border:1px solid #b8beb5;border-radius:6px;flex:none;display:grid;place-items:center}.gear-option[aria-pressed=true] .check{background:var(--accent);color:#fff;border-color:var(--accent)}.gear-option b{display:block;font-size:13px}.gear-option small{color:var(--muted);font-size:11px}.chip{font-size:10px;color:#526a56;background:var(--soft);border-radius:50px;padding:4px 7px}.totals{display:flex;gap:18px;flex-wrap:wrap;margin:15px 0;color:var(--muted);font-size:12px}.totals strong{color:#283b2d;font-size:15px;display:block}.category{margin-top:16px}.category-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:13px;font-weight:650}.empty{padding:26px;text-align:center;color:var(--muted);font-size:13px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:600;color:#525b51}.field input,.field select,.field textarea,.search{width:100%;border:1px solid #dfe1d9;border-radius:9px;padding:11px;background:white;color:#222;min-height:42px}.field textarea{min-height:75px;resize:vertical}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none!important}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:15px}.toolbar .search{max-width:300px}.switch{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.switch input{accent-color:var(--accent);width:18px;height:18px}.back{background:none;border:0;color:var(--accent);padding:0 0 18px;font-size:13px}.stats-layout{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center}.donut{width:170px;height:170px;position:relative}.donut svg{transform:rotate(-90deg);width:100%;height:100%}.donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.donut-center strong{font-size:23px;letter-spacing:-1px}.donut-center small{color:var(--muted);font-size:11px}.legend{display:grid;gap:8px}.legend-row{display:flex;align-items:center;gap:8px;font-size:12px}.dot{width:9px;height:9px;border-radius:50%}.legend-row span:nth-child(2){flex:1}.legend-row small{color:var(--muted)}.optional{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}.optional input{accent-color:var(--accent)}.packing input{width:19px;height:19px;accent-color:var(--accent)}.note{font-size:12px;color:var(--muted);margin:7px 0 0}.empty-state{text-align:center;padding:35px 10px;color:var(--muted);font-size:13px}.inlineform{display:flex;gap:8px}.inlineform input{flex:1;min-width:0;border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px}@media(max-width:600px){.shell{padding:0 15px}.main{padding-top:20px}.heading{align-items:flex-start}h1{font-size:27px}.gear-grid{grid-template-columns:1fr}.stats-layout{grid-template-columns:120px 1fr;gap:12px}.donut{width:116px;height:116px}.donut-center strong{font-size:18px}.panel{padding:14px}.row{gap:8px}.weight{font-size:11px}.actions .btn{padding:7px}.field-row{grid-template-columns:1fr 1fr}}
+:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e5e9e4;background:#141916;font-synthesis:none;--bg:#141916;--card:#1d2520;--surface:#242e28;--line:#344139;--muted:#a0aaa1;--text:#e5e9e4;--accent:#8eb99a;--accent-strong:#355e43;--soft:#26372c;--yellow:#e4bd53}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}header{position:sticky;top:0;z-index:5;background:#141916ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.shell{max-width:980px;margin:auto;padding:0 20px}.top{height:64px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:750;font-size:19px;letter-spacing:-.4px}.save{font-size:12px;color:var(--muted)}nav{display:flex;gap:8px;padding:0 0 12px}.tab{border:0;background:transparent;color:var(--muted);padding:9px 14px;border-radius:10px;font-size:14px}.tab.active{background:#355e43;color:#fff}.main{padding-top:26px;padding-bottom:70px}h1{font-size:31px;letter-spacing:-1.1px;margin:0}h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:0}.sub{color:var(--muted);font-size:13px;margin:5px 0 0}.heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--text)}.btn.primary{background:#426c4d;border-color:#426c4d;color:white}.btn.soft{background:#26372c;border-color:#3a5140;color:#b9d5bf}.btn.danger{color:#e59a91}.btn.small{padding:7px 10px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:13px}.row{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row-main{flex:1;min-width:0}.row-main b{display:block;font-size:14px;font-weight:600}.row-main small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.weight{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.actions{display:flex;gap:5px;align-items:center}.iconbtn{border:0;background:transparent;color:var(--muted);font-size:17px;padding:7px}.gear-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gear-option{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;text-align:left;min-width:0}.gear-option:hover{border-color:#72977b}.gear-option b{display:block;font-size:13px}.gear-option small{color:var(--muted);font-size:11px}.chip{font-size:10px;color:#b9d5bf;background:var(--soft);border-radius:50px;padding:4px 7px}.totals{display:flex;gap:18px;flex-wrap:wrap;margin:15px 0;color:var(--muted);font-size:12px}.totals strong{color:var(--text);font-size:15px;display:block}.category{margin-top:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.category-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}.category-title{border:0;background:transparent;padding:5px 0;color:var(--text);font-size:14px;font-weight:700;text-align:left;flex:1}.collapse-btn{border:0;background:transparent;color:var(--muted);padding:5px 8px;font-size:13px}.empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:600;color:var(--muted)}.field input,.field select,.field textarea,.search,.inlineform input,.goal-row input,.inline-add input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#151d18;color:var(--text);min-height:40px}.field textarea{min-height:75px;resize:vertical}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none!important}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:15px}.toolbar .search{max-width:300px}.switch{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.switch input,.optional input{accent-color:var(--accent);width:18px;height:18px}.back{background:none;border:0;color:var(--accent);padding:0 0 18px;font-size:13px}.stats-layout{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center}.donut{width:170px;height:170px;position:relative}.donut svg{transform:rotate(-90deg);width:100%;height:100%}.donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.donut-center strong{font-size:23px;letter-spacing:-1px}.donut-center small{color:var(--muted);font-size:11px}.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:13px}.legend-row{display:flex;align-items:center;gap:7px;font-size:11px}.legend-row small{color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%}.optional{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}.packing input{width:19px;height:19px;accent-color:var(--accent)}.note{font-size:12px;color:var(--muted);margin:7px 0 0}.empty-state{text-align:center;padding:35px 10px;color:var(--muted);font-size:13px}.inlineform{display:flex;gap:8px}.inlineform input{flex:1;min-width:0}.weight-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:12px 0}.metric{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}.metric strong{display:block;font-size:15px;white-space:nowrap;letter-spacing:-.3px}.metric small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.goal-row{display:flex;align-items:center;gap:9px;margin:12px 0;font-size:12px;color:var(--muted)}.goal-row label{white-space:nowrap}.goal-row input{width:105px;min-height:34px;padding:6px 8px}.goal-row span{font-size:11px}.top-heaviest{border-top:1px solid var(--line);margin-top:17px;padding-top:13px}.top-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.top-item{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:12px;border-bottom:1px solid #2c3730}.top-item:last-child{border-bottom:0}.top-item b{font-weight:550;flex:1}.top-item small{color:var(--muted)}.type-controls{display:flex;gap:3px}.type-icon{width:25px;height:25px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);font-size:11px;font-weight:500;padding:0}.type-icon.selected{font-weight:900;color:#d7f0dc;background:#2c4934;border-color:#5f8c69}.qty-input{width:52px;min-height:29px;height:29px;border:1px solid var(--line);border-radius:7px;background:#151d18;color:var(--text);padding:3px 5px;text-align:center;font-size:12px}.inline-add{position:relative;padding:9px 0 3px}.inline-add input{min-height:37px;font-size:12px}.suggestions{position:relative;z-index:2;display:grid;gap:4px;padding-top:5px}.suggestion{width:100%;border:1px solid var(--line);border-radius:8px;background:#28352d;color:var(--text);padding:8px 10px;text-align:left;font-size:12px}.suggestion small{display:block;color:var(--muted);margin-top:2px}.manage-list{display:grid;gap:7px;margin:13px 0}.manage-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--surface)}.manage-item.dragging{opacity:.45}.drag-handle{cursor:grab;color:var(--muted);font-size:16px}.manage-item b{flex:1;font-size:13px}.manage-item button{border:0;background:transparent;color:var(--muted);padding:5px 7px}.dialog-panel{width:min(440px,calc(100vw - 28px));max-height:85vh;overflow:auto;margin:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:17px}.dialog-panel .heading{align-items:center;margin-bottom:12px}dialog{border:0;padding:0;background:transparent;color:var(--text);max-width:calc(100vw - 20px)}dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.row.pack-row{gap:7px}.row.pack-row .row-main{min-width:75px}.pack-note{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.section-collapse{display:none}@media(max-width:700px){.shell{padding:0 15px}.main{padding-top:20px}.heading{align-items:flex-start}h1{font-size:27px}.stats-layout{grid-template-columns:112px 1fr;gap:12px}.donut{width:108px;height:108px}.donut-center strong{font-size:17px}.weight-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric strong{font-size:13px}.panel{padding:13px}.row.pack-row{gap:5px}.pack-row .weight{font-size:10px}.type-icon{width:23px;height:23px}.qty-input{width:43px}.optional{font-size:10px}.actions .btn{padding:7px 9px}.field-row{grid-template-columns:1fr 1fr}.gear-grid{grid-template-columns:1fr}.goal-row{flex-wrap:wrap}.goal-row span{width:100%}}
 </style></head>
 <body>
 <header><div class="shell"><div class="top"><div class="brand">Pack Organizer</div><div class="save" id="saveState">Saved on this device</div></div><nav><button class="tab active" data-view="backpacks">Backpacks</button><button class="tab" data-view="gear">Gear list</button><button class="tab" data-view="data">Backups</button></nav></div></header>
@@ -17,11 +17,29 @@
 </section>
 <section id="view-pack" class="hidden">
  <button class="back" id="backPacks">← Back to backpacks</button>
- <div class="heading"><div><h1 id="packTitle">Backpack</h1><p class="sub">Select gear, organise it into categories and pack it.</p></div><div class="actions"><button class="btn" id="renamePack">Rename</button><button class="btn danger" id="deletePack">Delete</button></div></div>
- <div class="panel"><div class="stats-layout"><div class="donut"><svg viewBox="0 0 120 120" id="donut"></svg><div class="donut-center"><strong id="totalWeight">0 g</strong><small>Included weight</small></div></div><div><h2>Weight breakdown</h2><div class="legend" id="legend"></div><div class="totals"><div><strong id="packedWeight">0 g</strong>Packed</div><div><strong id="itemCount">0</strong>Items</div><div><strong id="optionalCount">0</strong>Optional</div></div><p class="note" id="typeBreakdown"></p></div></div></div>
- <div class="panel"><div class="heading"><div><h2>Backpack contents</h2><p class="sub">Optional items stay visible but are excluded from weight.</p></div><button class="btn soft" id="packingMode">Packing mode</button></div><div id="packContents"></div></div>
- <div class="panel"><div class="heading"><div><h2>Add from gear list</h2><p class="sub">Choose items from your reusable gear library.</p></div></div><div id="addGearPanel"><div class="toolbar"><input class="search" id="gearSearch" placeholder="Search gear…" aria-label="Search gear"></div><div class="gear-grid" id="gearChoices"></div></div></div>
- <div class="panel" id="manageCategories"><h2>Manage categories</h2><div class="inlineform"><input id="newCategory" placeholder="New category name"><button class="btn" id="addCategory">Add</button></div><p class="note">Categories belong to this backpack.</p></div>
+ <div class="heading"><div><h1 id="packTitle">Backpack</h1><p class="sub">Contents, item types and weights are independent for each backpack.</p></div><div class="actions"><button class="btn" id="renamePack">Rename</button><button class="btn danger" id="deletePack">Delete</button></div></div>
+ <div class="panel stats-panel">
+  <div class="stats-layout">
+   <div class="donut"><svg viewBox="0 0 120 120" id="donut"></svg><div class="donut-center"><strong id="totalWeight">0 g</strong><small>Base + consumable</small></div></div>
+   <div>
+    <h2>Weight statistics</h2>
+    <div class="weight-metrics">
+     <div class="metric"><strong id="baseWeight">0 g</strong><small>Base</small></div>
+     <div class="metric"><strong id="consumableWeight">0 g</strong><small>Consumable</small></div>
+     <div class="metric"><strong id="wornWeight">0 g</strong><small>Worn</small></div>
+     <div class="metric"><strong id="packedWeight">0 g</strong><small>Pack weight</small></div>
+     <div class="metric"><strong id="skinOutWeight">0 g</strong><small>Skin out</small></div>
+    </div>
+    <div class="goal-row"><label for="baseGoal">Base weight goal</label><input id="baseGoal" type="number" min="0" step="1" placeholder="g"><span id="goalStatus">Set a goal in grams</span></div>
+    <div class="legend" id="legend"></div>
+   </div>
+  </div>
+  <div class="top-heaviest"><div class="top-head"><h3>Heaviest items</h3><button class="btn small" id="topMode">Base only</button></div><div id="topItems"></div></div>
+ </div>
+ <div class="panel">
+  <div class="heading"><div><h2>Backpack contents</h2><p class="sub">Change an item’s type here without changing your gear library.</p></div><div class="actions"><button class="btn" id="manageCategories">Manage categories</button><button class="btn soft" id="packingMode">Packing mode</button></div></div>
+  <div id="packContents"></div>
+ </div>
 </section>
 <section id="view-gear" class="hidden">
  <div class="heading"><div><h1>Gear list</h1><p class="sub">Your reusable library. Add an item once, then use it in any backpack.</p></div><button class="btn primary" id="newGear">＋ Add gear</button></div>
@@ -40,55 +58,224 @@
 <script>
 (()=>{'use strict';
 const KEY='pack_organizer_v1', CATS=['Shelter','Sleeping','Clothing','Cooking','Water','Food','Navigation','Electronics','Safety','Hygiene','Other'];
-const COLORS=['#496d53','#8da56e','#d4ad58','#6c91a0','#a47a9b','#d28a65','#79828c','#b6a37b','#729b91','#9c9b82','#b5b5b5'];
-let state={gear:[],packs:[]},activePack=null,editingGear=null,packing=false,view='backpacks';
+const COLORS=['#8eb99a','#d5b66b','#81a9b5','#b18db5','#ce987a','#8493bd','#a4a77c','#6eaaa0','#c17c88','#8f9b9f','#b4a58c'];
+const validType=t=>['base','worn','consumable'].includes(t);
+let state={gear:[],packs:[]},activePack=null,editingGear=null,pendingAddCategory=null,packing=false,topMode='base',dragIndex=null;
 const $=id=>document.getElementById(id), uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const weight=n=>n>=1000?(n/1000).toFixed(2).replace(/\.00$/,'')+' kg':(Math.round(n*10)/10)+' g';
+const normalQty=n=>Math.max(1,Math.floor(Number(n)||1));
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));$('saveState').textContent='Saved on this device';}catch(e){$('saveState').textContent='Could not save';}}
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&Array.isArray(d.gear)&&Array.isArray(d.packs)){state=d;state.gear=state.gear.map(g=>({...g,type:['base','worn','consumable'].includes(g.type)?g.type:'base'}));state.packs=state.packs.map(p=>{const categories=Array.isArray(p.categories)&&p.categories.length?p.categories:[...CATS];return {...p,categories,items:Array.isArray(p.items)?p.items.filter(x=>x&&typeof x.gearId==='string').map(x=>({...x,category:categories.includes(x.category)?x.category:categories[0],qty:1,optional:!!x.optional,packed:!!x.packed})):[]}});}}catch(e){console.warn('Could not load pack data',e)}}
-function show(v){if(v!=='pack')packing=false;view=v;document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));$('view-'+v).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='backpacks')renderPacks();if(v==='pack')renderPack();if(v==='gear')renderGear();if(v==='data')renderBackups();}
-function download(obj,name){const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);}
-function importFile(file,done){const r=new FileReader();r.onload=()=>{try{done(JSON.parse(r.result));}catch(e){alert('Invalid backup file.')} };r.onerror=()=>alert('Could not read file.');r.readAsText(file);}
-function renderPacks(){$('packList').innerHTML=state.packs.length?state.packs.map(p=>{const total=p.items.filter(i=>!i.optional).reduce((s,i)=>s+(Number(state.gear.find(g=>g.id===i.gearId)?.weight)||0)*i.qty,0);return `<button class="panel row" style="width:100%;text-align:left" data-open-pack="${esc(p.id)}"><span class="row-main"><b>${esc(p.name)}</b><small>${p.items.length} items · ${weight(total)}</small></span><span>›</span></button>`}).join(''):'<div class="empty-state">No backpacks yet. Create one to start packing.</div>'}
-function pack(){return state.packs.find(p=>p.id===activePack)}
-function ensureCategories(p){p.categories ||= [...CATS];}
-function renderPack(){const p=pack();if(!p)return show('backpacks');$('packTitle').textContent=p.name;ensureCategories(p);const entries=p.items.map(x=>({...x,g:state.gear.find(g=>g.id===x.gearId)})).filter(x=>x.g);const total=entries.filter(x=>!x.optional).reduce((s,x)=>s+x.g.weight*x.qty,0);const packed=entries.filter(x=>!x.optional&&x.packed).reduce((s,x)=>s+x.g.weight*x.qty,0);$('totalWeight').textContent=weight(total);$('packedWeight').textContent=weight(packed);$('itemCount').textContent=entries.length;$('optionalCount').textContent=entries.filter(x=>x.optional).length;
-const byCategory=p.categories.map(name=>({name,value:entries.filter(x=>!x.optional&&x.category===name).reduce((s,x)=>s+x.g.weight*x.qty,0)})).filter(x=>x.value>0);drawDonut(byCategory,total);const byType=['base','worn','consumable'].map(t=>({name:t,value:entries.filter(x=>!x.optional&&x.g.type===t).reduce((s,x)=>s+x.g.weight*x.qty,0)}));$('typeBreakdown').textContent=byType.map(x=>x.name+': '+weight(x.value)).join(' · ');
-$('packContents').innerHTML=p.categories.map(cat=>{const rows=entries.filter(x=>x.category===cat);return `<div class="category"><div class="category-head"><span>${esc(cat)}</span></div>${rows.length?rows.map(x=>`<div class="row"><label class="packing"><input type="checkbox" data-packed="${esc(x.gearId)}" ${x.packed?'checked':''} ${packing?'':'disabled'} aria-label="Packed ${esc(x.g.name)}"></label><div class="row-main"><b>${esc(x.g.name)}</b><small>${esc(x.g.type)} · qty ${x.qty}${x.g.note?' · '+esc(x.g.note):''}</small></div>${packing?'':`<label class="optional"><input type="checkbox" data-optional="${esc(x.gearId)}" ${x.optional?'checked':''}>Optional</label>`}<span class="weight">${x.optional?'Optional':weight(x.g.weight*x.qty)}</span>${packing?'':`<button class="iconbtn" data-remove-item="${esc(x.gearId)}" aria-label="Remove item">×</button>`}</div>`).join(''):'<p class="note">No items in this category.</p>'}</div>`}).join('')||'<div class="empty">No categories.</div>';
-$('packingMode').classList.toggle('primary',packing);$('packingMode').textContent=packing?'Exit packing mode':'Packing mode';$('addGearPanel').classList.toggle('hidden',packing);$('manageCategories').classList.toggle('hidden',packing);
-const q=$('gearSearch').value.toLowerCase(),used=new Set(p.items.map(x=>x.gearId));const choices=state.gear.filter(g=>!used.has(g.id)&&(!q||g.name.toLowerCase().includes(q)));$('gearChoices').innerHTML=choices.length?choices.map(g=>`<div class="gear-option"><span class="check">＋</span><span style="min-width:0;flex:1"><b>${esc(g.name)}</b><small>${weight(g.weight)} · ${esc(g.type)}</small></span><select class="btn small" data-gear-cat="${esc(g.id)}" aria-label="Category for ${esc(g.name)}">${p.categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select><button class="btn small" data-add-gear="${esc(g.id)}">Add</button></div>`).join(''):'<p class="note">All matching gear is already in this backpack.</p>';
+function load(){
+ try{
+  const d=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(d&&Array.isArray(d.gear)&&Array.isArray(d.packs)){
+   state.gear=d.gear.filter(g=>g&&typeof g.id==='string'&&typeof g.name==='string').map(g=>({...g,weight:Math.max(0,Number(g.weight)||0),type:validType(g.type)?g.type:'base',note:String(g.note||'')}));
+   state.packs=d.packs.filter(p=>p&&typeof p.id==='string').map(p=>{
+    const categories=Array.isArray(p.categories)&&p.categories.length?p.categories.filter(c=>typeof c==='string'&&c.trim()).map(c=>c.trim()):[...CATS];
+    const gearById=id=>state.gear.find(g=>g.id===id);
+    const items=Array.isArray(p.items)?p.items.filter(x=>x&&typeof x.gearId==='string'&&gearById(x.gearId)).map(x=>({...x,qty:normalQty(x.qty),type:validType(x.type)?x.type:gearById(x.gearId).type,category:categories.includes(x.category)?x.category:(categories[0]||'Uncategorized'),optional:!!x.optional,packed:!!x.packed})):[];
+    return {...p,categories:categories.length?categories:['Uncategorized'],items,baseGoal:Number.isFinite(Number(p.baseGoal))&&Number(p.baseGoal)>0?Number(p.baseGoal):'',collapsedCategories:Array.isArray(p.collapsedCategories)?p.collapsedCategories:[]};
+   });
+  }
+ }catch(e){console.warn('Could not load pack data',e)}
 }
-function drawDonut(rows,total){const r=48,c=2*Math.PI*r;let offset=0,svg='';rows.forEach((x,i)=>{const len=total?c*x.value/total:0,color=COLORS[i%COLORS.length];svg+=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="${color}" stroke-width="14" stroke-dasharray="${len} ${c-len}" stroke-dashoffset="${-offset}"/>`;offset+=len;});$('donut').innerHTML=svg||'<circle cx="60" cy="60" r="48" fill="none" stroke="#e7e8e2" stroke-width="14"/>';$('legend').innerHTML=rows.map((x,i)=>`<div class="legend-row"><i class="dot" style="background:${COLORS[i%COLORS.length]}"></i><span>${x.name}</span><small>${weight(x.value)}</small></div>`).join('')+(total===0?'<p class="note">Add weighted gear to see the breakdown.</p>':'')}
-function renderGear(){const q=$('gearListSearch').value.toLowerCase(),t=$('gearTypeFilter').value;const rows=state.gear.filter(g=>(!q||g.name.toLowerCase().includes(q))&&(!t||g.type===t));$('gearList').innerHTML=rows.length?rows.map(g=>`<div class="row"><div class="row-main"><b>${esc(g.name)}</b><small>${weight(g.weight)} · ${esc(g.type)}${g.note?' · '+esc(g.note):''}</small></div><div class="actions"><button class="btn small" data-edit-gear="${esc(g.id)}">Edit</button><button class="iconbtn" data-delete-gear="${esc(g.id)}" aria-label="Delete gear">×</button></div></div>`).join(''):'<div class="empty">Your gear list is empty.</div>'}
-function renderBackups(){$('packBackups').innerHTML=state.packs.length?state.packs.map(p=>`<div class="row"><div class="row-main"><b>${esc(p.name)}</b><small>${p.items.length} items</small></div><button class="btn small" data-export-pack="${esc(p.id)}">Export</button><label class="btn small">Import<input class="hidden" type="file" accept="application/json" data-import-pack="${esc(p.id)}"></label></div>`).join(''):'<p class="note">Create a backpack to enable individual backups.</p>'}
-function openGear(id){editingGear=id||null;const g=state.gear.find(x=>x.id===id);$('gearDialogTitle').textContent=g?'Edit gear':'Add gear';$('gName').value=g?.name||'';$('gWeight').value=g?.weight??'';$('gType').value=g?.type||'base';$('gNote').value=g?.note||'';$('gearDialog').showModal();}
-$('gearForm').addEventListener('submit',e=>{if(e.submitter?.value==='cancel')return;e.preventDefault();const name=$('gName').value.trim(),weightN=Number($('gWeight').value);if(!name||!Number.isFinite(weightN)||weightN<0)return;const data={name,weight:weightN,type:$('gType').value,note:$('gNote').value.trim()};if(editingGear)Object.assign(state.gear.find(x=>x.id===editingGear),data);else state.gear.push({id:uid(),...data});save();$('gearDialog').close();renderGear();if(activePack)renderPack();});
-$('packDialog').querySelector('form').addEventListener('submit',e=>{if(e.submitter?.value==='cancel')return;e.preventDefault();const name=$('pName').value.trim();if(!name)return;const p={id:uid(),name,categories:[...CATS],items:[]};state.packs.push(p);save();$('packDialog').close();activePack=p.id;show('pack')});
+function pack(){return state.packs.find(p=>p.id===activePack)}
+function ensureCategories(p){
+ if(!Array.isArray(p.categories))p.categories=[...CATS];
+ if(!p.categories.length)p.categories=['Uncategorized'];
+ p.items.forEach(x=>{if(!p.categories.includes(x.category)){if(!p.categories.includes('Uncategorized'))p.categories.push('Uncategorized');x.category='Uncategorized';}});
+ if(!Array.isArray(p.collapsedCategories))p.collapsedCategories=[];
+}
+function show(v){
+ if(v!=='pack')packing=false;
+ document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));
+ $('view-'+v).classList.remove('hidden');
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));
+ if(v==='backpacks')renderPacks();if(v==='pack')renderPack();if(v==='gear')renderGear();if(v==='data')renderBackups();
+}
+function download(obj,name){
+ const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+}
+function importFile(file,done){
+ const r=new FileReader();r.onload=()=>{try{done(JSON.parse(r.result));}catch(e){alert('Invalid backup file or unsupported format.');}};
+ r.onerror=()=>alert('Could not read file.');r.readAsText(file);
+}
+function renderPacks(){
+ $('packList').innerHTML=state.packs.length?state.packs.map(p=>{
+  const total=p.items.reduce((s,i)=>{const g=state.gear.find(x=>x.id===i.gearId);return s+(!i.optional&&g?g.weight*normalQty(i.qty):0)},0);
+  return '<button class="panel row" style="width:100%;text-align:left" data-open-pack="'+esc(p.id)+'"><span class="row-main"><b>'+esc(p.name)+'</b><small>'+p.items.length+' items · '+weight(total)+'</small></span><span>›</span></button>';
+ }).join(''):'<div class="empty-state">No backpacks yet. Create one to start packing.</div>';
+}
+function activeEntries(p){
+ return p.items.map(x=>({...x,g:state.gear.find(g=>g.id===x.gearId)})).filter(x=>x.g).map(x=>({...x,type:validType(x.type)?x.type:x.g.type,qty:normalQty(x.qty)}));
+}
+function drawDonut(rows,total){
+ const r=48,c=2*Math.PI*r;let offset=0,svg='';
+ rows.forEach((x,i)=>{const len=total?c*x.value/total:0,color=COLORS[i%COLORS.length];svg+='<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="14" stroke-dasharray="'+len+' '+(c-len)+'" stroke-dashoffset="'+(-offset)+'"/>';offset+=len;});
+ $('donut').innerHTML=svg||'<circle cx="60" cy="60" r="48" fill="none" stroke="#344139" stroke-width="14"/>';
+ $('legend').innerHTML=rows.map((x,i)=>'<div class="legend-row"><i class="dot" style="background:'+COLORS[i%COLORS.length]+'"></i><span>'+esc(x.name)+'</span><small>'+weight(x.value)+'</small></div>').join('')+(total===0?'<p class="note">Add weighted gear to see the category breakdown.</p>':'');
+}
+function renderPack(){
+ const p=pack();if(!p)return show('backpacks');ensureCategories(p);
+ const entries=activeEntries(p),included=entries.filter(x=>!x.optional);
+ const byType=t=>included.filter(x=>x.type===t).reduce((s,x)=>s+x.g.weight*x.qty,0);
+ const base=byType('base'),consumable=byType('consumable'),worn=byType('worn'),packWeight=base+consumable,skinOut=packWeight+worn;
+ $('packTitle').textContent=p.name;$('totalWeight').textContent=weight(packWeight);
+ $('baseWeight').textContent=weight(base);$('consumableWeight').textContent=weight(consumable);$('wornWeight').textContent=weight(worn);
+ $('packedWeight').textContent=weight(packWeight);$('skinOutWeight').textContent=weight(skinOut);
+ $('baseGoal').value=p.baseGoal||'';
+ $('goalStatus').textContent=p.baseGoal?(base<=Number(p.baseGoal)?weight(Number(p.baseGoal)-base)+' under goal':weight(base-Number(p.baseGoal))+' over goal'):'Set a goal in grams';
+ const byCategory=p.categories.map(name=>({name,value:included.filter(x=>x.category===name).reduce((s,x)=>s+x.g.weight*x.qty,0)})).filter(x=>x.value>0);
+ drawDonut(byCategory,packWeight);
+ renderTopItems(entries);
+ $('packingMode').classList.toggle('primary',packing);$('packingMode').textContent=packing?'Exit packing mode':'Packing mode';
+ $('manageCategories').classList.toggle('hidden',packing);
+ $('packContents').innerHTML=p.categories.map((cat,index)=>{
+  const rows=entries.filter(x=>x.category===cat),collapsed=p.collapsedCategories.includes(cat);
+  const items=rows.map(x=>{
+   const typeBtns='<div class="type-controls" title="Backpack-only item type"><button class="type-icon '+(x.type==='consumable'?'selected':'')+'" data-item-type="consumable" data-item-id="'+esc(x.gearId)+'" aria-label="Toggle consumable" title="Consumable (click again for base)">C</button><button class="type-icon '+(x.type==='worn'?'selected':'')+'" data-item-type="worn" data-item-id="'+esc(x.gearId)+'" aria-label="Toggle worn" title="Worn (click again for base)">W</button></div>';
+   const qty='<input class="qty-input" type="number" min="1" step="1" value="'+x.qty+'" data-qty="'+esc(x.gearId)+'" aria-label="Quantity of '+esc(x.g.name)+'">';
+   const opt='<label class="optional"><input type="checkbox" data-optional="'+esc(x.gearId)+'" '+(x.optional?'checked':'')+'>Optional</label>';
+   return '<div class="row pack-row"><label class="packing"><input type="checkbox" data-packed="'+esc(x.gearId)+'" '+(x.packed?'checked':'')+' '+(packing?'':'disabled')+' aria-label="Packed '+esc(x.g.name)+'"></label><div class="row-main"><b>'+esc(x.g.name)+'</b><small>'+esc(x.g.type)+' in gear list'+(x.g.note?' · <span class="pack-note">'+esc(x.g.note)+'</span>':'')+'</small></div>'+(packing?'<span class="chip">'+esc(x.type)+'</span>':typeBtns+qty+opt)+'<span class="weight">'+(x.optional?'Optional':weight(x.g.weight*x.qty))+'</span>'+(packing?'':'<button class="iconbtn" data-remove-item="'+esc(x.gearId)+'" aria-label="Remove item">×</button>')+'</div>';
+  }).join('');
+  const add=packing?'':'<div class="inline-add"><input type="search" data-add-search="'+esc(cat)+'" placeholder="Add gear to '+esc(cat)+'…" autocomplete="off"><div class="suggestions"></div></div>';
+  return '<div class="category" data-category="'+esc(cat)+'"><div class="category-head"><button class="category-title" data-rename-category="'+esc(cat)+'" title="Click to rename">'+esc(cat)+'</button><button class="collapse-btn" data-collapse-category="'+esc(cat)+'" aria-label="'+(collapsed?'Expand':'Collapse')+' category">'+(collapsed?'＋':'−')+'</button></div>'+(collapsed?'':'<div class="category-items">'+(items||'<p class="note">No items yet.</p>')+add+'</div>')+'</div>';
+ }).join('')||'<div class="empty">No categories. Use Manage categories to add one.</div>';
+ if(!packing)$('packContents').querySelectorAll('[data-add-search]').forEach(input=>input.addEventListener('input',()=>renderSuggestions(input)));
+}
+function renderTopItems(entries){
+ const rows=entries.filter(x=>!x.optional&&(topMode==='all'||x.type==='base')).map(x=>({...x,total:x.g.weight*x.qty})).sort((a,b)=>b.total-a.total).slice(0,7);
+ $('topMode').textContent=topMode==='base'?'Base only':'All items';
+ $('topItems').innerHTML=rows.length?rows.map((x,i)=>'<div class="top-item"><small>'+(i+1)+'.</small><b>'+esc(x.g.name)+(x.qty>1?' × '+x.qty:'')+'</b><small>'+weight(x.total)+'</small></div>').join(''):'<p class="note">No matching items to rank.</p>';
+}
+function renderSuggestions(input){
+ const cat=input.dataset.addSearch,q=input.value.trim().toLowerCase(),box=input.parentElement.querySelector('.suggestions');
+ if(!q){box.innerHTML='';return;}
+ const matches=state.gear.filter(g=>g.name.toLowerCase().includes(q)).sort((a,b)=>a.name.toLowerCase().indexOf(q)-b.name.toLowerCase().indexOf(q)).slice(0,6);
+ if(matches.length){
+  box.innerHTML=matches.map(g=>'<button class="suggestion" data-suggest-gear="'+esc(g.id)+'" data-suggest-category="'+esc(cat)+'">'+esc(g.name)+'<small>'+weight(g.weight)+' · '+esc(g.type)+'</small></button>').join('');
+ }else{
+  box.innerHTML='<button class="suggestion" data-create-gear="1" data-suggest-category="'+esc(cat)+'" data-create-name="'+esc(input.value.trim())+'">＋ Create “'+esc(input.value.trim())+'” in gear list<small>Opens the gear form; it will be added to this category.</small></button>';
+ }
+}
+function addGearToPack(id,category){
+ const p=pack(),g=state.gear.find(x=>x.id===id);if(!p||!g)return;
+ const existing=p.items.find(x=>x.gearId===id);
+ if(existing){existing.qty=normalQty(existing.qty)+1;existing.category=category;}
+ else p.items.push({gearId:id,qty:1,category,type:g.type,optional:false,packed:false});
+ p.collapsedCategories=p.collapsedCategories.filter(x=>x!==category);
+ save();renderPack();
+}
+function renderGear(){
+ const q=$('gearListSearch').value.toLowerCase(),t=$('gearTypeFilter').value;
+ const rows=state.gear.filter(g=>(!q||g.name.toLowerCase().includes(q))&&(!t||g.type===t));
+ $('gearList').innerHTML=rows.length?rows.map(g=>'<div class="row"><div class="row-main"><b>'+esc(g.name)+'</b><small>'+weight(g.weight)+' · '+esc(g.type)+(g.note?' · '+esc(g.note):'')+'</small></div><div class="actions"><button class="btn small" data-edit-gear="'+esc(g.id)+'">Edit</button><button class="iconbtn" data-delete-gear="'+esc(g.id)+'" aria-label="Delete gear">×</button></div></div>').join(''):'<div class="empty">Your gear list is empty.</div>';
+}
+function renderBackups(){
+ $('packBackups').innerHTML=state.packs.length?state.packs.map(p=>'<div class="row"><div class="row-main"><b>'+esc(p.name)+'</b><small>'+p.items.length+' items</small></div><button class="btn small" data-export-pack="'+esc(p.id)+'">Export</button><label class="btn small">Import<input class="hidden" type="file" accept="application/json" data-import-pack="'+esc(p.id)+'"></label></div>').join(''):'<p class="note">Create a backpack to enable individual backups.</p>';
+}
+function openGear(id,category,initialName){
+ editingGear=id||null;pendingAddCategory=category??null;
+ const g=state.gear.find(x=>x.id===id);
+ $('gearDialogTitle').textContent=g?'Edit gear':'Add gear';
+ $('gName').value=g?.name||initialName||'';$('gWeight').value=g?.weight??'';$('gType').value=g?.type||'base';$('gNote').value=g?.note||'';
+ $('gearDialog').showModal();
+}
+function addCategory(p,name){
+ const n=name.trim();if(!n||p.categories.some(c=>c.toLowerCase()===n.toLowerCase()))return false;
+ p.categories.push(n);save();return true;
+}
+function renderCategoryManager(){
+ const p=pack();if(!p)return;
+ $('categorySortList').innerHTML=p.categories.map((c,i)=>'<div class="manage-item" draggable="true" data-drag-index="'+i+'"><span class="drag-handle" title="Drag to reorder">⠿</span><b>'+esc(c)+'</b><button data-delete-category="'+esc(c)+'" aria-label="Delete '+esc(c)+'">×</button></div>').join('');
+ $('categorySortList').querySelectorAll('[data-drag-index]').forEach(el=>{
+  el.addEventListener('dragstart',()=>{dragIndex=Number(el.dataset.dragIndex);el.classList.add('dragging')});
+  el.addEventListener('dragend',()=>{dragIndex=null;el.classList.remove('dragging')});
+  el.addEventListener('dragover',e=>e.preventDefault());
+  el.addEventListener('drop',e=>{e.preventDefault();const p=pack(),target=Number(el.dataset.dragIndex);if(dragIndex===null||dragIndex===target)return;const moved=p.categories.splice(dragIndex,1)[0];p.categories.splice(target,0,moved);save();renderCategoryManager();renderPack();});
+ });
+}
+$('gearForm').addEventListener('submit',e=>{
+ if(e.submitter?.value==='cancel')return;
+ e.preventDefault();
+ const name=$('gName').value.trim(),weightN=Number($('gWeight').value);
+ if(!name||$('gWeight').value===''||!Number.isFinite(weightN)||weightN<0)return;
+ const data={name,weight:weightN,type:$('gType').value,note:$('gNote').value.trim()};
+ let savedGear;
+ if(editingGear){savedGear=state.gear.find(x=>x.id===editingGear);Object.assign(savedGear,data);}
+ else{savedGear={id:uid(),...data};state.gear.push(savedGear);if(pendingAddCategory&&pack())addGearToPack(savedGear.id,pendingAddCategory);}
+ pendingAddCategory=null;save();$('gearDialog').close();renderGear();if(activePack)renderPack();
+});
+$('packDialog').querySelector('form').addEventListener('submit',e=>{
+ if(e.submitter?.value==='cancel')return;e.preventDefault();const name=$('pName').value.trim();if(!name)return;
+ const p={id:uid(),name,categories:[...CATS],items:[],baseGoal:'',collapsedCategories:[]};
+ state.packs.push(p);save();$('packDialog').close();activePack=p.id;show('pack');
+});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.view));
-$('addPack').onclick=()=>$('packDialog').showModal();$('newGear').onclick=()=>openGear();$('backPacks').onclick=()=>{packing=false;show('backpacks')};
+$('addPack').onclick=()=>$('packDialog').showModal();$('newGear').onclick=()=>openGear();
+$('backPacks').onclick=()=>{packing=false;show('backpacks')};
 $('savePack').onclick=e=>{if(!$('pName').value.trim()){$('pName').reportValidity();e.preventDefault()}};
 $('saveGear').onclick=e=>{if(!$('gName').value.trim()||$('gWeight').value===''){$('gName').reportValidity();e.preventDefault()}};
 $('packingMode').onclick=()=>{packing=!packing;renderPack()};
+$('topMode').onclick=()=>{topMode=topMode==='base'?'all':'base';renderPack()};
+$('baseGoal').addEventListener('change',()=>{const p=pack();const v=Number($('baseGoal').value);p.baseGoal=Number.isFinite(v)&&v>0?v:'';save();renderPack()});
 $('renamePack').onclick=()=>{const p=pack(),n=prompt('Backpack name',p.name);if(n?.trim()){p.name=n.trim();save();renderPack()}};
 $('deletePack').onclick=()=>{const p=pack();if(confirm('Delete "'+p.name+'"? This cannot be undone.')){state.packs=state.packs.filter(x=>x.id!==p.id);save();show('backpacks')}};
-$('addCategory').onclick=()=>{const p=pack(),n=$('newCategory').value.trim();if(n&&!p.categories.includes(n)){p.categories.push(n);$('newCategory').value='';save();renderPack()}};
-$('gearSearch').oninput=renderPack;$('gearListSearch').oninput=renderGear;$('gearTypeFilter').onchange=renderGear;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-open-pack],[data-add-gear],[data-remove-item],[data-edit-gear],[data-delete-gear],[data-export-pack]');if(!b)return;
-if(b.dataset.openPack){activePack=b.dataset.openPack;packing=false;show('pack');renderPack()}
-if(b.dataset.addGear){const p=pack(),category=b.parentElement.querySelector('[data-gear-cat]')?.value||p.categories[0]||'Other';p.items.push({gearId:b.dataset.addGear,qty:1,category,optional:false,packed:false});save();renderPack()}
-if(b.dataset.removeItem){const p=pack();p.items=p.items.filter(x=>x.gearId!==b.dataset.removeItem);save();renderPack()}
-if(b.dataset.editGear)openGear(b.dataset.editGear);
-if(b.dataset.deleteGear){const id=b.dataset.deleteGear;if(state.packs.some(p=>p.items.some(x=>x.gearId===id))){alert('Remove this item from backpacks before deleting it.');return}if(confirm('Delete this gear item?')){state.gear=state.gear.filter(x=>x.id!==id);save();renderGear()}}
-if(b.dataset.exportPack){const p=state.packs.find(x=>x.id===b.dataset.exportPack);download({kind:'pack-organizer-backpack',version:1,backpack:p},p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json')}
+$('manageCategories').onclick=()=>{renderCategoryManager();$('categoryDialog').showModal()};
+$('closeCategoryDialog').onclick=()=>$('categoryDialog').close();$('doneCategories').onclick=()=>$('categoryDialog').close();
+$('addCategory').onclick=()=>{const p=pack(),n=$('newCategory').value;if(addCategory(p,n)){$('newCategory').value='';renderCategoryManager();renderPack()}};
+$('gearSearch')?.addEventListener('input',e=>{const input=e.target;renderSuggestions(input)});
+$('gearListSearch').oninput=renderGear;$('gearTypeFilter').onchange=renderGear;
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-open-pack],[data-suggest-gear],[data-create-gear],[data-remove-item],[data-edit-gear],[data-delete-gear],[data-export-pack],[data-item-type],[data-collapse-category],[data-rename-category],[data-delete-category]');
+ if(!b)return;
+ if(b.dataset.openPack){activePack=b.dataset.openPack;packing=false;show('pack');}
+ if(b.dataset.suggestGear)addGearToPack(b.dataset.suggestGear,b.dataset.suggestCategory);
+ if(b.dataset.createGear)openGear(null,b.dataset.suggestCategory,b.dataset.createName);
+ if(b.dataset.removeItem){const p=pack();p.items=p.items.filter(x=>x.gearId!==b.dataset.removeItem);save();renderPack();}
+ if(b.dataset.editGear)openGear(b.dataset.editGear);
+ if(b.dataset.deleteGear){const id=b.dataset.deleteGear;if(state.packs.some(p=>p.items.some(x=>x.gearId===id))){alert('Remove this item from backpacks before deleting it.');return}if(confirm('Delete this gear item?')){state.gear=state.gear.filter(x=>x.id!==id);save();renderGear()}}
+ if(b.dataset.exportPack){const p=state.packs.find(x=>x.id===b.dataset.exportPack);download({kind:'pack-organizer-backpack',version:1,backpack:p},p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json')}
+ if(b.dataset.itemType){const item=pack().items.find(x=>x.gearId===b.dataset.itemId);if(item){item.type=item.type===b.dataset.itemType?'base':b.dataset.itemType;save();renderPack();}}
+ if(b.dataset.collapseCategory){const p=pack(),cat=b.dataset.collapseCategory;if(p.collapsedCategories.includes(cat))p.collapsedCategories=p.collapsedCategories.filter(x=>x!==cat);else p.collapsedCategories.push(cat);save();renderPack();}
+ if(b.dataset.renameCategory){const p=pack(),old=b.dataset.renameCategory,n=prompt('Rename category',old);if(n?.trim()&&n.trim()!==old&&!p.categories.some(c=>c.toLowerCase()===n.trim().toLowerCase())){const next=n.trim();p.categories=p.categories.map(c=>c===old?next:c);p.items.forEach(x=>{if(x.category===old)x.category=next});p.collapsedCategories=p.collapsedCategories.map(c=>c===old?next:c);save();renderPack();}}
+ if(b.dataset.deleteCategory){const p=pack(),cat=b.dataset.deleteCategory;if(!confirm('Delete category "'+cat+'"? Its items will move to Uncategorized.'))return;const has=p.items.some(x=>x.category===cat);p.categories=p.categories.filter(x=>x!==cat);p.collapsedCategories=p.collapsedCategories.filter(x=>x!==cat);if(has){if(!p.categories.includes('Uncategorized'))p.categories.push('Uncategorized');p.items.forEach(x=>{if(x.category===cat)x.category='Uncategorized'});}if(!p.categories.length)p.categories=['Uncategorized'];save();renderCategoryManager();renderPack();}
 });
-document.addEventListener('change',e=>{const el=e.target;if(el.dataset.packed){const r=pack().items.find(x=>x.gearId===el.dataset.packed);if(r){r.packed=el.checked;save();renderPack()}}
-if(el.dataset.optional){const r=pack().items.find(x=>x.gearId===el.dataset.optional);if(r){r.optional=el.checked;save();renderPack()}}
-if(el.id==='importGear'&&el.files[0])importFile(el.files[0],d=>{if(d.kind!=='pack-organizer-gear'||!Array.isArray(d.gear))throw 0;if(!Array.isArray(d.gear)||d.gear.some(g=>!g||typeof g.id!=='string'||!g.id||typeof g.name!=='string'||!Number.isFinite(Number(g.weight))||Number(g.weight)<0||!['base','worn','consumable'].includes(g.type))||new Set(d.gear.map(g=>g.id)).size!==d.gear.length)throw 0;const ids=new Set(d.gear.map(g=>g.id)),referenced=state.packs.flatMap(p=>p.items.map(x=>x.gearId)).filter(id=>!ids.has(id));if(referenced.length){alert('Cannot restore this gear list: some items are used in your backpacks. Restore matching backpack backups or remove those items first.');return}if(!confirm('Replace your current gear list with '+d.gear.length+' items?'))return;state.gear=d.gear.map(g=>({...g,weight:Number(g.weight),note:String(g.note||''),type:g.type}));save();renderGear();renderBackups();alert('Gear list restored.')});
-if(el.id==='importNewPack'&&el.files[0])importFile(el.files[0],d=>{if(d.kind!=='pack-organizer-backpack'||!d.backpack||!Array.isArray(d.backpack.items))throw 0;const source=d.backpack;if(source.items.some(x=>!x||typeof x.gearId!=='string')||new Set(source.items.map(x=>x.gearId)).size!==source.items.length)throw 0;const missing=source.items.filter(x=>!state.gear.some(g=>g.id===x.gearId));if(missing.length){alert('Restore the matching gear list first. This backpack refers to '+missing.length+' gear item(s) not currently in your library.');return}const categories=Array.isArray(source.categories)&&source.categories.length?source.categories.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()):[...CATS];if(!categories.length)categories.push(...CATS);const restored={...source,id:state.packs.some(p=>p.id===source.id)?uid():(source.id||uid()),name:String(source.name||'Imported backpack').slice(0,80),categories,items:source.items.map(x=>({...x,qty:1,category:categories.includes(x.category)?x.category:categories[0],optional:!!x.optional,packed:!!x.packed}))};state.packs.push(restored);save();renderBackups();alert('Backpack imported.')});
-if(el.dataset.importPack&&el.files[0]){const id=el.dataset.importPack;importFile(el.files[0],d=>{if(d.kind!=='pack-organizer-backpack'||!d.backpack||!Array.isArray(d.backpack.items))throw 0;const i=state.packs.findIndex(p=>p.id===id);if(i<0)throw 0;const missing=d.backpack.items.filter(x=>!state.gear.some(g=>g.id===x.gearId));if(missing.length){alert('Cannot restore this backpack: '+missing.length+' gear item(s) are missing. Import the matching gear list first.');return}const categories=Array.isArray(d.backpack.categories)&&d.backpack.categories.length?d.backpack.categories:[...CATS];if(d.backpack.items.some(x=>!x||typeof x.gearId!=='string'||!state.gear.some(g=>g.id===x.gearId)))throw 0;const restored={...d.backpack,id,categories,items:d.backpack.items.map(x=>({...x,qty:1,category:categories.includes(x.category)?x.category:categories[0],optional:!!x.optional,packed:!!x.packed}))};state.packs[i]=restored;save();renderBackups();alert('Backpack restored.')})}
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.dataset.packed){const r=pack().items.find(x=>x.gearId===el.dataset.packed);if(r){r.packed=el.checked;save();}}
+ if(el.dataset.optional){const r=pack().items.find(x=>x.gearId===el.dataset.optional);if(r){r.optional=el.checked;save();renderPack();}}
+ if(el.dataset.qty){const r=pack().items.find(x=>x.gearId===el.dataset.qty);if(r){r.qty=normalQty(el.value);save();renderPack();}}
+ if(el.id==='importGear'&&el.files[0])importFile(el.files[0],d=>{
+  if(d.kind!=='pack-organizer-gear'||!Array.isArray(d.gear)||d.gear.some(g=>!g||typeof g.id!=='string'||!g.id||typeof g.name!=='string'||!Number.isFinite(Number(g.weight))||Number(g.weight)<0||!validType(g.type))||new Set(d.gear.map(g=>g.id)).size!==d.gear.length)throw 0;
+  const ids=new Set(d.gear.map(g=>g.id)),referenced=state.packs.flatMap(p=>p.items.map(x=>x.gearId)).filter(id=>!ids.has(id));
+  if(referenced.length){alert('Cannot restore this gear list: some items are used in your backpacks. Restore matching backpack backups or remove those items first.');return}
+  if(!confirm('Replace your current gear list with '+d.gear.length+' items?'))return;
+  state.gear=d.gear.map(g=>({...g,weight:Number(g.weight),note:String(g.note||''),type:g.type}));save();renderGear();renderBackups();alert('Gear list restored.');
+ });
+ if(el.id==='importNewPack'&&el.files[0])importFile(el.files[0],d=>{
+  if(d.kind!=='pack-organizer-backpack'||!d.backpack||!Array.isArray(d.backpack.items))throw 0;
+  const source=d.backpack;if(source.items.some(x=>!x||typeof x.gearId!=='string')||new Set(source.items.map(x=>x.gearId)).size!==source.items.length)throw 0;
+  const missing=source.items.filter(x=>!state.gear.some(g=>g.id===x.gearId));if(missing.length){alert('Restore the matching gear list first. This backpack refers to '+missing.length+' gear item(s) not currently in your library.');return}
+  const categories=Array.isArray(source.categories)&&source.categories.length?source.categories.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()):[...CATS];if(!categories.length)categories.push('Uncategorized');
+  const restored={...source,id:state.packs.some(p=>p.id===source.id)?uid():(source.id||uid()),name:String(source.name||'Imported backpack').slice(0,80),categories,baseGoal:source.baseGoal??'',collapsedCategories:Array.isArray(source.collapsedCategories)?source.collapsedCategories:[],items:source.items.map(x=>({...x,qty:normalQty(x.qty),type:validType(x.type)?x.type:state.gear.find(g=>g.id===x.gearId).type,category:categories.includes(x.category)?x.category:categories[0],optional:!!x.optional,packed:!!x.packed}))};
+  state.packs.push(restored);save();renderBackups();alert('Backpack imported.');
+ });
+ if(el.dataset.importPack&&el.files[0]){
+  const id=el.dataset.importPack;importFile(el.files[0],d=>{
+   if(d.kind!=='pack-organizer-backpack'||!d.backpack||!Array.isArray(d.backpack.items))throw 0;
+   const i=state.packs.findIndex(p=>p.id===id);if(i<0)throw 0;
+   const missing=d.backpack.items.filter(x=>!x||!state.gear.some(g=>g.id===x.gearId));if(missing.length){alert('Cannot restore this backpack: '+missing.length+' gear item(s) are missing. Import the matching gear list first.');return}
+   const categories=Array.isArray(d.backpack.categories)&&d.backpack.categories.length?d.backpack.categories:[...CATS];
+   if(d.backpack.items.some(x=>!x||typeof x.gearId!=='string')||new Set(d.backpack.items.map(x=>x.gearId)).size!==d.backpack.items.length)throw 0;
+   const restored={...d.backpack,id,categories,baseGoal:d.backpack.baseGoal??'',collapsedCategories:Array.isArray(d.backpack.collapsedCategories)?d.backpack.collapsedCategories:[],items:d.backpack.items.map(x=>({...x,qty:normalQty(x.qty),type:validType(x.type)?x.type:state.gear.find(g=>g.id===x.gearId).type,category:categories.includes(x.category)?x.category:categories[0],optional:!!x.optional,packed:!!x.packed}))};
+   state.packs[i]=restored;save();renderBackups();alert('Backpack restored.');
+  });
+ }
 });
 $('exportGear').onclick=()=>download({kind:'pack-organizer-gear',version:1,gear:state.gear},'gear-list.json');
 load();show('backpacks');
 })();
-</script></body></html>
+</script><dialog id="categoryDialog"><div class="dialog-panel"><div class="heading"><div><h2>Manage categories</h2><p class="sub">Drag categories to change their order.</p></div><button class="iconbtn" id="closeCategoryDialog" aria-label="Close">×</button></div><div id="categorySortList" class="manage-list"></div><div class="inlineform"><input id="newCategory" placeholder="New category name" maxlength="40"><button class="btn primary" id="addCategory">Add</button></div><div class="dialog-actions"><button class="btn" id="doneCategories">Done</button></div></div></dialog></body></html>
