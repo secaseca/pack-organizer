@@ -119,6 +119,13 @@ header{background:#080808ed;border-color:#292929}
 
 
 /* Flat backpack contents layout */
+
+@media(max-width:700px){
+ #packContents .mobile-more-panel .type-controls{display:flex!important}
+ #packContents .mobile-more-panel .optional{display:flex!important}
+}
+#packContents .mobile-more:not([open]) .mobile-more-panel{display:none}
+
 #packContents{width:100%;min-width:0}
 #packContents .category{display:block;border:0;border-radius:0;padding:0;margin:0;background:transparent}
 #packContents .category+.category{border-top:1px solid #292929}
@@ -491,11 +498,12 @@ function renderCategoryManager(){
   el.addEventListener('drop',e=>{e.preventDefault();const p=pack(),target=Number(el.dataset.dragIndex);if(dragIndex===null||dragIndex===target)return;const moved=p.categories.splice(dragIndex,1)[0];p.categories.splice(target,0,moved);save();renderCategoryManager();renderPack();});
  });
 }
-$('gearForm').addEventListener('submit',e=>{
+$('gearForm').addEventListener('submit',async e=>{
  if(e.submitter?.value==='cancel')return;
  e.preventDefault();
  const name=$('gName').value.trim(),weightN=Number($('gWeight').value);
- if(!name||$('gWeight').value===''||!Number.isFinite(weightN)||weightN<0)return;
+ if(!name){await uiAlert('Enter a name for this gear item.');$('gName').focus();return;}
+ if($('gWeight').value===''||!Number.isFinite(weightN)||weightN<0){await uiAlert('Enter a valid non-negative weight in grams.');$('gWeight').focus();return;}
  const data={name,weight:weightN,type:$('gType').value,note:$('gNote').value.trim()};
  let savedGear;
  if(editingGear){savedGear=state.gear.find(x=>x.id===editingGear);Object.assign(savedGear,data);}
