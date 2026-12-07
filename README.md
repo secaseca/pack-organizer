@@ -7,9 +7,10 @@ Open the app at [`fieldkit/index.html`](fieldkit/index.html). The app uses brows
 ## Workflow
 - Maintain one reusable gear list with default types, weights and notes.
 - Create multiple independent backpacks. Add items inside categories or use **Add to** on the gear page to choose a backpack; gear-page additions go to Uncategorized.
-- Search suggestions identify items already in the current backpack. Adding an existing item increases its quantity and moves it to the selected category.
+- Search suggestions identify items already in the current backpack. Adding an existing item merges duplicates, increases its quantity and moves it to the searched category.
 - Set an item's type and quantity independently inside each backpack.
-- Use touch-friendly per-item actions on mobile; move items between categories and reorder them.
+- Packing checkboxes remain visible but are disabled outside packing mode.
+- On mobile, use the per-item action menu for quantity, type, optional status and ordering. The one-line summary shows active item settings. Category movement uses drag-and-drop.
 - Review base, consumable, worn, pack and skin-out weights, set a base-weight goal, and inspect the seven heaviest items.
 - Export/import the gear list, individual backpacks or a complete **full backup**. Full backups can be copied to the clipboard and restored from pasted JSON.
 
