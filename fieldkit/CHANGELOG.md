@@ -1,5 +1,12 @@
 # Pack Organizer changelog
 
+## 0.1.10 — Clean mobile status and packing rows
+- Removed the duplicate desktop/mobile item-name triggers. Each normal row now has one plain-text name summary that opens the item options.
+- Mobile status is consistently shown underneath the name using compact abbreviations: opt, C (consumable), W (worn) and quantity.
+- Rebuilt packing-mode row styling with explicit, separate columns for checkbox, item name, type, quantity and weight.
+- Increased CSS selector specificity for packing rows so legacy normal-row styles cannot move the item name into the type column.
+- Kept packing-mode type and quantity columns separate on small phones and tablets.
+
 ## 0.1.9 — Packing mode and item-name polish
 - Removed the button background and shape from desktop item-name click targets; names remain keyboard accessible.
 - Expanded mobile status wording to full labels such as “optional · worn” rather than abbreviated/truncated text.
@@ -14,22 +21,3 @@
 - Mobile item status appears alongside the name as optional/type/quantity when space allows.
 - When the name is too long, optional/type status moves below the name and quantity appears immediately before the weight.
 - Retained viewport-aware positioning and single-open behavior for item popovers.
-
-## 0.1.7 — Backpack item controls
-- Reworked adding existing gear to merge duplicate records, increment total quantity and move the item into the searched category.
-- Kept packing checkboxes visible in normal mode while disabling edits until packing mode is enabled.
-- Moved quantity editing into the mobile item-actions popover.
-- Removed the category selector from item actions; category changes are handled by drag-and-drop.
-- Added a one-line mobile summary for active item type, quantity and optional status.
-- Made item popovers viewport-aware and exclusive: opening one closes any other open item menu.
-- Added a styled confirmation before removing an item from a backpack.
-
-## 0.1.6 — Compact backpack rows and safer data handling
-- Search suggestions mark items already in the current backpack and show their current category. Adding again increments quantity and moves the item to the searched category.
-- Reworked backpack contents into a clean, table-like list with category item count, percentage and total weight.
-- Replaced always-visible mobile item controls with a compact per-item menu; quantity and weight remain visible in each row.
-- Gear-page Add to places the item in Uncategorized in the selected backpack.
-- New gear defaults to 0 g and can be cancelled without entering a name or weight.
-- Added full-backup copy-to-clipboard and pasted-JSON restore.
-- Replaced native alert, confirmation and rename prompts with styled in-app dialogs.
-- Added responsive table, row, search, form and dialog layouts for phone widths while retaining desktop columns.
