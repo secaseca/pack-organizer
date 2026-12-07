@@ -1,5 +1,15 @@
 # Pack Organizer changelog
 
+## 0.1.4 — Backpack-specific item controls
+- Item type can be overridden independently in each backpack; gear-library types remain unchanged.
+- Added per-item quantities and separate base, consumable, worn, pack and skin-out weights.
+- Added a base-weight goal and a top-seven heaviest-items list with base-only/all-items filtering.
+- Replaced the separate gear-picker panel with per-category search/add fields, matching gear suggestions and quick gear creation.
+- Category names can be renamed in place; categories can be collapsed, reordered, added and deleted.
+- Added a category manager popup with drag-and-drop ordering; items in deleted categories move to Uncategorized.
+- Switched the default interface to dark mode.
+- Backpack imports/exports preserve quantities, backpack-specific types, base goals and collapsed categories.
+
 ## 0.1.3 — Simplified backpack workflow
 - Replaced FieldKit's trip checklist/storage workflow with a reusable gear library and multiple independent backpack lists.
 - Gear records contain name, weight in grams, type (base, worn or consumable) and notes.
