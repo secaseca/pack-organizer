@@ -6,16 +6,17 @@ Open the app at [`fieldkit/index.html`](fieldkit/index.html). The app uses brows
 
 ## Workflow
 - Maintain one reusable gear list with default types, weights and notes.
-- Create multiple independent backpacks. Add items inside categories or use **Add to** on the gear page to choose a backpack.
+- Create multiple independent backpacks. Add items inside categories or use **Add to** on the gear page to choose a backpack; gear-page additions go to Uncategorized.
+- Search suggestions identify items already in the current backpack. Adding an existing item increases its quantity and moves it to the selected category.
 - Set an item's type and quantity independently inside each backpack.
-- Drag items between categories and into a specific position within a category. On touch screens, use the category selector and up/down controls.
-- Rename, collapse, add, delete and drag to reorder categories.
-- Mark items optional to keep them visible while excluding them from weight totals.
-- Use packing mode to tick packed items.
+- Use touch-friendly per-item actions on mobile; move items between categories and reorder them.
 - Review base, consumable, worn, pack and skin-out weights, set a base-weight goal, and inspect the seven heaviest items.
-- Export the gear list, individual backpacks or a **full backup** containing all app data from **Backups**.
+- Export/import the gear list, individual backpacks or a complete **full backup**. Full backups can be copied to the clipboard and restored from pasted JSON.
 
-A full backup restores the gear list and all backpacks together, replacing the data currently stored in that browser. Individual backpack files require their matching gear list to be imported first.
+New gear starts at 0 g. Cancel the form at any time without entering a name or weight. Destructive confirmations and rename prompts use in-app dialogs.
+
+## Backups
+A full backup contains the entire gear library and every backpack. Restoring it replaces all data currently stored in that browser. Individual backpack files require their matching gear list to be imported first.
 
 ## Hosting
 This is a static site. Enable GitHub Pages for the `main` branch with the repository root as the source; the root `index.html` redirects to the app.
