@@ -1,5 +1,17 @@
 # Pack Organizer changelog
 
+## 0.3.1 — Select mode, remove kit, tidier gear buttons
+- **Gear list buttons** are one line each: `Categories`, `＋ Kit`, `＋ Gear`, `Select`.
+- **Select mode** (gear list and backpack contents): tap **Select**, tick several items, choose a destination (a category, or a kit) and press **Move**. In a backpack, items moved to a category become loose items there, and only a kit's own items can be moved into that kit (others are skipped with a message). Select is not available in packing mode and ends when packing mode starts or you leave the page.
+- **Remove kit** button on each kit in a backpack removes the kit and its items from that backpack (your gear list is unchanged).
+
+## 0.3.0 — Kits inside categories, gear categories, one-column print
+- **Backpack:** a kit now lives inside one of the backpack's categories instead of being its own section. The add-kit dialog asks which category to put it in, and the kit starts collapsed the first time it is added. Category weight, item count and share include the kit's items. A kit's **Move to category…** button moves the whole kit; dragging an item out of a kit onto a category still makes it a loose item, and dragging it back into its kit works as before (only that kit's own items are accepted). The donut chart is by category again.
+- **Gear list:** gear now has top-level categories, like a backpack. Categories can be added, renamed (click the name), reordered, collapsed and deleted (**Categories** button). Kits sit inside a gear category, and gear in a kit follows the kit's category. Drag gear between categories and into or out of kits; the gear form and kit form have a Category field.
+- **Print:** the sheet is a single full-width A4 column when the list fits at 8 pt or larger. Only longer lists switch to two columns (down to 7 pt to keep one page); very long lists keep 8 pt and continue on extra pages. Kits print as a shaded sub-block inside their category.
+- **Data (backup version 3):** full backups and gear exports now include `gearCategories` and `collapsedGearCategories`; gear and kits have a `category`. Version 1 and 2 backups, gear files and data already saved in the browser still load: gear is placed in the category it already had in your backpacks (otherwise Uncategorized) and each kit goes with its gear.
+- **Structure:** the repository is flat: `index.html` (the whole app, with its version in the `application-version` meta tag), `manifest.webmanifest`, `README.md`, `CHANGELOG.md`, `PRODUCT_SCOPE.md`, `.gitignore`. The `fieldkit/` folder, the redirect page and the `VERSION` file are removed.
+
 ## 0.2.1 — Print backpack list
 - New **Print** button on the backpack page opens the browser print dialog (choose "Save as PDF" for a PDF). The list is laid out for A4 in two columns, with a header, weights, category and kit blocks, tick boxes, item details, quantities and weights.
 - The app chooses a text size to fit the list on one page where possible; very long lists continue over additional pages.

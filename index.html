@@ -1,1 +1,1509 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=./fieldkit/"><title>Pack Organizer</title></head><body><p><a href="./fieldkit/">Open Pack Organizer</a></p><script>location.replace("./fieldkit/");</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808"><meta name="application-version" content="0.3.1">
+<title>Pack Organizer</title><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#f0f0f0;background:#080808;font-synthesis:none;--bg:#080808;--card:#111111;--surface:#191919;--line:#303030;--muted:#a0a0a0;--text:#f0f0f0;--accent:#dedede;--accent-strong:#454545;--soft:#252525;--yellow:#d2d2d2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer}header{position:sticky;top:0;z-index:5;background:#080808ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.shell{max-width:980px;margin:auto;padding:0 20px}.top{height:64px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:750;font-size:19px;letter-spacing:-.4px}.save{font-size:12px;color:var(--muted)}nav{display:flex;gap:8px;padding:0 0 12px}.tab{border:0;background:transparent;color:var(--muted);padding:9px 14px;border-radius:10px;font-size:14px}.tab.active{background:#303030;color:#fff}.main{padding-top:26px;padding-bottom:70px}h1{font-size:31px;letter-spacing:-1.1px;margin:0}h2{font-size:19px;margin:0 0 8px}h3{font-size:15px;margin:0}.sub{color:var(--muted);font-size:13px;margin:5px 0 0}.heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--text)}.btn.primary{background:#383838;border-color:#383838;color:white}.btn.soft{background:#252525;border-color:#454545;color:#e0e0e0}.btn.danger{color:#e59a91}.btn.small{padding:7px 10px}.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:13px}.row{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}.row-main{flex:1;min-width:0}.row-main b{display:block;font-size:14px;font-weight:600}.row-main small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.weight{font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}.actions{display:flex;gap:5px;align-items:center}.iconbtn{border:0;background:transparent;color:var(--muted);font-size:17px;padding:7px}.gear-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gear-option{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px;text-align:left;min-width:0}.gear-option:hover{border-color:#777777}.gear-option b{display:block;font-size:13px}.gear-option small{color:var(--muted);font-size:11px}.chip{font-size:10px;color:#e0e0e0;background:var(--soft);border-radius:50px;padding:4px 7px}.totals{display:flex;gap:18px;flex-wrap:wrap;margin:15px 0;color:var(--muted);font-size:12px}.totals strong{color:var(--text);font-size:15px;display:block}.category{margin-top:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}.category-head{display:flex;align-items:center;gap:8px;margin-bottom:7px}.category-title{border:0;background:transparent;padding:5px 0;color:var(--text);font-size:14px;font-weight:700;text-align:left;flex:1}.collapse-btn{border:0;background:transparent;color:var(--muted);padding:5px 8px;font-size:13px}.empty{padding:16px;text-align:center;color:var(--muted);font-size:13px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:600;color:var(--muted)}.field input,.field select,.field textarea,.search,.inlineform input,.goal-row input,.inline-add input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;background:#080808;color:var(--text);min-height:40px}.field textarea{min-height:75px;resize:vertical}.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none!important}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:15px}.toolbar .search{max-width:300px}.switch{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.switch input,.optional input{accent-color:var(--accent);width:18px;height:18px}.back{background:none;border:0;color:var(--accent);padding:0 0 18px;font-size:13px}.stats-layout{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center}.donut{width:170px;height:170px;position:relative}.donut svg{transform:rotate(-90deg);width:100%;height:100%}.donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.donut-center strong{font-size:23px;letter-spacing:-1px}.donut-center small{color:var(--muted);font-size:11px}.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:13px}.legend-row{display:flex;align-items:center;gap:7px;font-size:11px}.legend-row small{color:var(--muted)}.dot{width:8px;height:8px;border-radius:50%}.optional{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}.packing input{width:19px;height:19px;accent-color:var(--accent)}.note{font-size:12px;color:var(--muted);margin:7px 0 0}.empty-state{text-align:center;padding:35px 10px;color:var(--muted);font-size:13px}.inlineform{display:flex;gap:8px}.inlineform input{flex:1;min-width:0}.weight-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin:12px 0}.metric{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-width:0}.metric strong{display:block;font-size:15px;white-space:nowrap;letter-spacing:-.3px}.metric small{display:block;font-size:10px;color:var(--muted);margin-top:3px}.goal-row{display:flex;align-items:center;gap:9px;margin:12px 0;font-size:12px;color:var(--muted)}.goal-row label{white-space:nowrap}.goal-row input{width:105px;min-height:34px;padding:6px 8px}.goal-row span{font-size:11px}.top-heaviest{border-top:1px solid var(--line);margin-top:17px;padding-top:13px}.top-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.top-item{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:12px;border-bottom:1px solid #303030}.top-item:last-child{border-bottom:0}.top-item b{font-weight:550;flex:1}.top-item small{color:var(--muted)}.type-controls{display:flex;gap:3px}.type-icon{width:25px;height:25px;border:1px solid var(--line);border-radius:7px;background:transparent;color:var(--muted);font-size:11px;font-weight:500;padding:0}.type-icon.selected{font-weight:900;color:#eeeeee;background:#373737;border-color:#747474}.qty-input{width:52px;min-height:29px;height:29px;border:1px solid var(--line);border-radius:7px;background:#080808;color:var(--text);padding:3px 5px;text-align:center;font-size:12px}.inline-add{position:relative;padding:9px 0 3px}.inline-add input{min-height:37px;font-size:12px}.suggestions{position:relative;z-index:2;display:grid;gap:4px;padding-top:5px}.suggestion{width:100%;border:1px solid var(--line);border-radius:8px;background:#272727;color:var(--text);padding:8px 10px;text-align:left;font-size:12px}.suggestion small{display:block;color:var(--muted);margin-top:2px}.manage-list{display:grid;gap:7px;margin:13px 0}.manage-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:var(--surface)}.manage-item.dragging{opacity:.45}.drag-handle{cursor:grab;color:var(--muted);font-size:16px}.manage-item b{flex:1;font-size:13px}.manage-item button{border:0;background:transparent;color:var(--muted);padding:5px 7px}.dialog-panel{width:min(440px,calc(100vw - 28px));max-height:85vh;overflow:auto;margin:auto;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:17px}.dialog-panel .heading{align-items:center;margin-bottom:12px}dialog{border:0;padding:0;background:transparent;color:var(--text);max-width:calc(100vw - 20px)}dialog::backdrop{background:#0009;backdrop-filter:blur(3px)}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.row.pack-row{gap:7px}.row.pack-row .row-main{min-width:75px}.pack-note{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.section-collapse{display:none}@media(max-width:700px){.shell{padding:0 15px}.main{padding-top:20px}.heading{align-items:flex-start}h1{font-size:27px}.stats-layout{grid-template-columns:112px 1fr;gap:12px}.donut{width:108px;height:108px}.donut-center strong{font-size:17px}.weight-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric strong{font-size:13px}.panel{padding:13px}.row.pack-row{gap:5px}.pack-row .weight{font-size:10px}.type-icon{width:23px;height:23px}.qty-input{width:43px}.optional{font-size:10px}.actions .btn{padding:7px 9px}.field-row{grid-template-columns:1fr 1fr}.gear-grid{grid-template-columns:1fr}.goal-row{flex-wrap:wrap}.goal-row span{width:100%}}
+
+/* Neutral black theme */
+
+.manager-steps{display:inline-flex;gap:3px}
+.manager-step{border:1px solid var(--line);background:#191919;color:#ddd;border-radius:6px;min-width:30px;min-height:30px;padding:2px 6px}
+@media(max-width:700px){.manage-item{gap:5px;padding:7px}.manager-step{min-width:34px;min-height:34px}.manage-item b{font-size:12px}}
+
+:root{--bg:#080808;--card:#111;--surface:#191919;--line:#303030;--muted:#a0a0a0;--text:#f1f1f1;--accent:#dedede;--accent-strong:#444;--soft:#252525}
+body{background:#080808;color:#f1f1f1}
+header{background:#080808ed;border-color:#292929}
+.tab.active{background:#303030;color:#fff}
+.btn.primary{background:#383838;border-color:#555;color:#fff}
+.btn.soft{background:#242424;border-color:#444;color:#eee}
+.type-icon.selected{color:#fff;background:#363636;border-color:#777}
+.chip{color:#eee;background:#303030}
+.back{color:#ddd}
+.type-icon{color:#aaa}
+.suggestion{background:#252525}
+.metric{background:#181818;border-color:#303030}
+.drop-target{outline:2px solid #bbb;outline-offset:-2px;background:#202020}
+.pack-row.drop-before{box-shadow:inset 0 2px #eee}
+.pack-row.drop-after{box-shadow:inset 0 -2px #eee}
+.pack-row.dragging{opacity:.35}
+.item-drag-handle{display:inline-flex;align-items:center;justify-content:center;flex:none;width:20px;color:#888;cursor:grab;user-select:none;touch-action:none;font-size:17px}
+.mobile-item-controls{display:none}
+.move-category{min-width:0;max-width:155px;border:1px solid var(--line);border-radius:7px;background:#171717;color:var(--text);padding:5px 7px;font-size:11px;min-height:30px}
+.reorder-controls{display:inline-flex;gap:3px}
+.reorder-controls button{border:1px solid var(--line);background:#191919;color:#ddd;border-radius:6px;min-width:30px;min-height:30px;padding:2px 6px}
+.top-heaviest{border-top:1px solid var(--line);margin-top:17px;padding-top:13px}
+.top-heaviest summary{list-style:none;cursor:pointer}
+.top-heaviest summary::-webkit-details-marker{display:none}
+.top-heaviest summary:after{content:"＋";margin-left:auto;color:var(--muted);font-size:13px}
+.top-heaviest[open] summary:after{content:"−"}
+.top-control{margin:8px 0}
+.top-item{border-color:#303030}
+.gear-row .actions{flex-wrap:wrap}
+.gear-row .actions .btn{white-space:nowrap}
+#addToPackSelect{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px;background:#171717;color:var(--text)}
+@media(max-width:700px){
+ .shell{width:100%;padding-left:12px;padding-right:12px}
+ .top{height:56px}
+ .brand{font-size:17px}
+ .save{font-size:10px}
+ nav{gap:4px;padding-bottom:9px}
+ .tab{flex:1;padding:9px 5px;font-size:12px}
+ .main{padding-top:17px;padding-bottom:38px}
+ .heading{flex-wrap:wrap;align-items:flex-start;gap:10px;margin-bottom:16px}
+ .heading>.actions{width:100%;display:flex}
+ .heading>.actions>.btn{flex:1}
+ h1{font-size:25px;letter-spacing:-.7px}
+ h2{font-size:17px}
+ .panel{padding:12px;border-radius:13px}
+ .stats-layout{grid-template-columns:1fr;gap:8px}
+ .stats-layout>.donut{width:112px;height:112px;margin:0 auto 6px}
+ .donut-center strong{font-size:18px}
+ .weight-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .metric{padding:8px 7px}
+ .metric strong{font-size:13px}
+ .metric small{font-size:10px}
+ .goal-row{flex-wrap:wrap;gap:7px}
+ .goal-row span{width:100%}
+ .row:not(.pack-row){gap:7px;flex-wrap:wrap;padding:9px 0}
+ .row:not(.pack-row)>.row-main{flex:1 1 50%;min-width:0}
+ .gear-row .actions{width:100%;justify-content:flex-end}
+ .gear-row .actions .btn{flex:1}
+ .row.pack-row{display:flex;flex-wrap:wrap;gap:6px 7px;padding:10px 0;min-height:0}
+ .pack-row>.packing{order:1;display:flex;align-items:center}
+ .pack-row>.row-main{order:2;flex:1 1 calc(100% - 55px);min-width:0}
+ .pack-row>.item-drag-handle{order:0;width:18px}
+ .pack-row>.type-controls{order:3;margin-left:25px}
+ .pack-row>.qty-input{order:4}
+ .pack-row>.optional{order:5}
+ .pack-row>.mobile-item-controls{order:6;display:flex;align-items:center;gap:5px;flex:1 1 100%;margin-left:25px;min-width:0}
+ .pack-row>.mobile-item-controls .move-category{flex:1;max-width:none}
+ .pack-row>.weight{order:7;margin-left:auto}
+ .pack-row>button.iconbtn{order:8}
+ .pack-row .weight{font-size:11px}
+ .type-icon{width:27px;height:27px}
+ .qty-input{width:48px;height:29px}
+ .optional{font-size:11px}
+ .packing input{width:18px;height:18px}
+ .item-drag-handle{width:22px;font-size:18px}
+ .category{padding:9px;margin-top:11px}
+ .category-head{margin-bottom:5px}
+ .category-title{font-size:13px}
+ .inline-add input{min-height:42px}
+ .suggestion{padding:10px}
+ .toolbar{gap:7px}
+ .toolbar .search{max-width:none;flex:1 1 100%}
+ .toolbar>.btn,.toolbar>label{flex:1;text-align:center}
+ .field-row{grid-template-columns:1fr}
+ .gear-grid{grid-template-columns:1fr}
+ .inlineform{flex-wrap:wrap}
+ .inlineform input{flex:1 1 100%}
+ .inlineform button{flex:1}
+ .dialog-panel{width:calc(100vw - 24px);max-width:440px;max-height:calc(100dvh - 28px);padding:13px}
+ dialog{max-width:calc(100vw - 12px)}
+ .dialog-actions{flex-wrap:wrap}
+ .dialog-actions .btn{flex:1}
+ .top-item{gap:7px}
+}
+@media(max-width:380px){
+ .shell{padding-left:9px;padding-right:9px}
+ .tab{font-size:11px;padding-left:3px;padding-right:3px}
+ .metric strong{font-size:12px}
+ .pack-row>.mobile-item-controls{margin-left:19px}
+ .move-category{font-size:10px}
+ .pack-row .optional{font-size:10px}
+}
+
+
+/* Flat backpack contents layout */
+
+/* Item controls: compact, viewport-aware mobile menu */
+#packContents .packing{opacity:1!important;pointer-events:auto!important}
+#packContents .packing input:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:700px){
+ #packContents .row.pack-row{grid-template-columns:15px 18px minmax(0,1fr) 0 62px 18px!important}
+ #packContents .row.pack-row>.item-drag-handle{grid-column:1;grid-row:1}
+ #packContents .row.pack-row>.packing{grid-column:2;grid-row:1;display:flex!important;opacity:1!important;pointer-events:auto!important}
+ #packContents .row.pack-row>.row-main{grid-column:3;grid-row:1}
+ #packContents .row.pack-row>.qty-input{display:none!important}
+ #packContents .row.pack-row>.weight{grid-column:5;grid-row:1}
+ #packContents .row.pack-row>.remove-item{grid-column:6;grid-row:1}
+ .packing-mode #packContents .row.pack-row{grid-template-columns:15px 18px minmax(0,1fr) 0 62px 18px!important}
+ #packContents .mobile-more{display:flex;align-items:center;min-width:0;max-width:100%;margin-left:auto}
+ #packContents .mobile-more>summary{list-style:none;display:flex;align-items:center;gap:6px;max-width:100%;min-width:0;height:27px;border:0;background:transparent;padding:0 2px;color:#999;cursor:pointer}
+ #packContents .mobile-more>summary::-webkit-details-marker{display:none}
+ #packContents .mobile-more-dots{flex:none;font-size:13px;letter-spacing:1px}
+ #packContents .mobile-state{display:block;min-width:0;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1;font-size:9px;color:#a0a0a0}
+ #packContents .mobile-more-panel{display:none;position:fixed;z-index:1000;width:min(224px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;grid-template-columns:1fr 1fr;align-items:center;gap:11px;padding:12px;background:#1a1a1a;border:1px solid #484848;border-radius:10px;box-shadow:0 10px 32px #000c}
+ #packContents .mobile-more[open] .mobile-more-panel{display:grid}
+ #packContents .mobile-more-panel .type-controls{display:flex!important;grid-column:1/-1}
+ #packContents .mobile-more-panel .optional{display:flex!important;grid-column:1/-1}
+ #packContents .mobile-more-panel .mobile-qty-label{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-column:1/-1;color:#aaa;font-size:12px}
+ #packContents .mobile-more-panel .mobile-qty-label .qty-input{display:block!important;width:76px;height:36px;min-height:36px;font-size:13px}
+ #packContents .mobile-more-panel .reorder-controls{grid-column:1/-1;justify-self:end}
+ #packContents .mobile-more-panel .reorder-controls button{min-width:38px;min-height:38px}
+ #packContents .row.pack-row>.packing{display:flex!important}
+ #packContents .row-main{display:flex;align-items:center;min-width:0}
+ #packContents .item-main-line{width:100%;min-width:0;gap:5px}
+ #packContents .item-main-line>b{flex:1;min-width:0;font-size:12px}
+ #packContents .type-controls,#packContents .optional{display:none}
+ #packContents .weight{font-size:11px}
+ #packContents .remove-item{width:18px;height:28px;font-size:15px}
+}
+@media(max-width:380px){
+ #packContents .row.pack-row,.packing-mode #packContents .row.pack-row{grid-template-columns:13px 18px minmax(0,1fr) 0 52px 16px!important;gap:4px}
+ #packContents .row.pack-row>.item-drag-handle{grid-column:1}
+ #packContents .row.pack-row>.packing{grid-column:2}
+ #packContents .row.pack-row>.row-main{grid-column:3}
+ #packContents .row.pack-row>.weight{grid-column:5}
+ #packContents .row.pack-row>.remove-item{grid-column:6}
+ #packContents .mobile-state{max-width:56px;font-size:8px}
+ #packContents .item-main-line>b{font-size:11px}
+ #packContents .weight{font-size:10px}
+}
+
+
+/* Explicit mobile column placement keeps item names out of the hidden checkbox column */
+@media(max-width:700px){
+ #packContents .row.pack-row>.item-drag-handle{grid-column:1;grid-row:1}
+ #packContents .row.pack-row>.packing{grid-column:2;grid-row:1}
+ #packContents .row.pack-row>.row-main{grid-column:3;grid-row:1}
+ #packContents .row.pack-row>.qty-input{grid-column:4;grid-row:1}
+ #packContents .row.pack-row>.weight{grid-column:5;grid-row:1}
+ #packContents .row.pack-row>.remove-item{grid-column:6;grid-row:1}
+}
+@media(max-width:380px){
+ #packContents .row.pack-row>.item-drag-handle{grid-column:1}
+ #packContents .row.pack-row>.packing{grid-column:2}
+ #packContents .row.pack-row>.row-main{grid-column:3}
+ #packContents .row.pack-row>.qty-input{grid-column:4}
+ #packContents .row.pack-row>.weight{grid-column:5}
+ #packContents .row.pack-row>.remove-item{grid-column:6}
+}
+
+#packContents .mobile-more:not([open]) .mobile-more-panel{display:none!important}
+#packContents .mobile-more[open] .mobile-more-panel{display:grid}
+@media(max-width:700px){#packContents .mobile-more-panel .type-controls{display:flex!important}#packContents .mobile-more-panel .optional{display:flex!important}}
+#fullBackupText{width:100%;max-width:100%;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+
+@media(max-width:700px){
+ #packContents .mobile-more-panel .type-controls{display:flex!important}
+ #packContents .mobile-more-panel .optional{display:flex!important}
+}
+#packContents .mobile-more:not([open]) .mobile-more-panel{display:none}
+
+#packContents{width:100%;min-width:0}
+#packContents .category{display:block;border:0;border-radius:0;padding:0;margin:0;background:transparent}
+#gearList .category{display:block;border:0;border-radius:0;padding:0;margin:0;background:transparent}
+#packContents .category+.category{border-top:1px solid #292929}
+#gearList .category+.category{border-top:1px solid #292929}
+#packContents .category-head{display:grid;grid-template-columns:minmax(0,1fr) auto 32px;gap:12px;align-items:center;margin:0;padding:12px 10px;background:#151515;border-bottom:1px solid #292929}
+#gearList .category-head{display:grid;grid-template-columns:minmax(0,1fr) auto 32px;gap:12px;align-items:center;margin:0;padding:12px 10px;background:#151515;border-bottom:1px solid #292929}
+#packContents .category-title{display:flex;align-items:baseline;gap:10px;min-width:0;padding:0;text-align:left}
+#gearList .category-title{display:flex;align-items:baseline;gap:10px;min-width:0;padding:0;text-align:left}
+#packContents .category-name{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gearList .category-name{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#packContents .category-meta{font-size:11px;font-weight:400;color:#929292;white-space:nowrap}
+#gearList .category-meta{font-size:11px;font-weight:400;color:#929292;white-space:nowrap}
+#packContents .category-weight{font-size:13px;font-weight:550;white-space:nowrap;font-variant-numeric:tabular-nums}
+#gearList .category-weight{font-size:13px;font-weight:550;white-space:nowrap;font-variant-numeric:tabular-nums}
+#packContents .collapse-btn{min-width:30px;min-height:30px}
+#gearList .collapse-btn{min-width:30px;min-height:30px}
+#packContents .category-items{padding:0 10px}
+#gearList .category-items{padding:0 10px}
+.contents-table-header{display:grid;grid-template-columns:18px 20px minmax(0,1fr) 48px 82px 22px;gap:9px;align-items:center;padding:0 10px 9px;border-bottom:1px solid #303030;color:#999;font-size:11px}
+.contents-table-header span:nth-child(1){grid-column:3}
+.contents-table-header span:nth-child(2){grid-column:4;text-align:center}
+.contents-table-header span:nth-child(3){grid-column:5;text-align:right}
+#packContents .row.pack-row{display:grid;grid-template-columns:18px 20px minmax(0,1fr) 48px 82px 22px;gap:9px;align-items:center;min-height:53px;padding:8px 10px;border-bottom:1px solid #292929}
+#packContents .item-drag-handle{display:flex;align-items:center;justify-content:center;width:18px;height:34px;color:#777;cursor:grab;user-select:none;touch-action:none;font-size:17px}
+#packContents .packing{display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none}
+#packContents .packing input{width:17px;height:17px;margin:0}
+.packing-mode #packContents .packing{opacity:1;pointer-events:auto}
+#packContents .row-main{min-width:0}
+#packContents .item-main-line{display:flex;align-items:center;gap:9px;min-width:0}
+#packContents .item-main-line>b{font-size:13px;font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#packContents .row-main small{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;color:#858585;margin-top:2px}
+#packContents .type-controls{display:inline-flex;flex:none;gap:3px}
+#packContents .type-icon{width:23px;height:22px;border-radius:5px;font-size:10px}
+#packContents .optional{display:inline-flex;align-items:center;gap:4px;flex:none;font-size:10px;white-space:nowrap}
+#packContents .optional input{width:14px;height:14px;margin:0}
+#packContents .qty-input{width:45px;height:29px;min-height:29px;padding:2px 3px;text-align:center;font-size:12px}
+#packContents .weight{justify-self:end;font-size:12px;color:#ccc;font-variant-numeric:tabular-nums}
+#packContents .remove-item{width:22px;height:28px;padding:0;font-size:17px}
+#packContents .inline-add{margin:0;padding:6px 0 11px 27px}
+#packContents .inline-add input{min-height:34px;padding:7px 9px;border:0;border-bottom:1px solid #303030;border-radius:0;background:transparent;font-size:12px}
+#packContents .suggestions{max-width:100%;gap:3px}
+#packContents .suggestion{background:#171717;border-color:#303030;border-radius:6px;padding:8px 10px}
+#packContents .suggestion-top{display:flex;align-items:center;gap:8px;min-width:0}
+#packContents .suggestion-top>b{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#packContents .already-tag{font-size:10px;color:#b8b8b8;border:1px solid #555;border-radius:4px;padding:2px 5px;white-space:nowrap}
+#packContents .suggestion-action{margin-left:auto;font-size:10px;color:#fff;white-space:nowrap}
+#packContents .suggestion small{font-size:10px}
+#packContents .mobile-more{display:none}
+#packContents .pack-row.drop-before{box-shadow:inset 0 2px #eee}
+#packContents .pack-row.drop-after{box-shadow:inset 0 -2px #eee}
+#packContents .pack-row.dragging{opacity:.35}
+@media(max-width:700px){
+ #packContents .category-head{padding:10px 6px;grid-template-columns:minmax(0,1fr) auto 28px;gap:6px}
+ #gearList .category-head{padding:10px 6px;grid-template-columns:minmax(0,1fr) auto 28px;gap:6px}
+ #packContents .category-name{font-size:13px}
+ #gearList .category-name{font-size:13px}
+ #packContents .category-meta{font-size:10px}
+ #gearList .category-meta{font-size:10px}
+ #packContents .category-weight{font-size:12px}
+ #gearList .category-weight{font-size:12px}
+ #packContents .category-items{padding:0 3px}
+ #gearList .category-items{padding:0 3px}
+ .contents-table-header{grid-template-columns:15px 0 minmax(0,1fr) 38px 62px 18px;gap:6px;padding:0 6px 7px;font-size:10px}
+ .contents-table-header span:nth-child(1){grid-column:3}
+ .contents-table-header span:nth-child(2){grid-column:4}
+ .contents-table-header span:nth-child(3){grid-column:5}
+ #packContents .row.pack-row{grid-template-columns:15px 0 minmax(0,1fr) 38px 62px 18px;gap:6px;min-height:46px;padding:6px}
+ #packContents .packing{display:none}
+ .packing-mode #packContents .row.pack-row{grid-template-columns:15px 18px minmax(0,1fr) 38px 62px 18px}
+ .packing-mode #packContents .packing{display:flex}
+ #packContents .item-drag-handle{width:15px;height:30px;font-size:15px}
+ #packContents .item-main-line{gap:5px}
+ #packContents .item-main-line>b{font-size:12px}
+ #packContents .row-main small{display:none}
+ #packContents .type-controls,#packContents .optional{display:none}
+ #packContents .mobile-more{display:block;position:relative;flex:none}
+ #packContents .mobile-more>summary{list-style:none;display:flex;align-items:center;justify-content:center;width:25px;height:27px;border:1px solid #303030;border-radius:6px;color:#999;font-size:12px;letter-spacing:1px;cursor:pointer}
+ #packContents .mobile-more>summary::-webkit-details-marker{display:none}
+ #packContents .mobile-more-panel{position:absolute;z-index:10;right:0;top:31px;display:grid;grid-template-columns:auto auto;align-items:center;gap:9px;min-width:190px;padding:10px;background:#1a1a1a;border:1px solid #444;border-radius:8px;box-shadow:0 8px 24px #000b}
+ #packContents .mobile-more-panel .type-controls{display:flex}
+ #packContents .mobile-more-panel .optional{display:flex}
+ #packContents .mobile-more-panel .move-category{grid-column:1/-1;width:100%;max-width:none;min-height:36px;font-size:12px}
+ #packContents .mobile-more-panel .reorder-controls{grid-column:1/-1;justify-self:end}
+ #packContents .qty-input{width:37px;height:27px;min-height:27px;font-size:11px}
+ #packContents .weight{font-size:11px}
+ #packContents .remove-item{width:18px;height:27px;font-size:15px}
+ #packContents .inline-add{padding-left:23px}
+ #packContents .inline-add input{min-height:39px;font-size:12px}
+}
+@media(max-width:380px){
+ #packContents .category-head{grid-template-columns:minmax(0,1fr) auto 25px;gap:4px;padding-left:4px;padding-right:4px}
+ #gearList .category-head{grid-template-columns:minmax(0,1fr) auto 25px;gap:4px;padding-left:4px;padding-right:4px}
+ #packContents .category-name{font-size:12px}
+ #gearList .category-name{font-size:12px}
+ #packContents .category-meta{font-size:9px}
+ #gearList .category-meta{font-size:9px}
+ #packContents .category-weight{font-size:11px}
+ #gearList .category-weight{font-size:11px}
+ #packContents .row.pack-row{grid-template-columns:13px 0 minmax(0,1fr) 34px 52px 16px;gap:4px;padding-left:3px;padding-right:3px}
+ .contents-table-header{grid-template-columns:13px 0 minmax(0,1fr) 34px 52px 16px;gap:4px;padding-left:3px;padding-right:3px}
+ #packContents .qty-input{width:33px}
+ #packContents .weight{font-size:10px}
+ #packContents .item-main-line>b{font-size:11px}
+}
+.app-dialog-panel{width:min(420px,calc(100vw - 28px));padding:20px}
+.app-dialog-panel .heading{margin-bottom:8px}
+.dialog-message{font-size:14px;line-height:1.55;color:#ccc;white-space:pre-wrap;margin:8px 0}
+#appDialogInput{width:100%;min-height:42px;border:1px solid #444;border-radius:8px;background:#080808;color:#f0f0f0;padding:10px}
+.app-dialog-panel .dialog-actions .btn{min-width:82px}
+@media(max-width:700px){.app-dialog-panel{width:calc(100vw - 26px);padding:16px}.app-dialog-panel .dialog-actions{display:flex}.app-dialog-panel .dialog-actions .btn{min-height:42px}}
+
+
+/* Item name is the options trigger */
+#packContents .item-name-trigger{display:inline-flex;min-width:0;max-width:100%;padding:0;border:0;background:transparent;color:var(--text);font:inherit;font-size:13px;font-weight:500;line-height:1.35;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+#packContents .mobile-name,#packContents .mobile-state-inline,#packContents .mobile-state-secondary,#packContents .mobile-qty-inline{display:none}
+#packContents .mobile-more{display:none}
+#packContents .mobile-more-panel{display:none}
+#packContents .mobile-more[open]{display:block}
+#packContents .mobile-more[open] .mobile-more-panel{display:grid;position:fixed;z-index:1000;width:min(224px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;grid-template-columns:1fr 1fr;align-items:center;gap:11px;padding:12px;background:#1a1a1a;border:1px solid #484848;border-radius:10px;box-shadow:0 10px 32px #000c}
+#packContents .mobile-more[open] .mobile-more-panel .mobile-qty-label{display:flex;align-items:center;justify-content:space-between;gap:8px;grid-column:1/-1;color:#aaa;font-size:12px}
+#packContents .mobile-more[open] .mobile-more-panel .mobile-qty-label .qty-input{display:block;width:76px;height:36px;min-height:36px;font-size:13px}
+#packContents .mobile-more[open] .mobile-more-panel .reorder-controls{grid-column:1/-1;justify-self:end}
+#packContents .mobile-more[open] .mobile-more-panel .reorder-controls button{min-width:38px;min-height:38px}
+@media(min-width:701px){
+ #packContents .mobile-more[open] .mobile-more-trigger{display:none}
+ #packContents .mobile-more[open] .mobile-more-panel .type-controls,
+ #packContents .mobile-more[open] .mobile-more-panel .optional{display:none}
+ #packContents .mobile-more[open] .mobile-more-panel .mobile-qty-label,
+ #packContents .mobile-more[open] .mobile-more-panel .reorder-controls{display:flex}
+}
+@media(max-width:700px){
+ #packContents .item-name-trigger{display:none}
+ #packContents .mobile-more{display:block;position:relative;min-width:0;max-width:100%;flex:1}
+ #packContents .mobile-more-trigger{list-style:none;display:flex;align-items:center;gap:6px;min-width:0;width:100%;min-height:28px;padding:0;border:0;background:transparent;color:var(--text);cursor:pointer}
+ #packContents .mobile-more-trigger::-webkit-details-marker{display:none}
+ #packContents .mobile-name{display:block;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:500;line-height:1.25}
+ #packContents .mobile-state-inline{display:block;flex:none;max-width:105px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;color:#a5a5a5;line-height:1}
+ #packContents .mobile-state-secondary{display:none}
+ #packContents .mobile-qty-inline{display:none}
+ #packContents .mobile-more[open] .mobile-more-panel{display:grid}
+ #packContents .mobile-more[open] .mobile-more-panel .type-controls{display:flex!important;grid-column:1/-1}
+ #packContents .mobile-more[open] .mobile-more-panel .optional{display:flex!important;grid-column:1/-1}
+ #packContents .mobile-more[open] .mobile-more-panel .mobile-qty-label{display:flex}
+ #packContents .mobile-more[open] .mobile-more-panel .reorder-controls{display:flex}
+ #packContents .mobile-more[open] .mobile-more-trigger{outline:1px solid #454545;outline-offset:3px;border-radius:4px}
+ #packContents .row-main{display:flex;align-items:center;min-width:0}
+ #packContents .item-main-line{width:100%;min-width:0;gap:5px}
+ #packContents .mobile-name-long .mobile-more-trigger{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:2px;align-content:center}
+ #packContents .mobile-name-long .mobile-state-inline{display:none}
+ #packContents .mobile-name-long .mobile-state-secondary{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;line-height:1.1;color:#999}
+ #packContents .mobile-name-long .mobile-qty-inline{display:block;grid-column:4;grid-row:1;justify-self:end;font-size:10px;color:#bbb;white-space:nowrap;font-variant-numeric:tabular-nums}
+ #packContents .row.pack-row{grid-template-columns:15px 18px minmax(0,1fr) 28px 62px 18px!important}
+ #packContents .row.pack-row>.item-drag-handle{grid-column:1;grid-row:1}
+ #packContents .row.pack-row>.packing{grid-column:2;grid-row:1;display:flex!important;opacity:1!important;pointer-events:auto!important}
+ #packContents .row.pack-row>.row-main{grid-column:3;grid-row:1}
+ #packContents .row.pack-row>.qty-input{display:none!important}
+ #packContents .row.pack-row>.mobile-qty-inline{grid-column:4;grid-row:1;display:none}
+ #packContents .row.pack-row>.weight{grid-column:5;grid-row:1}
+ #packContents .row.pack-row>.remove-item{grid-column:6;grid-row:1}
+ #packContents .row.pack-row.mobile-name-long>.mobile-qty-inline{display:block}
+ #packContents .mobile-more-panel .type-controls{display:flex!important}
+ #packContents .mobile-more-panel .optional{display:flex!important}
+}
+@media(max-width:380px){
+ #packContents .row.pack-row{grid-template-columns:13px 18px minmax(0,1fr) 24px 52px 16px!important;gap:4px}
+ #packContents .row.pack-row>.item-drag-handle{grid-column:1}
+ #packContents .row.pack-row>.packing{grid-column:2}
+ #packContents .row.pack-row>.row-main{grid-column:3}
+ #packContents .row.pack-row>.mobile-qty-inline{grid-column:4}
+ #packContents .row.pack-row>.weight{grid-column:5}
+ #packContents .row.pack-row>.remove-item{grid-column:6}
+ #packContents .mobile-state-inline{max-width:70px;font-size:8px}
+ #packContents .mobile-name{font-size:11px}
+ #packContents .mobile-name-long .mobile-state-secondary{font-size:8px}
+}
+
+
+/* Item name is plain clickable text, not a button */
+#packContents .item-name-trigger{
+ display:inline;appearance:none;-webkit-appearance:none;border:0!important;border-radius:0!important;
+ background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;
+ color:var(--text);font:inherit;font-size:13px;font-weight:500;line-height:1.35;
+ text-align:left;text-decoration:none;cursor:pointer;
+}
+#packContents .item-name-trigger:hover{text-decoration:underline;text-underline-offset:3px}
+#packContents .item-name-trigger:focus-visible{outline:1px dotted #999;outline-offset:3px}
+#packContents .mobile-state-inline{font-size:9px}
+#packContents .mobile-state-secondary{overflow:visible;text-overflow:clip;white-space:nowrap;max-width:none}
+
+/* Packing mode: static item details, separate type and quantity columns */
+#packContents .packing-row{
+ display:grid!important;grid-template-columns:24px minmax(0,1fr) 72px 54px 86px!important;
+ gap:10px;align-items:center;min-height:48px;padding:7px 10px;
+}
+#packContents .packing-row .packing{opacity:1!important;pointer-events:auto!important;display:flex!important;grid-column:1;grid-row:1}
+#packContents .packing-row .row-main{grid-column:2;grid-row:1;min-width:0}
+#packContents .packing-row .packing-item-name{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+#packContents .packing-row .packing-type{grid-column:3;grid-row:1;justify-self:start;min-width:55px;text-align:center;margin-right:7px}
+#packContents .packing-row .packing-qty{grid-column:4;grid-row:1;justify-self:center;white-space:nowrap;font-size:12px;color:#ccc;font-variant-numeric:tabular-nums}
+#packContents .packing-row .weight{grid-column:5;grid-row:1;justify-self:end}
+#packContents .packing-row .packing input{width:18px;height:18px;margin:0}
+.packing-mode .top-heaviest summary{pointer-events:none}
+.packing-mode #baseGoal,.packing-mode #topMode{pointer-events:none;opacity:.65}
+@media(max-width:700px){
+ #packContents .packing-row{grid-template-columns:20px minmax(0,1fr) 48px 38px 62px!important;gap:6px;padding:7px 6px}
+ #packContents .packing-row .packing{grid-column:1;grid-row:1}
+ #packContents .packing-row .row-main{grid-column:2;grid-row:1}
+ #packContents .packing-row .packing-type{grid-column:3;grid-row:1;min-width:0;font-size:10px;padding:4px 5px}
+ #packContents .packing-row .packing-qty{grid-column:4;grid-row:1;font-size:10px}
+ #packContents .packing-row .weight{grid-column:5;grid-row:1;font-size:10px}
+ #packContents .packing-row .packing-item-name{font-size:12px}
+}
+@media(max-width:380px){
+ #packContents .packing-row{grid-template-columns:18px minmax(0,1fr) 43px 32px 54px!important;gap:4px;padding-left:4px;padding-right:4px}
+ #packContents .packing-row .packing-type{font-size:9px;padding:3px 4px;min-width:0}
+ #packContents .packing-row .packing-qty,#packContents .packing-row .weight{font-size:9px}
+}
+
+
+/* Clean single name trigger and abbreviated mobile status line */
+#packContents .row.pack-row:not(.packing-row) .mobile-more{
+ display:block!important;position:relative;flex:1 1 auto;min-width:0;max-width:100%;margin:0;
+}
+#packContents .row.pack-row:not(.packing-row) .mobile-more-trigger{
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;
+ width:100%;min-width:0;min-height:38px;margin:0;padding:0!important;
+ border:0!important;border-radius:0!important;outline:0!important;
+ background:transparent!important;box-shadow:none!important;color:var(--text);
+ text-align:left;cursor:pointer;list-style:none;
+}
+#packContents .row.pack-row:not(.packing-row) .mobile-more-trigger::-webkit-details-marker{display:none}
+#packContents .row.pack-row:not(.packing-row) .mobile-name{
+ display:block!important;width:100%;min-width:0;padding:0!important;margin:0;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ font-size:13px;font-weight:500;line-height:1.3;color:var(--text);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#packContents .row.pack-row:not(.packing-row) .mobile-state-secondary{
+ display:none;max-width:100%;margin:0;padding:0;
+ border:0;background:transparent;color:#929292;
+ font-size:10px;font-weight:400;line-height:1.2;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#packContents .row.pack-row:not(.packing-row) .mobile-state-inline{display:none!important}
+#packContents .row.pack-row:not(.packing-row) .mobile-more-trigger:focus-visible{
+ outline:1px dotted #999!important;outline-offset:3px;border-radius:2px!important;
+}
+#packContents .row.pack-row:not(.packing-row) .mobile-more[open] .mobile-more-trigger{
+ outline:0!important;background:transparent!important;box-shadow:none!important;
+}
+#packContents .row.pack-row:not(.packing-row) .mobile-more-panel{z-index:1000}
+
+/* Packing rows use their own grid with explicit columns; override older pack-row rules. */
+#packContents .row.pack-row.packing-row{
+ display:grid!important;
+ grid-template-columns:24px minmax(0,1fr) 66px 48px 82px!important;
+ gap:8px!important;align-items:center!important;
+ min-height:50px;padding:8px 10px!important;
+}
+#packContents .row.pack-row.packing-row>.packing{
+ display:flex!important;grid-column:1!important;grid-row:1!important;
+ opacity:1!important;pointer-events:auto!important;justify-self:center;align-self:center;
+}
+#packContents .row.pack-row.packing-row>.row-main{
+ display:block!important;grid-column:2!important;grid-row:1!important;
+ order:0!important;flex:initial!important;min-width:0!important;width:auto!important;
+}
+#packContents .row.pack-row.packing-row>.row-main .packing-item-name{
+ display:block;width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;
+ white-space:nowrap;font-size:13px;line-height:1.3;
+}
+#packContents .row.pack-row.packing-row>.packing-type{
+ display:inline-flex!important;grid-column:3!important;grid-row:1!important;
+ justify-self:center;align-items:center;justify-content:center;
+ min-width:48px;margin:0!important;padding:4px 6px;white-space:nowrap;
+}
+#packContents .row.pack-row.packing-row>.packing-qty{
+ display:block!important;grid-column:4!important;grid-row:1!important;
+ justify-self:center;white-space:nowrap;font-size:12px;
+ font-variant-numeric:tabular-nums;
+}
+#packContents .row.pack-row.packing-row>.weight{
+ display:block!important;grid-column:5!important;grid-row:1!important;
+ justify-self:end;white-space:nowrap;
+}
+#packContents .row.pack-row.packing-row>.packing input{
+ display:block;width:19px;height:19px;margin:0;
+}
+#packContents .packing-table-header{
+ display:grid!important;grid-template-columns:24px minmax(0,1fr) 66px 48px 82px!important;
+ gap:8px!important;align-items:center;
+}
+#packContents .packing-table-header span:nth-child(1){grid-column:2!important}
+#packContents .packing-table-header span:nth-child(2){grid-column:3!important;text-align:center}
+#packContents .packing-table-header span:nth-child(3){grid-column:4!important;text-align:center}
+#packContents .packing-table-header span:nth-child(4){grid-column:5!important;text-align:right}
+@media(max-width:700px){
+ #packContents .row.pack-row:not(.packing-row){
+  grid-template-columns:15px 18px minmax(0,1fr) 62px 18px!important;
+  gap:5px!important;min-height:52px;padding:6px!important;
+ }
+ #packContents .row.pack-row:not(.packing-row)>.item-drag-handle{grid-column:1!important;grid-row:1!important}
+ #packContents .row.pack-row:not(.packing-row)>.packing{grid-column:2!important;grid-row:1!important;display:flex!important;opacity:1!important;pointer-events:auto!important}
+ #packContents .row.pack-row:not(.packing-row)>.row-main{
+  display:block!important;grid-column:3!important;grid-row:1!important;
+  order:0!important;flex:initial!important;min-width:0!important;width:auto!important;
+ }
+ #packContents .row.pack-row:not(.packing-row)>.qty-input{display:none!important}
+ #packContents .row.pack-row:not(.packing-row)>.weight{grid-column:4!important;grid-row:1!important;justify-self:end}
+ #packContents .row.pack-row:not(.packing-row)>.remove-item{grid-column:5!important;grid-row:1!important}
+ #packContents .row.pack-row:not(.packing-row) .mobile-state-secondary{display:block!important}
+ #packContents .row.pack-row:not(.packing-row) .mobile-name{font-size:12px}
+ #packContents .row.pack-row:not(.packing-row) .item-main-line{display:block!important;width:100%;min-width:0}
+ #packContents .row.pack-row:not(.packing-row) .mobile-more-trigger{min-height:36px}
+ #packContents .row.pack-row.packing-row{
+  grid-template-columns:20px minmax(0,1fr) 52px 38px 62px!important;
+  gap:6px!important;min-height:48px;padding:7px 6px!important;
+ }
+ #packContents .row.pack-row.packing-row>.packing{grid-column:1!important}
+ #packContents .row.pack-row.packing-row>.row-main{grid-column:2!important}
+ #packContents .row.pack-row.packing-row>.packing-type{grid-column:3!important;min-width:0;font-size:10px;padding:4px 5px}
+ #packContents .row.pack-row.packing-row>.packing-qty{grid-column:4!important;font-size:10px}
+ #packContents .row.pack-row.packing-row>.weight{grid-column:5!important;font-size:10px}
+ #packContents .row.pack-row.packing-row>.row-main .packing-item-name{font-size:12px}
+ #packContents .packing-table-header{
+  grid-template-columns:20px minmax(0,1fr) 52px 38px 62px!important;gap:6px!important;
+ }
+}
+@media(max-width:380px){
+ #packContents .row.pack-row:not(.packing-row){
+  grid-template-columns:13px 18px minmax(0,1fr) 52px 16px!important;gap:4px!important;
+ }
+ #packContents .row.pack-row:not(.packing-row)>.item-drag-handle{grid-column:1!important}
+ #packContents .row.pack-row:not(.packing-row)>.packing{grid-column:2!important}
+ #packContents .row.pack-row:not(.packing-row)>.row-main{grid-column:3!important}
+ #packContents .row.pack-row:not(.packing-row)>.weight{grid-column:4!important;font-size:10px}
+ #packContents .row.pack-row:not(.packing-row)>.remove-item{grid-column:5!important}
+ #packContents .row.pack-row.packing-row{
+  grid-template-columns:18px minmax(0,1fr) 45px 32px 54px!important;gap:4px!important;
+ }
+ #packContents .row.pack-row.packing-row>.packing{grid-column:1!important}
+ #packContents .row.pack-row.packing-row>.row-main{grid-column:2!important}
+ #packContents .row.pack-row.packing-row>.packing-type{grid-column:3!important;min-width:0;font-size:9px;padding:3px 4px}
+ #packContents .row.pack-row.packing-row>.packing-qty{grid-column:4!important;font-size:9px}
+ #packContents .row.pack-row.packing-row>.weight{grid-column:5!important;font-size:9px}
+ #packContents .packing-table-header{grid-template-columns:18px minmax(0,1fr) 45px 32px 54px!important;gap:4px!important}
+}
+
+/* Laptop/desktop: inline c / w / opt toggles replace the item popup (fine pointer + wide screen only) */
+#packContents .item-name-text{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500;line-height:1.35;color:var(--text)}
+#packContents .desk-flags{display:inline-flex;flex:none;gap:4px;align-items:center}
+#packContents .desk-flag{height:20px;min-width:22px;padding:0 6px;border:1px solid #303030;border-radius:5px;background:transparent;color:#777;font-size:11px;line-height:1;text-transform:lowercase}
+#packContents .desk-flag:hover{color:#ddd;border-color:#555}
+#packContents .desk-flag.on{color:#fff;background:#363636;border-color:#777;font-weight:700}
+#packContents .desk-flag:focus-visible{outline:1px dotted #999;outline-offset:2px}
+/* Kits */
+.kit-tag{flex:none;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#ccc;background:#2c2c2c;border:1px solid #444;border-radius:4px;padding:1px 5px;font-weight:500}
+.kit-lib .category-title{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
+.kit-meta{font-size:11px;font-weight:400;color:#929292}
+.kit-note{margin:0 0 8px}
+.kit-actions{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}
+.ungrouped{margin-top:15px;padding-top:4px}
+.ungrouped-head{display:flex;gap:8px;align-items:baseline;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 4px}
+.ungrouped-head small{font-weight:400}
+.ungrouped.drop-target{border-radius:10px}
+.gear-row.dragging{opacity:.35}
+.gear-row.drop-before{box-shadow:inset 0 2px #eee}
+.gear-row.drop-after{box-shadow:inset 0 -2px #eee}
+#gearList .item-drag-handle{height:34px}
+.kit-checklist{margin:8px 0;max-height:45vh;overflow:auto}
+.kit-check{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.kit-check:last-child{border-bottom:0}
+.kit-check input{width:18px;height:18px;accent-color:var(--accent);flex:none;margin:0}
+.kit-check-name{flex:1;min-width:0}
+.kit-check small{color:var(--muted);font-size:11px;white-space:nowrap}
+#packContents .kit-block .category-title{display:flex;align-items:baseline;gap:8px;min-width:0}
+#packContents .kit-block .category-name{flex:0 1 auto}
+#packContents .kit-note{padding:8px 0 0;font-size:11px}
+#packContents .kit-add{padding:6px 0 11px 27px}
+#packContents .kit-footer{margin-top:14px}
+@media(max-width:700px){#packContents .kit-add{padding-left:23px}}
+/* Print sheet */
+#printRoot{display:none}
+#printRoot.measuring{display:block;position:absolute;left:-9999px;top:0;width:190mm;visibility:hidden}
+.ps-page{width:100%;color:#000;background:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.25;font-size:10pt}
+.ps-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1em;border-bottom:.14em solid #000;padding-bottom:.3em;margin-bottom:.55em}
+.ps-head h1{margin:0;font-size:2em;letter-spacing:-.02em;line-height:1.1;color:#000}
+.ps-meta{font-size:.8em;color:#444;text-align:right}
+.ps-metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:.4em;margin-bottom:.8em}
+.ps-m{border:.07em solid #888;border-radius:.3em;padding:.22em .4em}
+.ps-m b{display:block;font-size:1.05em;color:#000}.ps-m small{font-size:.7em;color:#555}
+.ps-cols.two{column-count:2;column-gap:1.6em;column-rule:.05em solid #bbb}
+.ps-sec{margin:0 0 .75em}
+.ps-sec h3{display:flex;justify-content:space-between;gap:.5em;margin:0 0 .15em;padding-bottom:.12em;border-bottom:.1em solid #000;font-size:.95em;text-transform:uppercase;letter-spacing:.04em;color:#000;break-after:avoid;page-break-after:avoid}
+.ps-sec h3 em{font-style:normal;font-size:.7em;border:.07em solid #000;border-radius:.25em;padding:0 .3em;letter-spacing:.06em;vertical-align:.1em}
+.ps-subkit{margin:.35em 0 .1em}
+.ps-subkit h4{display:flex;justify-content:space-between;gap:.5em;margin:0 0 .05em;padding:.1em .35em;background:#e6e6e6;font-size:.85em;color:#000;break-after:avoid;page-break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ps-subkit h4 em,.ps-sec h3 em{font-style:normal;font-size:.7em;border:.07em solid #000;border-radius:.25em;padding:0 .3em;letter-spacing:.06em;vertical-align:.1em}
+.ps-subkit .ps-row{padding-left:.35em}
+.ps-note{margin:.1em 0 .2em;font-size:.75em;color:#444;font-style:italic}
+.ps-row{display:flex;align-items:baseline;gap:.45em;padding:.2em 0;border-bottom:.05em dotted #999;break-inside:avoid;page-break-inside:avoid}
+.ps-box{flex:none;width:.95em;height:.95em;border:.08em solid #000;border-radius:.12em;font-size:.9em;line-height:.9;text-align:center;font-weight:700;align-self:center;color:#000}
+.ps-name{flex:1;min-width:0;color:#000}
+.ps-name i{font-style:normal;font-size:.68em;border:.07em solid #444;border-radius:.25em;padding:0 .25em;margin-left:.4em;color:#333}
+.ps-opt .ps-name{color:#555;font-style:italic}
+.ps-qty{flex:none;min-width:1.5em;text-align:right;font-weight:700}
+.ps-w{flex:none;min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums}
+@page{size:A4 portrait;margin:10mm}
+@media print{
+ html,body{background:#fff!important;color:#000!important}
+ body>*:not(#printRoot){display:none!important}
+ #printRoot{display:block;width:auto}
+}
+#gearList{padding:0;overflow:hidden}
+#gearList .category-items{padding-bottom:6px}
+#gearList .empty{padding:14px}
+#packContents .kit-block,#gearList .kit-lib{margin:8px 0 10px;border:1px solid #2a2a2a;border-radius:9px;overflow:hidden;background:#0d0d0d}
+#packContents .kit-block+.kit-block,#gearList .kit-lib+.kit-lib{border-top:1px solid #2a2a2a}
+#packContents .kit-block>.category-head,#gearList .kit-lib>.category-head{padding:8px 10px;background:#161616}
+#packContents .kit-block .category-items,#gearList .kit-lib .category-items{padding:0 8px}
+#gearList .kit-lib .kit-actions{margin-top:8px}
+#packContents .kit-add{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 10px}
+#gearList .category-title{min-width:0}
+#gearActions .btn,#contentActions .btn{flex:1 1 auto;white-space:nowrap}
+.select-bar{position:sticky;bottom:10px;z-index:4;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:9px 10px;background:#151515;border:1px solid #3a3a3a;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.select-bar.hidden{display:none}
+.select-bar b{font-size:13px;white-space:nowrap}
+.select-bar select{flex:1 1 150px;min-width:0;border:1px solid var(--line);border-radius:8px;background:#0c0c0c;color:var(--text);padding:7px 8px;font-size:13px}
+.sel-handle{cursor:default;touch-action:auto}
+.sel-handle input{width:17px;height:17px;margin:0;accent-color:var(--accent)}
+#gearList.selecting .gear-row .actions{display:none}
+#packContents.selecting .remove-item{visibility:hidden}
+#packContents .kit-remove{margin-left:auto}
+</style></head>
+<body>
+<header><div class="shell"><div class="top"><div class="brand">Pack Organizer</div><div class="save" id="saveState">Saved on this device</div></div><nav><button class="tab active" data-view="backpacks">Backpacks</button><button class="tab" data-view="gear">Gear list</button><button class="tab" data-view="data">Backups</button></nav></div></header>
+<main class="shell main">
+<section id="view-backpacks">
+ <div class="heading"><div><h1>Backpacks</h1><p class="sub">Choose a pack and build its list from your gear.</p></div><button class="btn primary" id="addPack">＋ New backpack</button></div>
+ <div id="packList"></div>
+</section>
+<section id="view-pack" class="hidden">
+ <button class="back" id="backPacks">← Back to backpacks</button>
+ <div class="heading"><div><h1 id="packTitle">Backpack</h1><p class="sub">Contents, item types and weights are independent for each backpack.</p></div><div class="actions"><button class="btn" id="renamePack">Rename</button><button class="btn" id="duplicatePack">Duplicate</button><button class="btn" id="printPack">Print</button><button class="btn danger" id="deletePack">Delete</button></div></div>
+ <div class="panel stats-panel">
+  <div class="stats-layout">
+   <div class="donut"><svg viewBox="0 0 120 120" id="donut"></svg><div class="donut-center"><strong id="totalWeight">0 g</strong><small>Base + consumable</small></div></div>
+   <div>
+    <h2>Weight statistics</h2>
+    <div class="weight-metrics">
+     <div class="metric"><strong id="baseWeight">0 g</strong><small>Base</small></div>
+     <div class="metric"><strong id="consumableWeight">0 g</strong><small>Consumable</small></div>
+     <div class="metric"><strong id="wornWeight">0 g</strong><small>Worn</small></div>
+     <div class="metric"><strong id="packedWeight">0 g</strong><small>Pack weight</small></div>
+     <div class="metric"><strong id="skinOutWeight">0 g</strong><small>Skin out</small></div>
+    </div>
+    <div class="goal-row"><label for="baseGoal">Base weight goal</label><input id="baseGoal" type="number" min="0" step="1" placeholder="g"><span id="goalStatus">Set a goal in grams</span></div>
+    <div class="legend" id="legend"></div>
+   </div>
+  </div>
+  <details class="top-heaviest"><summary class="top-head"><h3>Heaviest items</h3></summary><div class="top-control"><button class="btn small" id="topMode">Base only</button></div><div id="topItems"></div></details>
+ </div>
+ <div class="panel">
+  <div class="heading"><div><h2>Backpack contents</h2><p class="sub">Change an item’s type here without changing your gear library.</p></div><div class="actions" id="contentActions"><button class="btn" id="manageCategories">Manage categories</button><button class="btn" id="selectItems" data-sel-toggle="pack">Select</button><button class="btn soft" id="packingMode">Packing mode</button></div></div>
+  <div id="packContents"></div>
+  <div class="select-bar hidden" id="packSelectBar"><b id="packSelCount">0 selected</b><select id="packSelDest" aria-label="Move selected items to"></select><button class="btn primary small" data-sel-move="pack">Move</button><button class="btn small" data-sel-cancel="pack">Cancel</button></div>
+ </div>
+</section>
+<section id="view-gear" class="hidden">
+ <div class="heading"><div><h1>Gear list</h1><p class="sub">Your reusable library. Add an item once, then use it in any backpack. Sort it into categories and group gear into kits.</p></div><div class="actions" id="gearActions"><button class="btn" id="manageGearCategories">Categories</button><button class="btn" id="newKit">＋ Kit</button><button class="btn primary" id="newGear">＋ Gear</button><button class="btn" id="selectGear" data-sel-toggle="gear">Select</button></div></div>
+ <div class="toolbar"><input class="search" id="gearListSearch" placeholder="Search gear…"><select class="btn" id="gearTypeFilter"><option value="">All types</option><option value="base">Base</option><option value="worn">Worn</option><option value="consumable">Consumable</option></select></div>
+ <div class="panel" id="gearList"></div>
+ <div class="select-bar hidden" id="gearSelectBar"><b id="gearSelCount">0 selected</b><select id="gearSelDest" aria-label="Move selected items to"></select><button class="btn primary small" data-sel-move="gear">Move</button><button class="btn small" data-sel-cancel="gear">Cancel</button></div>
+</section>
+<section id="view-data" class="hidden">
+ <div class="heading"><div><h1>Backups</h1><p class="sub">Export files to your computer. Your data stays in this browser.</p></div></div>
+ <div class="panel"><h2>Full backup</h2><p class="sub">Save or restore the complete app: gear library, kits, all backpacks, quantities, categories and settings. Import replaces the current data on this device.</p><div class="toolbar" style="margin-top:14px"><button class="btn primary" id="exportFull">↓ Export full backup</button><label class="btn">↑ Import full backup<input class="hidden" type="file" id="importFull" accept="application/json"></label><button class="btn" id="copyFullBackup">Copy backup</button></div><div class="field"><label for="fullBackupText">Paste backup JSON here</label><textarea id="fullBackupText" rows="5" spellcheck="false" placeholder="Paste a Pack Organizer full-backup JSON file here"></textarea></div><button class="btn" id="restorePastedBackup">Restore pasted backup</button></div>
+ <div class="panel"><h2>Gear list</h2><p class="sub">Export or restore your reusable gear library.</p><div class="toolbar" style="margin-top:14px"><button class="btn primary" id="exportGear">↓ Export gear JSON</button><label class="btn">↑ Import gear JSON<input class="hidden" type="file" id="importGear" accept="application/json"></label></div></div>
+ <div class="panel"><h2>Backpacks</h2><p class="sub">Each backpack has its own file. Export or restore one independently.</p><label class="btn" style="display:inline-block;margin:12px 0">↑ Import backpack JSON<input class="hidden" type="file" id="importNewPack" accept="application/json"></label><div id="packBackups"></div></div>
+ <p class="note">Backups contain data only. They do not sync between devices.</p>
+</section>
+</main>
+<dialog id="gearDialog"><form method="dialog" id="gearForm" class="panel" style="width:min(440px,calc(100vw - 28px));margin:0"><div class="heading"><h2 id="gearDialogTitle">Add gear</h2><button class="iconbtn" value="cancel" formnovalidate aria-label="Close">×</button></div><div class="field"><label for="gName">Name</label><input id="gName" maxlength="100" placeholder="e.g. Sleeping bag"></div><div class="field-row"><div class="field"><label for="gWeight">Weight (g)</label><input id="gWeight" type="number" min="0" step="0.1"></div><div class="field"><label for="gType">Type</label><select id="gType"><option value="base">Base</option><option value="worn">Worn</option><option value="consumable">Consumable</option></select></div></div><div class="field"><label for="gCategory">Category</label><select id="gCategory"></select></div><div class="field" id="gKitField"><label for="gKit">Kit</label><select id="gKit"></select></div><div class="field"><label for="gNote">Notes</label><textarea id="gNote" placeholder="Brand, model, details…"></textarea></div><div class="inlineform"><button class="btn primary" id="saveGear" value="default">Save gear</button><button class="btn" value="cancel" formnovalidate>Cancel</button></div></form></dialog>
+<dialog id="addToDialog"><div class="dialog-panel"><div class="heading"><div><h2>Add gear to backpack</h2><p class="sub" id="addToGearName"></p></div><button class="iconbtn" id="closeAddTo" aria-label="Close">×</button></div><div class="field"><label for="addToPackSelect">Choose backpack</label><select id="addToPackSelect"></select></div><div class="dialog-actions"><button class="btn" id="cancelAddTo">Cancel</button><button class="btn primary" id="confirmAddTo">Add to backpack</button></div></div></dialog>
+<dialog id="kitDialog"><form method="dialog" id="kitForm" class="panel" style="width:min(440px,calc(100vw - 28px));margin:0"><div class="heading"><h2 id="kitDialogTitle">New kit</h2><button class="iconbtn" value="cancel" formnovalidate aria-label="Close">×</button></div><div class="field"><label for="kName">Kit name</label><input id="kName" maxlength="60" placeholder="e.g. Cook kit"></div><div class="field"><label for="kCategory">Category</label><select id="kCategory"></select></div><div class="field"><label for="kNote">Note</label><textarea id="kNote" placeholder="What is this kit for?"></textarea></div><div class="inlineform"><button class="btn primary" id="saveKit" value="default">Save kit</button><button class="btn" value="cancel" formnovalidate>Cancel</button><button type="button" class="btn danger hidden" id="deleteKit">Delete kit</button></div></form></dialog>
+<dialog id="addKitDialog"><div class="dialog-panel"><div class="heading"><div><h2>Add kit to backpack</h2><p class="sub" id="addKitSub"></p></div><button class="iconbtn" id="closeAddKit" aria-label="Close">×</button></div><div class="field" id="addKitKitField"><label for="addKitSelect">Kit</label><select id="addKitSelect"></select></div><div class="field" id="addKitPackField"><label for="addKitPackSelect">Backpack</label><select id="addKitPackSelect"></select></div><div class="field" id="addKitCatField"><label for="addKitCategory">Category</label><select id="addKitCategory"></select></div><div id="addKitChecklist" class="kit-checklist"></div><p class="note" id="addKitSummary"></p><div class="dialog-actions"><button class="btn" id="cancelAddKit">Cancel</button><button class="btn primary" id="confirmAddKit">Add selected</button></div></div></dialog>
+<dialog id="gearCategoryDialog"><div class="dialog-panel"><div class="heading"><div><h2>Gear categories</h2><p class="sub">Drag categories to change their order. Click a category name on the gear list to rename it.</p></div><button class="iconbtn" id="closeGearCategoryDialog" aria-label="Close">×</button></div><div id="gearCategorySortList" class="manage-list"></div><div class="inlineform"><input id="newGearCategory" placeholder="New category name" maxlength="40"><button class="btn primary" id="addGearCategory">Add</button></div><div class="dialog-actions"><button class="btn" id="doneGearCategories">Done</button></div></div></dialog>
+<dialog id="moveKitDialog"><div class="dialog-panel"><div class="heading"><div><h2>Move kit</h2><p class="sub" id="moveKitSub"></p></div><button class="iconbtn" id="closeMoveKit" aria-label="Close">×</button></div><div class="field"><label for="moveKitCategory">Category</label><select id="moveKitCategory"></select></div><div class="dialog-actions"><button class="btn" id="cancelMoveKit">Cancel</button><button class="btn primary" id="confirmMoveKit">Move</button></div></div></dialog>
+<dialog id="packDialog"><form method="dialog" class="panel" style="width:min(400px,calc(100vw - 28px));margin:0"><div class="heading"><h2>New backpack</h2><button class="iconbtn" value="cancel" formnovalidate>×</button></div><div class="field"><label for="pName">Backpack name</label><input id="pName" maxlength="80" placeholder="e.g. 40L hiking pack"></div><div class="inlineform"><button class="btn primary" id="savePack" value="default">Create backpack</button><button class="btn" value="cancel" formnovalidate>Cancel</button></div></form></dialog>
+<dialog id="categoryDialog"><div class="dialog-panel"><div class="heading"><div><h2>Manage categories</h2><p class="sub">Drag categories to change their order.</p></div><button class="iconbtn" id="closeCategoryDialog" aria-label="Close">×</button></div><div id="categorySortList" class="manage-list"></div><div class="inlineform"><input id="newCategory" placeholder="New category name" maxlength="40"><button class="btn primary" id="addCategory">Add</button></div><div class="dialog-actions"><button class="btn" id="doneCategories">Done</button></div></div></dialog>
+<dialog id="appDialog"><div class="dialog-panel app-dialog-panel"><div class="heading"><h2 id="appDialogTitle">Notice</h2></div><p id="appDialogMessage" class="dialog-message"></p><div id="appDialogInputWrap" class="field hidden"><label id="appDialogInputLabel" for="appDialogInput">Name</label><input id="appDialogInput" maxlength="100" autocomplete="off"></div><div class="dialog-actions"><button class="btn" id="appDialogCancel">Cancel</button><button class="btn primary" id="appDialogOk">OK</button></div></div></dialog>
+<script>
+(()=>{'use strict';
+const UNCAT='Uncategorized';
+const KEY='pack_organizer_v1', CATS=['Shelter','Sleeping','Clothing','Cooking','Water','Food','Navigation','Electronics','Safety','Hygiene','Other'];
+const COLORS=['#8eb99a','#d5b66b','#81a9b5','#b18db5','#ce987a','#8493bd','#a4a77c','#6eaaa0','#c17c88','#8f9b9f','#b4a58c'];
+const desktopMQ=window.matchMedia('(min-width:701px) and (hover:hover) and (pointer:fine)'),isDesktop=()=>desktopMQ.matches;
+const validType=t=>['base','worn','consumable'].includes(t);
+let state={gear:[],kits:[],gearCategories:[...CATS],collapsedGearCategories:[],packs:[]},activePack=null,editingGear=null,pendingAddCategory=null,packing=false,topMode='base',dragIndex=null;
+const $=id=>document.getElementById(id), uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const weight=n=>n>=1000?(n/1000).toFixed(2).replace(/\.00$/,'')+' kg':(Math.round(n*10)/10)+' g';
+const normalQty=n=>Math.max(1,Math.floor(Number(n)||1));
+function cleanKits(arr){const seen=new Set();return (Array.isArray(arr)?arr:[]).filter(k=>k&&typeof k.id==='string'&&k.id&&typeof k.name==='string'&&k.name.trim()&&!seen.has(k.id)&&seen.add(k.id)).map(k=>({id:k.id,name:k.name.trim().slice(0,60),note:String(k.note||''),category:typeof k.category==='string'?k.category.trim():'',collapsed:!!k.collapsed}));}
+function cleanNames(a){const out=[];(Array.isArray(a)?a:[]).forEach(c=>{if(typeof c!=='string')return;c=c.trim();if(c&&!out.includes(c))out.push(c);});return out;}
+function migrateGearCategories(){
+ const cats=[...CATS];
+ state.packs.forEach(p=>p.categories.forEach(c=>{if(c!==UNCAT&&!cats.some(x=>x.toLowerCase()===c.toLowerCase()))cats.push(c);}));
+ state.gearCategories=[...cats,UNCAT];
+ state.gear.forEach(g=>{if(g.category)return;const it=state.packs.flatMap(p=>p.items).find(x=>x.gearId===g.id&&x.category!==UNCAT);g.category=it?it.category:UNCAT;});
+ state.kits.forEach(k=>{if(k.category)return;const g=state.gear.find(x=>x.kitId===k.id);k.category=g?g.category:UNCAT;});
+}
+function normalizeKits(){
+ const cats=cleanNames(state.gearCategories);
+ const need=o=>{if(!cats.includes(o.category)){if(!cats.includes(UNCAT))cats.push(UNCAT);o.category=UNCAT;}};
+ const kitIds=new Set(state.kits.map(k=>k.id));
+ state.kits.forEach(need);
+ state.gear.forEach(g=>{
+  if(!g.kitId||!kitIds.has(g.kitId))g.kitId=null;
+  const k=g.kitId&&state.kits.find(x=>x.id===g.kitId);
+  if(k)g.category=k.category;else need(g);
+ });
+ if(!cats.length)cats.push(UNCAT);
+ state.gearCategories=cats;
+ state.collapsedGearCategories=cleanNames(state.collapsedGearCategories).filter(c=>cats.includes(c));
+ state.packs.forEach(p=>{
+  p.collapsedKits=(Array.isArray(p.collapsedKits)?p.collapsedKits:[]).filter(id=>kitIds.has(id));
+  p.items.forEach(x=>{const g=state.gear.find(y=>y.id===x.gearId);x.kitId=(x.kitId&&g&&g.kitId===x.kitId)?x.kitId:null;});
+  const kitCat={};
+  p.items.forEach(x=>{if(x.kitId){if(!(x.kitId in kitCat))kitCat[x.kitId]=x.category;x.category=kitCat[x.kitId];}});
+ });
+}
+const kitName=id=>state.kits.find(k=>k.id===id)?.name||'';
+function save(){normalizeKits();try{localStorage.setItem(KEY,JSON.stringify(state));$('saveState').textContent='Saved on this device';}catch(e){$('saveState').textContent='Could not save';}}
+function load(){
+ try{
+  const d=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(d&&Array.isArray(d.gear)&&Array.isArray(d.packs)){
+   state.kits=cleanKits(d.kits);
+   state.gear=d.gear.filter(g=>g&&typeof g.id==='string'&&typeof g.name==='string').map(g=>({...g,category:typeof g.category==='string'?g.category.trim():'',kitId:state.kits.some(k=>k.id===g.kitId)?g.kitId:null,weight:Math.max(0,Number(g.weight)||0),type:validType(g.type)?g.type:'base',note:String(g.note||'')}));
+   state.packs=d.packs.filter(p=>p&&typeof p.id==='string').map(p=>{
+    const categories=Array.isArray(p.categories)&&p.categories.length?p.categories.filter(c=>typeof c==='string'&&c.trim()).map(c=>c.trim()):[...CATS];
+    const gearById=id=>state.gear.find(g=>g.id===id);
+    const items=Array.isArray(p.items)?p.items.filter(x=>x&&typeof x.gearId==='string'&&gearById(x.gearId)).map(x=>({...x,qty:normalQty(x.qty),type:validType(x.type)?x.type:gearById(x.gearId).type,category:categories.includes(x.category)?x.category:(categories[0]||'Uncategorized'),optional:!!x.optional,packed:!!x.packed})):[];
+    return {...p,categories:categories.length?categories:['Uncategorized'],items,baseGoal:Number.isFinite(Number(p.baseGoal))&&Number(p.baseGoal)>0?Number(p.baseGoal):'',collapsedCategories:Array.isArray(p.collapsedCategories)?p.collapsedCategories:[],collapsedKits:Array.isArray(p.collapsedKits)?p.collapsedKits:[]};
+   });
+   state.gearCategories=cleanNames(d.gearCategories);state.collapsedGearCategories=cleanNames(d.collapsedGearCategories);
+   if(!state.gearCategories.length)migrateGearCategories();
+  }
+ }catch(e){console.warn('Could not load pack data',e)}
+ normalizeKits();
+}
+function pack(){return state.packs.find(p=>p.id===activePack)}
+function ensureCategories(p){
+ if(!Array.isArray(p.categories))p.categories=[...CATS];
+ if(!p.categories.length)p.categories=['Uncategorized'];
+ p.items.forEach(x=>{if(!p.categories.includes(x.category)){if(!p.categories.includes('Uncategorized'))p.categories.push('Uncategorized');x.category='Uncategorized';}});
+ if(!Array.isArray(p.collapsedCategories))p.collapsedCategories=[];
+}
+function show(v){
+ if(v!=='pack'){packing=false;sel.pack={on:false,ids:new Set(),packId:null};}
+ if(v!=='gear')sel.gear={on:false,ids:new Set()};
+ document.querySelectorAll('main>section').forEach(x=>x.classList.add('hidden'));
+ $('view-'+v).classList.remove('hidden');
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));
+ if(v==='backpacks')renderPacks();if(v==='pack')renderPack();if(v==='gear')renderGear();if(v==='data')renderBackups();
+}
+function download(obj,name){
+ const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+}
+function appDialog({kind='alert',title='Notice',message='',value='',label='Name',ok='OK'}){
+ return new Promise(resolve=>{
+  const d=$('appDialog'),wrap=$('appDialogInputWrap'),input=$('appDialogInput'),cancel=$('appDialogCancel'),accept=$('appDialogOk');
+  $('appDialogTitle').textContent=title;$('appDialogMessage').textContent=message;
+  wrap.classList.toggle('hidden',kind!=='prompt');$('appDialogInputLabel').textContent=label;input.value=value;
+  cancel.classList.toggle('hidden',kind==='alert');accept.textContent=ok;
+  let settled=false;const finish=result=>{if(settled)return;settled=true;d.close();resolve(result);};
+  cancel.onclick=()=>finish(null);accept.onclick=()=>finish(kind==='prompt'?input.value:(kind==='confirm'));
+  d.oncancel=e=>{e.preventDefault();finish(null);};
+  d.showModal();if(kind==='prompt'){input.focus();input.select();}else accept.focus();
+ });
+}
+const uiAlert=message=>appDialog({kind:'alert',title:'Pack Organizer',message});
+const uiConfirm=message=>appDialog({kind:'confirm',title:'Please confirm',message,ok:'Continue'}).then(x=>x===true);
+const uiPrompt=(message,value,label='Name')=>appDialog({kind:'prompt',title:'Edit name',message,value,label,ok:'Save'});
+function importFile(file,done){
+ const reader=new FileReader();
+ reader.onload=()=>{try{Promise.resolve(done(JSON.parse(reader.result))).catch(e=>{console.warn(e);uiAlert('Invalid backup file or unsupported format.');});}catch(e){console.warn(e);uiAlert('Invalid backup file or unsupported format.');}};
+ reader.onerror=()=>uiAlert('Could not read file.');
+ reader.readAsText(file);
+}
+async function restoreFullBackupData(d){
+ if(d.kind!=='pack-organizer-full-backup'||!d.data||!Array.isArray(d.data.gear)||!Array.isArray(d.data.packs))throw new Error('Invalid full backup format');
+ const gear=d.data.gear,kits=cleanKits(d.data.kits);
+ if(gear.some(g=>!g||typeof g.id!=='string'||!g.id||typeof g.name!=='string'||!g.name.trim()||!Number.isFinite(Number(g.weight))||Number(g.weight)<0||!validType(g.type))||new Set(gear.map(g=>g.id)).size!==gear.length)throw new Error('Invalid gear records in backup');
+ const gearIds=new Set(gear.map(g=>g.id)),gearMap=new Map(gear.map(g=>[g.id,g]));
+ if(d.data.packs.some(p=>!p||typeof p.id!=='string'||!p.id||typeof p.name!=='string'||!Array.isArray(p.items)||new Set(p.items.map(x=>x?.gearId)).size!==p.items.length||p.items.some(x=>!x||!gearIds.has(x.gearId))))throw new Error('Invalid backpack records in backup');
+ if(new Set(d.data.packs.map(p=>p.id)).size!==d.data.packs.length)throw new Error('Duplicate backpack IDs');
+ const restoredGear=gear.map(g=>({...g,weight:Number(g.weight),note:String(g.note||''),type:g.type,category:typeof g.category==='string'?g.category.trim():'',kitId:kits.some(k=>k.id===g.kitId)?g.kitId:null}));
+ const restoredPacks=d.data.packs.map(source=>{
+  const categories=Array.isArray(source.categories)?[...new Set(source.categories.filter(c=>typeof c==='string'&&c.trim()).map(c=>c.trim()))]:[];
+  if(!categories.length)categories.push('Uncategorized');
+  const items=source.items.map(x=>{
+   const category=categories.includes(x.category)?x.category:'Uncategorized';
+   if(!categories.includes(category))categories.push(category);
+   return {...x,qty:normalQty(x.qty),type:validType(x.type)?x.type:gearMap.get(x.gearId).type,category,optional:!!x.optional,packed:!!x.packed};
+  });
+  const baseGoal=source.baseGoal===''||source.baseGoal==null?'':Number(source.baseGoal);
+  if(baseGoal!==''&&(!Number.isFinite(baseGoal)||baseGoal<0))throw new Error('Invalid base weight goal');
+  return {...source,categories,items,baseGoal,collapsedCategories:Array.isArray(source.collapsedCategories)?source.collapsedCategories.filter(c=>categories.includes(c)):[]};
+ });
+ if(!await uiConfirm('Replace all current Pack Organizer data with this full backup? This replaces the gear list and every backpack.'))return false;
+ state={gear:restoredGear,kits,gearCategories:cleanNames(d.data.gearCategories),collapsedGearCategories:cleanNames(d.data.collapsedGearCategories),packs:restoredPacks};if(!state.gearCategories.length)migrateGearCategories();activePack=null;packing=false;save();show('backpacks');await uiAlert('Full backup restored.');return true;
+}
+function packSummary(p,total){
+ const cats=new Set(p.items.map(x=>x.category)).size,kits=new Set(p.items.filter(x=>x.kitId).map(x=>x.kitId)).size;
+ return cats+' catg · '+(kits?kits+(kits===1?' kit · ':' kits · '):'')+p.items.length+' items · '+weight(total);
+}
+function renderPacks(){
+ $('packList').innerHTML=state.packs.length?state.packs.map(p=>{
+  const total=p.items.reduce((s,i)=>{const g=state.gear.find(x=>x.id===i.gearId);return s+(!i.optional&&g?g.weight*normalQty(i.qty):0)},0);
+  return '<button class="panel row" style="width:100%;text-align:left" data-open-pack="'+esc(p.id)+'"><span class="row-main"><b>'+esc(p.name)+'</b><small>'+packSummary(p,total)+'</small></span><span>›</span></button>';
+ }).join(''):'<div class="empty-state">No backpacks yet. Create one to start packing.</div>';
+}
+function activeEntries(p){
+ return p.items.map(x=>({...x,g:state.gear.find(g=>g.id===x.gearId)})).filter(x=>x.g).map(x=>({...x,type:validType(x.type)?x.type:x.g.type,qty:normalQty(x.qty)}));
+}
+function drawDonut(rows,total){
+ const r=48,c=2*Math.PI*r;let offset=0,svg='';
+ rows.forEach((x,i)=>{const len=total?c*x.value/total:0,color=COLORS[i%COLORS.length];svg+='<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="'+color+'" stroke-width="14" stroke-dasharray="'+len+' '+(c-len)+'" stroke-dashoffset="'+(-offset)+'"/>';offset+=len;});
+ $('donut').innerHTML=svg||'<circle cx="60" cy="60" r="48" fill="none" stroke="#303030" stroke-width="14"/>';
+ $('legend').innerHTML=rows.map((x,i)=>'<div class="legend-row"><i class="dot" style="background:'+COLORS[i%COLORS.length]+'"></i><span>'+esc(x.name)+'</span><small>'+weight(x.value)+'</small></div>').join('')+(total===0?'<p class="note">Add weighted gear to see the category breakdown.</p>':'');
+}
+function renderPack(){
+ const p=pack();if(!p)return show('backpacks');ensureCategories(p);
+ if(packing||sel.pack.packId!==p.id)sel.pack={on:false,ids:new Set(),packId:p.id};
+ const desk=isDesktop(),entries=activeEntries(p),included=entries.filter(x=>!x.optional);
+ const byType=t=>included.filter(x=>x.type===t).reduce((s,x)=>s+x.g.weight*x.qty,0);
+ const base=byType('base'),consumable=byType('consumable'),worn=byType('worn'),packWeight=base+consumable,skinOut=packWeight+worn;
+ $('packTitle').textContent=p.name;$('totalWeight').textContent=weight(packWeight);
+ $('baseWeight').textContent=weight(base);$('consumableWeight').textContent=weight(consumable);$('wornWeight').textContent=weight(worn);
+ $('packedWeight').textContent=weight(packWeight);$('skinOutWeight').textContent=weight(skinOut);
+ $('baseGoal').value=p.baseGoal||'';
+ $('goalStatus').textContent=p.baseGoal?(base<=Number(p.baseGoal)?weight(Number(p.baseGoal)-base)+' under goal':weight(base-Number(p.baseGoal))+' over goal'):'Set a goal in grams';
+ const byCategory=p.categories.map(name=>({name,value:included.filter(x=>x.type!=='worn'&&x.category===name).reduce((s,x)=>s+x.g.weight*x.qty,0)})).filter(x=>x.value>0);
+ drawDonut(byCategory,packWeight);renderTopItems(entries);
+ $('view-pack').classList.toggle('packing-mode',packing);
+ $('packingMode').classList.toggle('primary',packing);$('packingMode').textContent=packing?'Exit packing mode':'Packing mode';
+ $('manageCategories').classList.toggle('hidden',packing);
+ $('renamePack').classList.toggle('hidden',packing);$('duplicatePack').classList.toggle('hidden',packing);$('deletePack').classList.toggle('hidden',packing);
+ $('baseGoal').disabled=packing;$('topMode').disabled=packing;
+ const header=packing?'<div class="contents-table-header packing-table-header"><span>Item</span><span>Type</span><span>Qty</span><span>Weight</span></div>':'<div class="contents-table-header"><span>Item</span><span>Qty</span><span>Weight</span></div>';
+ const items2=rows=>rows.map(rowHtml).join('');
+ const rowHtml=x=>{
+   const typeBtns='<span class="type-controls" title="Backpack-only item type"><button class="type-icon '+(x.type==='consumable'?'selected':'')+'" data-item-type="consumable" data-item-id="'+esc(x.gearId)+'" aria-label="Toggle consumable" title="Consumable (click again for base)">C</button><button class="type-icon '+(x.type==='worn'?'selected':'')+'" data-item-type="worn" data-item-id="'+esc(x.gearId)+'" aria-label="Toggle worn" title="Worn (click again for base)">W</button></span>';
+   const qty='<input class="qty-input" type="number" min="1" step="1" value="'+x.qty+'" data-qty="'+esc(x.gearId)+'" aria-label="Quantity of '+esc(x.g.name)+'">';
+   const qtyMenu='<label class="mobile-qty-label">Quantity'+qty+'</label>';
+   const opt='<label class="optional"><input type="checkbox" data-optional="'+esc(x.gearId)+'" '+(x.optional?'checked':'')+'>Optional</label>';
+   const reorder='<span class="reorder-controls"><button type="button" data-reorder-item="'+esc(x.gearId)+'" data-direction="up" aria-label="Move up">↑</button><button type="button" data-reorder-item="'+esc(x.gearId)+'" data-direction="down" aria-label="Move down">↓</button></span>';
+   const typeState=x.type==='consumable'?'C':x.type==='worn'?'W':'';
+   const mobileState=[x.optional?'opt':'',typeState,'×'+x.qty].filter(Boolean).join(' · ');
+   const more='<details class="mobile-more"><summary class="mobile-more-trigger" aria-label="Open options for '+esc(x.g.name)+'"><span class="mobile-name">'+esc(x.g.name)+'</span><small class="mobile-state-secondary">'+esc(mobileState)+'</small></summary><div class="mobile-more-panel">'+typeBtns+opt+qtyMenu+reorder+'</div></details>';
+   const flag=(on,attr,label,text)=>'<button type="button" class="desk-flag'+(on?' on':'')+'" '+attr+' data-flag-item="'+esc(x.gearId)+'" aria-pressed="'+(on?'true':'false')+'" title="'+label+'">'+text+'</button>';
+   const deskName='<span class="item-name-text">'+esc(x.g.name)+'</span><span class="desk-flags">'+flag(x.type==='consumable','data-desk-type="consumable"','Consumable','c')+flag(x.type==='worn','data-desk-type="worn"','Worn','w')+flag(x.optional,'data-desk-opt="1"','Optional','opt')+'</span>';
+   const packed='<label class="packing"><input type="checkbox" data-packed="'+esc(x.gearId)+'" '+(x.packed?'checked':'')+' '+(packing?'':'disabled')+' aria-label="Packed '+esc(x.g.name)+'"></label>';
+   const handle=sel.pack.on?'<span class="item-drag-handle sel-handle"><input type="checkbox" data-sel-item="'+esc(x.gearId)+'" '+(sel.pack.ids.has(x.gearId)?'checked':'')+' aria-label="Select '+esc(x.g.name)+'"></span>':'<span class="item-drag-handle" draggable="true" data-drag-item="'+esc(x.gearId)+'" title="Drag to move" aria-label="Drag to move '+esc(x.g.name)+'">⠿</span>';
+   const normalRow='<div class="row pack-row" data-drop-item="'+esc(x.gearId)+'">'+handle+''+packed+'<div class="row-main"><div class="item-main-line">'+(desk?deskName:more)+'</div>'+(x.g.note?'<small>'+esc(x.g.note)+'</small>':'')+'</div>'+qty+'<span class="weight">'+(x.optional?'Optional':weight(x.g.weight*x.qty))+'</span><button class="iconbtn remove-item" data-remove-item="'+esc(x.gearId)+'" aria-label="Remove item">×</button></div>';
+   const packingRow='<div class="row pack-row packing-row">'+packed+'<div class="row-main"><span class="packing-item-name">'+esc(x.g.name)+'</span></div><span class="packing-type chip">'+esc(x.type)+'</span><span class="packing-qty">×'+x.qty+'</span><span class="weight">'+(x.optional?'Optional':weight(x.g.weight*x.qty))+'</span></div>';
+   return packing?packingRow:normalRow;
+};
+ const kitBlock=(k,cat)=>{
+  const rows=entries.filter(x=>x.kitId===k.id&&x.category===cat);if(!rows.length)return '';
+  const collapsed=p.collapsedKits.includes(k.id),kw=rows.filter(x=>!x.optional).reduce((sum,x)=>sum+x.g.weight*x.qty,0),pct=skinOut?Math.round(kw/skinOut*100):0;
+  const left=state.gear.filter(g=>g.kitId===k.id&&!p.items.some(x=>x.gearId===g.id)).length;
+  const addMore=packing?'':'<div class="kit-add">'+(left?'<button class="btn small" data-open-kit-dialog="'+esc(k.id)+'">＋ Add from kit ('+left+' left)</button>':'')+'<button class="btn small" data-move-kit="'+esc(k.id)+'">Move to category…</button><button class="btn small danger kit-remove" data-remove-kit="'+esc(k.id)+'">Remove kit</button></div>';
+  const ctl=packing?'<span class="collapse-btn category-static-collapse">'+(collapsed?'＋':'−')+'</span>':'<button class="collapse-btn" data-collapse-kit="'+esc(k.id)+'" aria-label="'+(collapsed?'Expand':'Collapse')+' kit">'+(collapsed?'＋':'−')+'</button>';
+  return '<section class="category kit-block" data-kit="'+esc(k.id)+'" data-drop-zone="1" data-drop-kit="'+esc(k.id)+'" data-drop-category="'+esc(cat)+'"><div class="category-head"><span class="category-title category-title-static"><span class="category-name">'+esc(k.name)+'</span><span class="kit-tag">kit</span><small class="category-meta">'+rows.length+' items · '+pct+'%</small></span><strong class="category-weight">'+weight(kw)+'</strong>'+ctl+'</div>'+(collapsed?'':'<div class="category-items">'+(k.note?'<p class="note kit-note">'+esc(k.note)+'</p>':'')+items2(rows)+addMore+'</div>')+'</section>';
+ };
+ const categories=p.categories.map(cat=>{
+  const allRows=entries.filter(x=>x.category===cat),rows=allRows.filter(x=>!x.kitId),collapsed=p.collapsedCategories.includes(cat);
+  const categoryWeight=allRows.filter(x=>!x.optional).reduce((sum,x)=>sum+x.g.weight*x.qty,0);
+  const pct=skinOut?Math.round(categoryWeight/skinOut*100):0;
+  const items=rows.map(rowHtml).join('');
+  const kitHtml=state.kits.map(k=>kitBlock(k,cat)).join('');
+  const add=packing?'':'<div class="inline-add"><input type="search" data-add-search="'+esc(cat)+'" placeholder="＋ Add to '+esc(cat)+'…" autocomplete="off" aria-label="Search gear to add to '+esc(cat)+'"><div class="suggestions"></div></div>';
+  const categoryTitle=packing?'<span class="category-title category-title-static"><span class="category-name">'+esc(cat)+'</span><small class="category-meta">'+allRows.length+' items · '+pct+'%</small></span>':'<button class="category-title" data-rename-category="'+esc(cat)+'" title="Click to rename"><span class="category-name">'+esc(cat)+'</span><small class="category-meta">'+allRows.length+' items · '+pct+'%</small></button>';
+  const collapseControl=packing?'<span class="collapse-btn category-static-collapse">'+(collapsed?'＋':'−')+'</span>':'<button class="collapse-btn" data-collapse-category="'+esc(cat)+'" aria-label="'+(collapsed?'Expand':'Collapse')+' category">'+(collapsed?'＋':'−')+'</button>';
+  return '<section class="category" data-category="'+esc(cat)+'" data-drop-zone="1" data-drop-category="'+esc(cat)+'"><div class="category-head">'+categoryTitle+'<strong class="category-weight">'+weight(categoryWeight)+'</strong>'+collapseControl+'</div>'+(collapsed?'':'<div class="category-items">'+((items||kitHtml)?items+kitHtml:'<p class="note">No items yet.</p>')+add+'</div>')+'</section>';
+ }).join('');
+ const kitFooter=(!packing&&state.kits.length)?'<div class="kit-footer"><button class="btn small" data-open-kit-dialog="">＋ Add kit</button></div>':'';
+ $('packContents').innerHTML=header+categories+kitFooter;
+ $('packContents').classList.toggle('selecting',sel.pack.on);$('selectItems').classList.toggle('hidden',packing);syncSelectUi('pack');
+ if(!packing)$('packContents').querySelectorAll('[data-add-search]').forEach(input=>input.addEventListener('input',()=>renderSuggestions(input)));
+}
+function renderTopItems(entries){
+ const rows=entries.filter(x=>!x.optional&&(topMode==='all'||x.type==='base')).map(x=>({...x,total:x.g.weight*x.qty})).sort((a,b)=>b.total-a.total).slice(0,7);
+ $('topMode').textContent=topMode==='base'?'Base only':'All items';
+ $('topItems').innerHTML=rows.length?rows.map((x,i)=>'<div class="top-item"><small>'+(i+1)+'.</small><b>'+esc(x.g.name)+(x.qty>1?' × '+x.qty:'')+'</b><small>'+weight(x.total)+'</small></div>').join(''):'<p class="note">No matching items to rank.</p>';
+}
+function renderSuggestions(input){
+ const cat=input.dataset.addSearch,q=input.value.trim().toLowerCase(),box=input.parentElement.querySelector('.suggestions');
+ if(!q){box.innerHTML='';return;}
+ const p=pack();
+ const matches=state.gear.filter(g=>g.name.toLowerCase().includes(q)).sort((a,b)=>a.name.toLowerCase().indexOf(q)-b.name.toLowerCase().indexOf(q)).slice(0,8);
+ if(matches.length){
+  box.innerHTML=matches.map(g=>{
+   const existing=p?.items.find(x=>x.gearId===g.id);
+   const tag=existing?'<span class="already-tag">Already in '+esc(existing.category)+'</span>':'';
+   const action=existing?'Add +1':'Add';
+   const move=existing&&existing.category!==cat?' · moves to '+esc(cat):'';
+   return '<button class="suggestion" data-suggest-gear="'+esc(g.id)+'" data-suggest-category="'+esc(cat)+'"><span class="suggestion-top"><b>'+esc(g.name)+'</b>'+tag+'<span class="suggestion-action">'+action+'</span></span><small>'+weight(g.weight)+' · '+esc(g.type)+(g.kitId?' · kit: '+esc(kitName(g.kitId)):'')+move+'</small></button>';
+  }).join('');
+ }else{
+  box.innerHTML='<button class="suggestion" data-create-gear="1" data-suggest-category="'+esc(cat)+'" data-create-name="'+esc(input.value.trim())+'">＋ Create “'+esc(input.value.trim())+'” in gear list<small>Opens the gear form; it will be added to this category.</small></button>';
+ }
+}
+function addGearToPack(id,category,targetPack){
+ const p=targetPack||pack(),g=state.gear.find(x=>x.id===id);if(!p||!g)return;
+ const destination=String(category||'Uncategorized').trim()||'Uncategorized';
+ if(!p.categories.includes(destination))p.categories.push(destination);
+ const matching=p.items.filter(x=>x.gearId===id);
+ if(matching.length){
+  const first=matching[0],nextQty=matching.reduce((sum,x)=>sum+normalQty(x.qty),0)+1;
+  p.items=p.items.filter(x=>x.gearId!==id);
+  p.items.push({...first,gearId:id,qty:nextQty,category:destination,kitId:null});
+ }else p.items.push({gearId:id,qty:1,category:destination,type:g.type,optional:false,packed:false,kitId:null});
+ p.collapsedCategories=p.collapsedCategories.filter(x=>x!==destination);
+ save();
+ if(activePack===p.id&&!$('view-pack').classList.contains('hidden'))renderPack();
+ if(!$('view-backpacks').classList.contains('hidden'))renderPacks();
+ if(!$('view-data').classList.contains('hidden'))renderBackups();
+}
+function applyItemDrop(sourceId,targetElement,after){
+ const p=pack();if(!p||!sourceId)return;
+ const sourceIndex=p.items.findIndex(x=>x.gearId===sourceId);if(sourceIndex<0)return;
+ const targetRow=targetElement?.closest('[data-drop-item]');
+ const zone=targetRow?.closest('[data-drop-zone]')||targetElement?.closest('[data-drop-zone]');
+ if(!zone)return;
+ const kitId=zone.dataset.dropKit||null,destination=zone.dataset.dropCategory;
+ if(targetRow&&targetRow.dataset.dropItem===sourceId)return;
+ if(kitId){const g=state.gear.find(x=>x.id===sourceId);if(!g||g.kitId!==kitId){uiAlert('Only items that belong to this kit can be dropped here.');return;}}
+ const moved=p.items.splice(sourceIndex,1)[0];
+ moved.kitId=kitId;moved.category=destination;
+ if(targetRow){
+  const targetIndex=p.items.findIndex(x=>x.gearId===targetRow.dataset.dropItem);
+  if(targetIndex>=0)p.items.splice(targetIndex+(after?1:0),0,moved);else p.items.push(moved);
+ }else p.items.push(moved);
+ if(kitId)p.collapsedKits=p.collapsedKits.filter(c=>c!==kitId);p.collapsedCategories=p.collapsedCategories.filter(c=>c!==destination);
+ save();renderPack();
+}
+function gearRowHtml(g,handle){
+ if(sel.gear.on)handle='<span class="item-drag-handle sel-handle"><input type="checkbox" data-sel-gear="'+esc(g.id)+'" '+(sel.gear.ids.has(g.id)?'checked':'')+' aria-label="Select '+esc(g.name)+'"></span>';
+ return '<div class="row gear-row" data-gear-row="'+esc(g.id)+'">'+(handle===true?'<span class="item-drag-handle" draggable="true" data-drag-gear="'+esc(g.id)+'" title="Drag into or out of a kit" aria-label="Drag '+esc(g.name)+'">⠿</span>':(handle||''))+'<div class="row-main"><b>'+esc(g.name)+'</b><small>'+weight(g.weight)+' · '+esc(g.type)+(g.note?' · '+esc(g.note):'')+'</small></div><div class="actions"><button class="btn small" data-add-to-gear="'+esc(g.id)+'">Add to</button><button class="btn small" data-edit-gear="'+esc(g.id)+'">Edit</button><button class="iconbtn" data-delete-gear="'+esc(g.id)+'" aria-label="Delete gear">×</button></div></div>';
+}
+function renderGear(){
+ const q=$('gearListSearch').value.toLowerCase(),t=$('gearTypeFilter').value,filtered=!!(q||t);
+ const match=g=>(!q||g.name.toLowerCase().includes(q))&&(!t||g.type===t);
+ const kitBlock=(k,cat)=>{
+  const all=state.gear.filter(g=>g.kitId===k.id),shown=all.filter(match);
+  if(filtered&&!shown.length)return '';
+  const total=all.reduce((sum,g)=>sum+g.weight,0);
+  return '<section class="category kit-lib" data-gear-zone="1" data-gz-kit="'+esc(k.id)+'" data-gz-cat="'+esc(cat)+'"><div class="category-head"><button class="category-title" data-edit-kit="'+esc(k.id)+'" title="Edit kit"><span class="category-name">'+esc(k.name)+'</span><span class="kit-tag">kit</span><small class="category-meta">'+all.length+' items</small></button><strong class="category-weight">'+weight(total)+'</strong><button class="collapse-btn" data-collapse-kit-lib="'+esc(k.id)+'" aria-label="'+(k.collapsed?'Expand':'Collapse')+' kit">'+(k.collapsed?'＋':'−')+'</button></div>'
+   +(k.collapsed?'':'<div class="category-items">'+(k.note?'<p class="note kit-note">'+esc(k.note)+'</p>':'')+'<div class="kit-actions"><button class="btn small" data-add-kit-to="'+esc(k.id)+'">Add to backpack</button><button class="btn small" data-new-kit-gear="'+esc(k.id)+'">＋ Gear</button><button class="btn small" data-edit-kit="'+esc(k.id)+'">Edit kit</button></div>'+(shown.length?shown.map(g=>gearRowHtml(g,true)).join(''):'<p class="note">'+(all.length?'No matching items.':'Empty kit. Drag gear here or use ＋ Gear.')+'</p>')+'</div>')+'</section>';
+ };
+ const html=state.gearCategories.map(cat=>{
+  const all=state.gear.filter(g=>g.category===cat),loose=all.filter(g=>!g.kitId&&match(g));
+  const kitHtml=state.kits.filter(k=>k.category===cat).map(k=>kitBlock(k,cat)).join('');
+  if(filtered&&!loose.length&&!kitHtml)return '';
+  const collapsed=state.collapsedGearCategories.includes(cat),w=all.reduce((sum,g)=>sum+g.weight,0);
+  return '<section class="category" data-gear-zone="1" data-gz-cat="'+esc(cat)+'"><div class="category-head"><button class="category-title" data-gcat-rename="'+esc(cat)+'" title="Click to rename"><span class="category-name">'+esc(cat)+'</span><small class="category-meta">'+all.length+' items</small></button><strong class="category-weight">'+weight(w)+'</strong><button class="collapse-btn" data-gcat-collapse="'+esc(cat)+'" aria-label="'+(collapsed?'Expand':'Collapse')+' category">'+(collapsed?'＋':'−')+'</button></div>'
+   +(collapsed?'':'<div class="category-items">'+((loose.length||kitHtml)?loose.map(g=>gearRowHtml(g,true)).join('')+kitHtml:'<p class="note">No gear yet. Drag gear here or use ＋ Add gear.</p>')+'</div>')+'</section>';
+ }).join('');
+ $('gearList').innerHTML=html||'<div class="empty">Your gear list is empty.</div>';
+ $('gearList').classList.toggle('selecting',sel.gear.on);syncSelectUi('gear');
+}
+function renderGearCategoryManager(){
+ $('gearCategorySortList').innerHTML=state.gearCategories.map((c,i)=>'<div class="manage-item" draggable="true" data-gdrag-index="'+i+'"><span class="drag-handle" title="Drag to reorder">⠿</span><b>'+esc(c)+'</b><span class="manager-steps"><button type="button" class="manager-step" data-gcat-move="'+esc(c)+'" data-direction="up" aria-label="Move '+esc(c)+' up">↑</button><button type="button" class="manager-step" data-gcat-move="'+esc(c)+'" data-direction="down" aria-label="Move '+esc(c)+' down">↓</button></span><button data-gcat-delete="'+esc(c)+'" aria-label="Delete '+esc(c)+'">×</button></div>').join('');
+ $('gearCategorySortList').querySelectorAll('[data-gdrag-index]').forEach(el=>{
+  el.addEventListener('dragstart',()=>{gDragIndex=Number(el.dataset.gdragIndex);el.classList.add('dragging')});
+  el.addEventListener('dragend',()=>{gDragIndex=null;el.classList.remove('dragging')});
+  el.addEventListener('dragover',e=>e.preventDefault());
+  el.addEventListener('drop',e=>{e.preventDefault();const target=Number(el.dataset.gdragIndex);if(gDragIndex===null||gDragIndex===target)return;const m=state.gearCategories.splice(gDragIndex,1)[0];state.gearCategories.splice(target,0,m);save();renderGearCategoryManager();renderGear();});
+ });
+}
+let gDragIndex=null;
+$('manageGearCategories').onclick=()=>{renderGearCategoryManager();$('gearCategoryDialog').showModal();};
+$('closeGearCategoryDialog').onclick=()=>$('gearCategoryDialog').close();$('doneGearCategories').onclick=()=>$('gearCategoryDialog').close();
+$('addGearCategory').onclick=()=>{
+ const n=$('newGearCategory').value.trim();
+ if(!n||state.gearCategories.some(c=>c.toLowerCase()===n.toLowerCase()))return;
+ state.gearCategories.push(n);$('newGearCategory').value='';save();renderGearCategoryManager();renderGear();
+};
+let pendingAddToGear=null;
+function openAddToGear(id){
+ const g=state.gear.find(x=>x.id===id);if(!g)return;
+ if(!state.packs.length){uiAlert('Create a backpack first.');return;}
+ pendingAddToGear=id;$('addToGearName').textContent=g.name;
+ $('addToPackSelect').innerHTML=state.packs.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+ $('addToDialog').showModal();
+}
+function renderBackups(){
+ $('packBackups').innerHTML=state.packs.length?state.packs.map(p=>'<div class="row"><div class="row-main"><b>'+esc(p.name)+'</b><small>'+p.items.length+' items</small></div><button class="btn small" data-export-pack="'+esc(p.id)+'">Export</button><label class="btn small">Import<input class="hidden" type="file" accept="application/json" data-import-pack="'+esc(p.id)+'"></label></div>').join(''):'<p class="note">Create a backpack to enable individual backups.</p>';
+}
+function syncGearKitCategory(){const k=state.kits.find(x=>x.id===$('gKit').value);if(k)$('gCategory').value=k.category;$('gCategory').disabled=!!k;}
+function openGear(id,category,initialName,presetKit){
+ editingGear=id||null;pendingAddCategory=category??null;
+ const g=state.gear.find(x=>x.id===id);
+ $('gearDialogTitle').textContent=g?'Edit gear':'Add gear';
+ $('gName').value=g?.name||initialName||'';$('gWeight').value=g?.weight??0;$('gType').value=g?.type||'base';$('gNote').value=g?.note||'';
+ $('gKit').innerHTML='<option value="">None</option>'+state.kits.map(k=>'<option value="'+esc(k.id)+'">'+esc(k.name)+'</option>').join('');
+ $('gKit').value=g?.kitId||presetKit||'';$('gKitField').classList.toggle('hidden',!state.kits.length);
+ $('gCategory').innerHTML=state.gearCategories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
+ $('gCategory').value=g?.category||(state.gearCategories.includes(pendingAddCategory)?pendingAddCategory:(state.gearCategories.includes('Other')?'Other':state.gearCategories[0]));
+ syncGearKitCategory();
+ $('gearDialog').showModal();
+}
+function addCategory(p,name){
+ const n=name.trim();if(!n||p.categories.some(c=>c.toLowerCase()===n.toLowerCase()))return false;
+ p.categories.push(n);save();return true;
+}
+function renderCategoryManager(){
+ const p=pack();if(!p)return;
+ $('categorySortList').innerHTML=p.categories.map((c,i)=>'<div class="manage-item" draggable="true" data-drag-index="'+i+'"><span class="drag-handle" title="Drag to reorder">⠿</span><b>'+esc(c)+'</b><span class="manager-steps"><button type="button" class="manager-step" data-reorder-category="'+esc(c)+'" data-direction="up" aria-label="Move '+esc(c)+' up">↑</button><button type="button" class="manager-step" data-reorder-category="'+esc(c)+'" data-direction="down" aria-label="Move '+esc(c)+' down">↓</button></span><button data-delete-category="'+esc(c)+'" aria-label="Delete '+esc(c)+'">×</button></div>').join('');
+ $('categorySortList').querySelectorAll('[data-drag-index]').forEach(el=>{
+  el.addEventListener('dragstart',()=>{dragIndex=Number(el.dataset.dragIndex);el.classList.add('dragging')});
+  el.addEventListener('dragend',()=>{dragIndex=null;el.classList.remove('dragging')});
+  el.addEventListener('dragover',e=>e.preventDefault());
+  el.addEventListener('drop',e=>{e.preventDefault();const p=pack(),target=Number(el.dataset.dragIndex);if(dragIndex===null||dragIndex===target)return;const moved=p.categories.splice(dragIndex,1)[0];p.categories.splice(target,0,moved);save();renderCategoryManager();renderPack();});
+ });
+}
+$('gearForm').addEventListener('submit',async e=>{
+ if(e.submitter?.value==='cancel')return;
+ e.preventDefault();
+ const name=$('gName').value.trim(),weightN=Number($('gWeight').value);
+ if(!name){await uiAlert('Enter a name for this gear item.');$('gName').focus();return;}
+ if($('gWeight').value===''||!Number.isFinite(weightN)||weightN<0){await uiAlert('Enter a valid non-negative weight in grams.');$('gWeight').focus();return;}
+ const data={name,weight:weightN,type:$('gType').value,note:$('gNote').value.trim(),kitId:$('gKit').value||null,category:$('gCategory').value};
+ let savedGear;
+ if(editingGear){savedGear=state.gear.find(x=>x.id===editingGear);Object.assign(savedGear,data);}
+ else{savedGear={id:uid(),...data};state.gear.push(savedGear);if(pendingAddCategory&&pack())addGearToPack(savedGear.id,pendingAddCategory);}
+ pendingAddCategory=null;save();$('gearDialog').close();renderGear();if(activePack)renderPack();
+});
+$('packDialog').querySelector('form').addEventListener('submit',async e=>{
+ if(e.submitter?.value==='cancel')return;e.preventDefault();const name=$('pName').value.trim();if(!name){await uiAlert('Enter a name for this backpack.');$('pName').focus();return;}
+ const p={id:uid(),name,categories:[...CATS],items:[],baseGoal:'',collapsedCategories:[],collapsedKits:[]};
+ state.packs.push(p);save();$('packDialog').close();activePack=p.id;show('pack');
+});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.view));
+$('addPack').onclick=()=>$('packDialog').showModal();$('newGear').onclick=()=>openGear();
+$('backPacks').onclick=()=>{packing=false;show('backpacks')};
+$('packingMode').onclick=()=>{packing=!packing;renderPack()};
+$('topMode').onclick=()=>{topMode=topMode==='base'?'all':'base';renderPack()};
+$('baseGoal').addEventListener('change',()=>{const p=pack();const v=Number($('baseGoal').value);p.baseGoal=Number.isFinite(v)&&v>0?v:'';save();renderPack()});
+$('renamePack').onclick=async()=>{const p=pack(),n=await uiPrompt('Enter a new backpack name.',p.name,'Backpack name');if(n?.trim()){p.name=n.trim();save();renderPack()}};
+$('duplicatePack').onclick=async()=>{
+ const p=pack();if(!p)return;
+ const n=await uiPrompt('Name for the copy of this backpack.',p.name+' copy','Backpack name');
+ if(!n?.trim())return;
+ const copy=JSON.parse(JSON.stringify(p));
+ copy.id=uid();copy.name=n.trim().slice(0,80);
+ copy.items.forEach(x=>{x.packed=false;});
+ state.packs.push(copy);save();activePack=copy.id;packing=false;show('pack');
+};
+$('deletePack').onclick=async()=>{const p=pack();if(await uiConfirm('Delete "'+p.name+'"? This cannot be undone.')){state.packs=state.packs.filter(x=>x.id!==p.id);save();show('backpacks')}};
+$('manageCategories').onclick=()=>{renderCategoryManager();$('categoryDialog').showModal()};
+$('closeCategoryDialog').onclick=()=>$('categoryDialog').close();$('doneCategories').onclick=()=>$('categoryDialog').close();
+$('addCategory').onclick=()=>{const p=pack(),n=$('newCategory').value;if(addCategory(p,n)){$('newCategory').value='';renderCategoryManager();renderPack()}};
+$('closeAddTo').onclick=()=>$('addToDialog').close();$('cancelAddTo').onclick=()=>$('addToDialog').close();
+$('confirmAddTo').onclick=()=>{const p=state.packs.find(x=>x.id===$('addToPackSelect').value);if(p&&pendingAddToGear){addGearToPack(pendingAddToGear,'Uncategorized',p);$('addToDialog').close();renderBackups();}pendingAddToGear=null;};
+
+$('gearListSearch').oninput=renderGear;$('gearTypeFilter').onchange=renderGear;
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-toggle-item-options],[data-open-pack],[data-suggest-gear],[data-create-gear],[data-remove-item],[data-edit-gear],[data-delete-gear],[data-export-pack],[data-item-type],[data-desk-type],[data-desk-opt],[data-reorder-item],[data-reorder-category],[data-add-to-gear],[data-collapse-category],[data-rename-category],[data-delete-category]');
+ if(!b)return;
+ if(b.dataset.openPack){activePack=b.dataset.openPack;packing=false;show('pack');}
+ if(b.dataset.suggestGear){const target=b.getAttribute('data-suggest-category')||b.closest('[data-category]')?.dataset.category||'Uncategorized';addGearToPack(b.dataset.suggestGear,target);}
+ if(b.dataset.createGear)openGear(null,b.dataset.suggestCategory,b.dataset.createName);
+ if(b.dataset.removeItem){const p=pack(),id=b.dataset.removeItem,item=state.gear.find(x=>x.id===id);if(!await uiConfirm('Remove '+(item?.name||'this item')+' from '+p.name+'?'))return;p.items=p.items.filter(x=>x.gearId!==id);save();renderPack();}
+ if(b.dataset.editGear)openGear(b.dataset.editGear);
+ if(b.dataset.deleteGear){const id=b.dataset.deleteGear;if(state.packs.some(p=>p.items.some(x=>x.gearId===id))){uiAlert('Remove this item from backpacks before deleting it.');return}if(await uiConfirm('Delete this gear item?')){state.gear=state.gear.filter(x=>x.id!==id);save();renderGear()}}
+ if(b.dataset.exportPack){const p=state.packs.find(x=>x.id===b.dataset.exportPack);download({kind:'pack-organizer-backpack',version:1,backpack:p},p.name.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.json')}
+ if(b.dataset.itemType){const item=pack().items.find(x=>x.gearId===b.dataset.itemId);if(item){item.type=item.type===b.dataset.itemType?'base':b.dataset.itemType;save();renderPack();}}
+ if(b.dataset.deskType||b.dataset.deskOpt){const item=pack().items.find(x=>x.gearId===b.dataset.flagItem);if(item){if(b.dataset.deskType)item.type=item.type===b.dataset.deskType?'base':b.dataset.deskType;else item.optional=!item.optional;save();renderPack();}}
+ if(b.dataset.addToGear)openAddToGear(b.dataset.addToGear);
+ if(b.dataset.reorderCategory){const p=pack(),idx=p.categories.indexOf(b.dataset.reorderCategory),target=idx+(b.dataset.direction==='up'?-1:1);if(idx>=0&&target>=0&&target<p.categories.length){const moved=p.categories.splice(idx,1)[0];p.categories.splice(target,0,moved);save();renderCategoryManager();renderPack();}}
+ if(b.dataset.reorderItem){const p=pack(),idx=p.items.findIndex(x=>x.gearId===b.dataset.reorderItem),item=p.items[idx];if(item){const same=p.items.map((x,i)=>({x,i})).filter(o=>item.kitId?o.x.kitId===item.kitId:(o.x.category===item.category&&!o.x.kitId));const pos=same.findIndex(o=>o.i===idx),neighbor=same[pos+(b.dataset.direction==='up'?-1:1)];if(neighbor){p.items.splice(idx,1);const target=p.items.findIndex(x=>x.gearId===neighbor.x.gearId);p.items.splice(target+(b.dataset.direction==='down'?1:0),0,item);save();renderPack();}}}
+ if(b.dataset.collapseCategory){const p=pack(),cat=b.dataset.collapseCategory;if(p.collapsedCategories.includes(cat))p.collapsedCategories=p.collapsedCategories.filter(x=>x!==cat);else p.collapsedCategories.push(cat);save();renderPack();}
+ if(b.dataset.renameCategory){const p=pack(),old=b.dataset.renameCategory,n=await uiPrompt('Enter the new category name.',old,'Category name');if(n?.trim()&&n.trim()!==old&&!p.categories.some(c=>c.toLowerCase()===n.trim().toLowerCase())){const next=n.trim();p.categories=p.categories.map(c=>c===old?next:c);p.items.forEach(x=>{if(x.category===old)x.category=next});p.collapsedCategories=p.collapsedCategories.map(c=>c===old?next:c);save();renderPack();}}
+ if(b.dataset.deleteCategory){const p=pack(),cat=b.dataset.deleteCategory;if(!await uiConfirm('Delete category "'+cat+'"? Its items will move to Uncategorized.'))return;const has=p.items.some(x=>x.category===cat);p.categories=p.categories.filter(x=>x!==cat);p.collapsedCategories=p.collapsedCategories.filter(x=>x!==cat);if(has){if(!p.categories.includes('Uncategorized'))p.categories.push('Uncategorized');p.items.forEach(x=>{if(x.category===cat)x.category='Uncategorized'});}if(!p.categories.length)p.categories=['Uncategorized'];save();renderCategoryManager();renderPack();}
+});
+
+function positionMobileMenu(details){
+ const panel=details.querySelector('.mobile-more-panel'),summary=details.querySelector('summary');
+ const anchor=summary;
+ if(!panel||!anchor)return;
+ panel.style.visibility='hidden';panel.style.position='fixed';panel.style.right='auto';panel.style.bottom='auto';
+ panel.style.left='8px';panel.style.top='8px';
+ requestAnimationFrame(()=>{
+  if(!details.isConnected||!details.open)return;
+  const r=anchor.getBoundingClientRect(),w=panel.getBoundingClientRect().width,h=panel.getBoundingClientRect().height;
+  const left=Math.max(8,Math.min(r.right-w,window.innerWidth-w-8));
+  let top=r.bottom+6;
+  if(top+h>window.innerHeight-8&&r.top-h-6>=8)top=r.top-h-6;
+  top=Math.max(8,Math.min(top,window.innerHeight-h-8));
+  panel.style.left=left+'px';panel.style.top=top+'px';panel.style.visibility='visible';
+ });
+}
+document.addEventListener('toggle',e=>{
+ const details=e.target;
+ if(!details.matches?.('.mobile-more'))return;
+ if(details.open){
+  document.querySelectorAll('.mobile-more[open]').forEach(other=>{if(other!==details)other.open=false;});
+  positionMobileMenu(details);
+ }
+},true);
+document.addEventListener('click',e=>{
+ if(e.target.closest('.mobile-more')||e.target.closest('[data-toggle-item-options]'))return;
+ document.querySelectorAll('.mobile-more[open]').forEach(details=>{details.open=false;});
+});
+window.addEventListener('resize',()=>{
+ document.querySelectorAll('.mobile-more[open]').forEach(positionMobileMenu);
+});
+
+document.addEventListener('click',e=>{
+ if(!packing)return;
+ const row=e.target.closest('#packContents .packing-row');if(!row)return;
+ const checkbox=row.querySelector('input[data-packed]');if(!checkbox||e.target===checkbox)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ checkbox.checked=!checkbox.checked;
+ checkbox.dispatchEvent(new Event('change',{bubbles:true}));
+},true);
+
+let draggedItemId=null,touchDraggedItemId=null,touchDragActive=false;
+document.addEventListener('dragstart',e=>{
+ const handle=e.target.closest('[data-drag-item]');if(!handle||packing)return;
+ draggedItemId=handle.dataset.dragItem;e.dataTransfer?.setData('text/plain',draggedItemId);
+ if(e.dataTransfer)e.dataTransfer.effectAllowed='move';
+ handle.closest('.pack-row')?.classList.add('dragging');
+});
+document.addEventListener('dragend',()=>{
+ draggedItemId=null;document.querySelectorAll('.pack-row,.category').forEach(x=>x.classList.remove('dragging','drop-target','drop-before','drop-after'));
+});
+document.addEventListener('dragover',e=>{
+ if(!draggedItemId)return;
+ const row=e.target.closest('[data-drop-item]'),cat=e.target.closest('[data-drop-zone]');
+ if(row||cat){e.preventDefault();document.querySelectorAll('.drop-target,.drop-before,.drop-after').forEach(x=>x.classList.remove('drop-target','drop-before','drop-after'));if(row){const r=row.getBoundingClientRect();row.classList.add(e.clientY>r.top+r.height/2?'drop-after':'drop-before');}else cat.classList.add('drop-target');}
+});
+document.addEventListener('drop',e=>{
+ if(!draggedItemId)return;const row=e.target.closest('[data-drop-item]'),target=row||e.target.closest('[data-drop-zone]');if(!target)return;
+ e.preventDefault();const r=row?.getBoundingClientRect(),after=!!row&&e.clientY>r.top+r.height/2;
+ applyItemDrop(draggedItemId,target,after);draggedItemId=null;
+});
+document.addEventListener('touchstart',e=>{
+ const handle=e.target.closest('[data-drag-item]');if(!handle||packing)return;
+ touchDraggedItemId=handle.dataset.dragItem;touchDragActive=false;
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+ if(!touchDraggedItemId||!e.touches?.length)return;
+ const t=e.touches[0],target=document.elementFromPoint(t.clientX,t.clientY);
+ if(!target?.closest('[data-drop-zone]'))return;
+ touchDragActive=true;e.preventDefault();
+ document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));
+ const row=target.closest('[data-drop-item]');(row||target.closest('[data-drop-zone]')).classList.add('drop-target');
+},{passive:false});
+document.addEventListener('touchend',e=>{
+ if(!touchDraggedItemId)return;
+ if(touchDragActive&&e.changedTouches?.length){const t=e.changedTouches[0],target=document.elementFromPoint(t.clientX,t.clientY),row=target?.closest('[data-drop-item]'),dest=row||target?.closest('[data-drop-zone]');if(dest)applyItemDrop(touchDraggedItemId,dest,false);}
+ touchDraggedItemId=null;touchDragActive=false;document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));
+});
+document.addEventListener('touchcancel',()=>{touchDraggedItemId=null;touchDragActive=false;document.querySelectorAll('.drop-target').forEach(x=>x.classList.remove('drop-target'));});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.dataset.packed){const r=pack().items.find(x=>x.gearId===el.dataset.packed);if(r){r.packed=el.checked;save();}}
+ if(el.dataset.optional){const r=pack().items.find(x=>x.gearId===el.dataset.optional);if(r){r.optional=el.checked;save();renderPack();}}
+ if(el.dataset.qty){const r=pack().items.find(x=>x.gearId===el.dataset.qty);if(r){r.qty=normalQty(el.value);save();renderPack();}}
+ if(el.id==='importFull'&&el.files[0])importFile(el.files[0],async d=>{await restoreFullBackupData(d);});
+ if(el.id==='importGear'&&el.files[0])importFile(el.files[0],async d=>{
+  if(d.kind!=='pack-organizer-gear'||!Array.isArray(d.gear)||d.gear.some(g=>!g||typeof g.id!=='string'||!g.id||typeof g.name!=='string'||!Number.isFinite(Number(g.weight))||Number(g.weight)<0||!validType(g.type))||new Set(d.gear.map(g=>g.id)).size!==d.gear.length)throw 0;
+  const ids=new Set(d.gear.map(g=>g.id)),referenced=state.packs.flatMap(p=>p.items.map(x=>x.gearId)).filter(id=>!ids.has(id));
+  if(referenced.length){uiAlert('Cannot restore this gear list: some items are used in your backpacks. Restore matching backpack backups or remove those items first.');return}
+  if(!await uiConfirm('Replace your current gear list with '+d.gear.length+' items?'))return;
+  if(Array.isArray(d.kits))state.kits=cleanKits(d.kits);
+  state.gear=d.gear.map(g=>({...g,weight:Number(g.weight),note:String(g.note||''),type:g.type,category:typeof g.category==='string'?g.category.trim():'',kitId:state.kits.some(k=>k.id===g.kitId)?g.kitId:null}));
+  state.gearCategories=cleanNames(d.gearCategories);state.collapsedGearCategories=cleanNames(d.collapsedGearCategories);
+  if(!state.gearCategories.length)migrateGearCategories();
+  save();renderGear();renderBackups();uiAlert('Gear list restored.');
+ });
+ if(el.id==='importNewPack'&&el.files[0])importFile(el.files[0],async d=>{
+  if(d.kind!=='pack-organizer-backpack'||!d.backpack||!Array.isArray(d.backpack.items))throw 0;
+  const source=d.backpack;if(source.items.some(x=>!x||typeof x.gearId!=='string')||new Set(source.items.map(x=>x.gearId)).size!==source.items.length)throw 0;
+  const missing=source.items.filter(x=>!state.gear.some(g=>g.id===x.gearId));if(missing.length){uiAlert('Restore the matching gear list first. This backpack refers to '+missing.length+' gear item(s) not currently in your library.');return}
+  const categories=Array.isArray(source.categories)&&source.categories.length?source.categories.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()):[...CATS];if(!categories.length)categories.push('Uncategorized');
+  const restored={...source,id:state.packs.some(p=>p.id===source.id)?uid():(source.id||uid()),name:String(source.name||'Imported backpack').slice(0,80),categories,baseGoal:source.baseGoal??'',collapsedCategories:Array.isArray(source.collapsedCategories)?source.collapsedCategories:[],items:source.items.map(x=>({...x,qty:normalQty(x.qty),type:validType(x.type)?x.type:state.gear.find(g=>g.id===x.gearId).type,category:categories.includes(x.category)?x.category:categories[0],optional:!!x.optional,packed:!!x.packed}))};
+  state.packs.push(restored);save();renderBackups();uiAlert('Backpack imported.');
+ });
+ if(el.dataset.importPack&&el.files[0]){
+  const id=el.dataset.importPack;importFile(el.files[0],d=>{
+   if(d.kind!=='pack-organizer-backpack'||!d.backpack||!Array.isArray(d.backpack.items))throw 0;
+   const i=state.packs.findIndex(p=>p.id===id);if(i<0)throw 0;
+   const missing=d.backpack.items.filter(x=>!x||!state.gear.some(g=>g.id===x.gearId));if(missing.length){uiAlert('Cannot restore this backpack: '+missing.length+' gear item(s) are missing. Import the matching gear list first.');return}
+   const categories=Array.isArray(d.backpack.categories)&&d.backpack.categories.length?d.backpack.categories:[...CATS];
+   if(d.backpack.items.some(x=>!x||typeof x.gearId!=='string')||new Set(d.backpack.items.map(x=>x.gearId)).size!==d.backpack.items.length)throw 0;
+   const restored={...d.backpack,id,categories,baseGoal:d.backpack.baseGoal??'',collapsedCategories:Array.isArray(d.backpack.collapsedCategories)?d.backpack.collapsedCategories:[],items:d.backpack.items.map(x=>({...x,qty:normalQty(x.qty),type:validType(x.type)?x.type:state.gear.find(g=>g.id===x.gearId).type,category:categories.includes(x.category)?x.category:categories[0],optional:!!x.optional,packed:!!x.packed}))};
+   state.packs[i]=restored;save();renderBackups();uiAlert('Backpack restored.');
+  });
+ }
+});
+$('exportGear').onclick=()=>download({kind:'pack-organizer-gear',version:3,gearCategories:state.gearCategories,collapsedGearCategories:state.collapsedGearCategories,gear:state.gear,kits:state.kits},'gear-list.json');
+function makeFullBackup(){return {kind:'pack-organizer-full-backup',version:3,exportedAt:new Date().toISOString(),data:{gearCategories:state.gearCategories,collapsedGearCategories:state.collapsedGearCategories,gear:state.gear,kits:state.kits,packs:state.packs}};}
+$('exportFull').onclick=()=>download(makeFullBackup(),'pack-organizer-full-backup.json');
+$('copyFullBackup').onclick=async()=>{
+ const json=JSON.stringify(makeFullBackup(),null,2);$('fullBackupText').value=json;
+ try{await navigator.clipboard.writeText(json);await uiAlert('Full backup copied to the clipboard.');}
+ catch(e){$('fullBackupText').focus();$('fullBackupText').select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}if(ok)await uiAlert('Full backup copied to the clipboard.');else await uiAlert('The backup is in the text field. Select and copy it manually.');}
+};
+$('restorePastedBackup').onclick=async()=>{
+ const raw=$('fullBackupText').value.trim();if(!raw){await uiAlert('Paste a full backup JSON into the text field first.');return;}
+ try{await restoreFullBackupData(JSON.parse(raw));}catch(e){console.warn(e);await uiAlert('The pasted text is not a valid Pack Organizer full backup.');}
+};
+
+/* ---- Multi-select move (gear list and backpack contents) ---- */
+const sel={gear:{on:false,ids:new Set()},pack:{on:false,ids:new Set(),packId:null}};
+function selOptions(kind){
+ if(kind==='gear')return '<optgroup label="Category">'+state.gearCategories.map(c=>'<option value="c:'+esc(c)+'">'+esc(c)+'</option>').join('')+'</optgroup>'+(state.kits.length?'<optgroup label="Kit">'+state.kits.map(k=>'<option value="k:'+esc(k.id)+'">'+esc(k.name)+' ('+esc(k.category)+')</option>').join('')+'</optgroup>':'');
+ const p=pack();if(!p)return '';
+ const kits=state.kits.filter(k=>p.items.some(x=>x.kitId===k.id));
+ return '<optgroup label="Category">'+p.categories.map(c=>'<option value="c:'+esc(c)+'">'+esc(c)+'</option>').join('')+'</optgroup>'+(kits.length?'<optgroup label="Kit">'+kits.map(k=>'<option value="k:'+esc(k.id)+'">'+esc(k.name)+'</option>').join('')+'</optgroup>':'');
+}
+function syncSelectUi(kind){
+ const st=sel[kind],bar=$(kind+'SelectBar'),prev=$(kind+'SelDest').value;
+ bar.classList.toggle('hidden',!st.on);
+ $(kind==='gear'?'selectGear':'selectItems').textContent=st.on?'Done':'Select';
+ if(!st.on)return;
+ $(kind+'SelDest').innerHTML=selOptions(kind);
+ if(prev&&[...$(kind+'SelDest').options].some(o=>o.value===prev))$(kind+'SelDest').value=prev;
+ updateSelCount(kind);
+}
+function updateSelCount(kind){
+ const n=sel[kind].ids.size;$(kind+'SelCount').textContent=n+' selected';
+ bar_move(kind).disabled=!n;
+}
+const bar_move=kind=>document.querySelector('[data-sel-move="'+kind+'"]');
+function setSelecting(kind,on){
+ sel[kind].on=on;sel[kind].ids=new Set();
+ if(kind==='pack'){const p=pack();sel.pack.packId=p?p.id:null;renderPack();}else renderGear();
+}
+function moveSelected(kind){
+ const v=$(kind+'SelDest').value,i=v.indexOf(':'),type=v.slice(0,i),val=v.slice(i+1),ids=[...sel[kind].ids];
+ if(!ids.length||!v)return;
+ if(kind==='gear'){
+  ids.forEach(id=>{
+   const g=state.gear.find(x=>x.id===id);if(!g)return;
+   if(type==='k'){const k=state.kits.find(x=>x.id===val);if(!k)return;g.kitId=k.id;g.category=k.category;}
+   else{g.kitId=null;g.category=val;}
+  });
+  if(type==='k'){const k=state.kits.find(x=>x.id===val);if(k){k.collapsed=false;state.collapsedGearCategories=state.collapsedGearCategories.filter(c=>c!==k.category);}}
+  else state.collapsedGearCategories=state.collapsedGearCategories.filter(c=>c!==val);
+  sel.gear={on:false,ids:new Set()};save();renderGear();return;
+ }
+ const p=pack();if(!p)return;let skipped=0;
+ const kitCat=type==='k'?p.items.find(x=>x.kitId===val)?.category:null;
+ ids.forEach(id=>{
+  const it=p.items.find(x=>x.gearId===id);if(!it)return;
+  if(type==='k'){const g=state.gear.find(x=>x.id===id);if(!g||g.kitId!==val||!kitCat){skipped++;return;}it.kitId=val;it.category=kitCat;}
+  else{it.kitId=null;it.category=val;}
+ });
+ if(type==='k')p.collapsedKits=p.collapsedKits.filter(c=>c!==val);
+ else p.collapsedCategories=p.collapsedCategories.filter(c=>c!==val);
+ sel.pack={on:false,ids:new Set(),packId:p.id};save();renderPack();
+ if(skipped)uiAlert(skipped+' item(s) were not moved because they do not belong to that kit.');
+}
+document.addEventListener('change',e=>{
+ const c=e.target.closest?.('[data-sel-item],[data-sel-gear]');if(!c)return;
+ const kind=c.dataset.selGear?'gear':'pack',id=c.dataset.selGear||c.dataset.selItem;
+ if(c.checked)sel[kind].ids.add(id);else sel[kind].ids.delete(id);updateSelCount(kind);
+});
+
+/* ---- Kits ---- */
+let editingKit=null;
+function openKit(id){
+ editingKit=id||null;const k=state.kits.find(x=>x.id===id);
+ $('kitDialogTitle').textContent=k?'Edit kit':'New kit';$('kName').value=k?.name||'';$('kNote').value=k?.note||'';
+ $('kCategory').innerHTML=state.gearCategories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
+ $('kCategory').value=k?.category||(state.gearCategories.includes('Other')?'Other':state.gearCategories[0]);
+ $('deleteKit').classList.toggle('hidden',!k);$('kitDialog').showModal();
+}
+$('newKit').onclick=()=>openKit();
+$('gKit').onchange=syncGearKitCategory;
+$('kitForm').addEventListener('submit',async e=>{
+ if(e.submitter?.value==='cancel')return;
+ e.preventDefault();
+ const name=$('kName').value.trim();
+ if(!name){await uiAlert('Enter a name for this kit.');$('kName').focus();return;}
+ if(state.kits.some(k=>k.id!==editingKit&&k.name.toLowerCase()===name.toLowerCase())){await uiAlert('A kit with this name already exists.');$('kName').focus();return;}
+ const k=state.kits.find(x=>x.id===editingKit);
+ if(k){k.name=name;k.note=$('kNote').value.trim();k.category=$('kCategory').value;}
+ else state.kits.push({id:uid(),name,note:$('kNote').value.trim(),category:$('kCategory').value,collapsed:false});
+ save();$('kitDialog').close();renderGear();if(activePack&&!$('view-pack').classList.contains('hidden'))renderPack();
+});
+$('deleteKit').onclick=async()=>{
+ const k=state.kits.find(x=>x.id===editingKit);if(!k)return;
+ const n=state.gear.filter(g=>g.kitId===k.id).length;
+ if(!await uiConfirm('Delete kit "'+k.name+'"? Its '+n+' item(s) stay in your gear list and in any backpack, just no longer grouped.'))return;
+ state.kits=state.kits.filter(x=>x.id!==k.id);save();$('kitDialog').close();renderGear();
+};
+function kitHomeCategory(p){return p.categories.includes('Other')?'Other':p.categories[0];}
+function addKitItemsToPack(p,kit,ids,category){
+ ensureCategories(p);
+ const existing=p.items.find(x=>x.kitId===kit.id);
+ const cat=existing?existing.category:(p.categories.includes(category)?category:kitHomeCategory(p));
+ let added=0;
+ ids.forEach(id=>{
+  const g=state.gear.find(x=>x.id===id);
+  if(!g||g.kitId!==kit.id||p.items.some(x=>x.gearId===id))return;
+  p.items.push({gearId:id,qty:1,category:cat,type:g.type,optional:false,packed:false,kitId:kit.id});added++;
+ });
+ if(added&&!existing&&!p.collapsedKits.includes(kit.id))p.collapsedKits.push(kit.id);
+ return added;
+}
+function openAddKit(o={}){
+ if(!state.kits.length){uiAlert('Create a kit in the Gear list first.');return;}
+ if(!state.packs.length){uiAlert('Create a backpack first.');return;}
+ const kit=state.kits.find(k=>k.id===o.kitId),p=state.packs.find(x=>x.id===o.packId);
+ $('addKitSelect').innerHTML=state.kits.map(k=>'<option value="'+esc(k.id)+'">'+esc(k.name)+'</option>').join('');
+ $('addKitSelect').value=(kit||state.kits[0]).id;
+ $('addKitPackSelect').innerHTML=state.packs.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join('');
+ $('addKitPackSelect').value=(p||state.packs[0]).id;
+ $('addKitKitField').classList.toggle('hidden',!!kit);$('addKitPackField').classList.toggle('hidden',!!p);
+ $('addKitSub').textContent=[kit?'Kit: '+kit.name:'',p?'Backpack: '+p.name:''].filter(Boolean).join(' · ');
+ renderKitChecklist();$('addKitDialog').showModal();
+}
+function renderKitChecklist(){
+ const kit=state.kits.find(k=>k.id===$('addKitSelect').value),p=state.packs.find(x=>x.id===$('addKitPackSelect').value);
+ const cats=p?p.categories:[],existing=p&&kit?p.items.find(x=>x.kitId===kit.id):null;
+ const prev=$('addKitCategory').value;
+ $('addKitCategory').innerHTML=cats.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');
+ $('addKitCategory').value=existing?existing.category:(cats.includes(prev)&&prev?prev:(kit&&cats.includes(kit.category)?kit.category:(cats.includes('Other')?'Other':cats[0]||'')));
+ $('addKitCatField').classList.toggle('hidden',!!existing);
+ const items=kit?state.gear.filter(g=>g.kitId===kit.id):[];
+ $('addKitChecklist').innerHTML=items.length?items.map(g=>{
+  const ex=p?.items.find(x=>x.gearId===g.id);
+  return '<label class="kit-check"><input type="checkbox" data-kit-check="'+esc(g.id)+'" '+(ex?'disabled':'checked')+'><span class="kit-check-name">'+esc(g.name)+'</span><small>'+(ex?'already in backpack':weight(g.weight)+' · '+esc(g.type))+'</small></label>';
+ }).join(''):'<p class="note">This kit has no gear yet.</p>';
+ updateKitSummary();
+}
+function updateKitSummary(){
+ const boxes=[...$('addKitChecklist').querySelectorAll('input[data-kit-check]:checked')];
+ const total=boxes.reduce((sum,b)=>sum+(state.gear.find(g=>g.id===b.dataset.kitCheck)?.weight||0),0);
+ $('addKitSummary').textContent=boxes.length+' selected · '+weight(total);
+}
+$('addKitSelect').onchange=renderKitChecklist;$('addKitPackSelect').onchange=renderKitChecklist;
+$('addKitChecklist').addEventListener('change',updateKitSummary);
+$('closeAddKit').onclick=()=>$('addKitDialog').close();$('cancelAddKit').onclick=()=>$('addKitDialog').close();
+$('confirmAddKit').onclick=async()=>{
+ const kit=state.kits.find(k=>k.id===$('addKitSelect').value),p=state.packs.find(x=>x.id===$('addKitPackSelect').value);
+ const ids=[...$('addKitChecklist').querySelectorAll('input[data-kit-check]:checked')].map(b=>b.dataset.kitCheck);
+ if(!kit||!p)return;
+ if(!ids.length){await uiAlert('Select at least one item to add.');return;}
+ addKitItemsToPack(p,kit,ids,$('addKitCategory').value);save();$('addKitDialog').close();
+ if(activePack===p.id&&!$('view-pack').classList.contains('hidden'))renderPack();
+ if(!$('view-backpacks').classList.contains('hidden'))renderPacks();
+};
+let movingKit=null;
+$('closeMoveKit').onclick=()=>$('moveKitDialog').close();$('cancelMoveKit').onclick=()=>$('moveKitDialog').close();
+$('confirmMoveKit').onclick=()=>{
+ const p=pack();if(!p||!movingKit)return;const cat=$('moveKitCategory').value;
+ if(p.categories.includes(cat)){p.items.forEach(x=>{if(x.kitId===movingKit)x.category=cat;});p.collapsedCategories=p.collapsedCategories.filter(c=>c!==cat);save();}
+ $('moveKitDialog').close();renderPack();
+};
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('[data-edit-kit],[data-new-kit-gear],[data-add-kit-to],[data-collapse-kit-lib],[data-collapse-kit],[data-open-kit-dialog],[data-move-kit],[data-remove-kit],[data-sel-toggle],[data-sel-move],[data-sel-cancel],[data-gcat-rename],[data-gcat-collapse],[data-gcat-delete],[data-gcat-move]');
+ if(!b)return;
+ if(b.dataset.selToggle){const k=b.dataset.selToggle;setSelecting(k,!sel[k].on);return;}
+ if(b.dataset.selCancel){setSelecting(b.dataset.selCancel,false);return;}
+ if(b.dataset.selMove){moveSelected(b.dataset.selMove);return;}
+ if(b.dataset.removeKit){
+  const p=pack(),id=b.dataset.removeKit,n=p?p.items.filter(x=>x.kitId===id).length:0;
+  if(p&&await uiConfirm('Remove kit "'+kitName(id)+'" and its '+n+' item(s) from this backpack? Your gear list is not changed.')){p.items=p.items.filter(x=>x.kitId!==id);save();renderPack();}
+  return;
+ }
+ if(b.dataset.moveKit){const p=pack(),id=b.dataset.moveKit,it=p?.items.find(x=>x.kitId===id);if(p&&it){movingKit=id;$('moveKitSub').textContent='Kit: '+kitName(id);$('moveKitCategory').innerHTML=p.categories.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');$('moveKitCategory').value=it.category;$('moveKitDialog').showModal();}}
+ if(b.dataset.gcatCollapse){const c=b.dataset.gcatCollapse;state.collapsedGearCategories=state.collapsedGearCategories.includes(c)?state.collapsedGearCategories.filter(x=>x!==c):[...state.collapsedGearCategories,c];save();renderGear();}
+ if(b.dataset.gcatRename){
+  const old=b.dataset.gcatRename,n=await uiPrompt('Enter the new category name.',old,'Category name'),next=n?.trim();
+  if(next&&next!==old&&!state.gearCategories.some(c=>c.toLowerCase()===next.toLowerCase())){
+   state.gearCategories=state.gearCategories.map(c=>c===old?next:c);
+   state.gear.forEach(g=>{if(g.category===old)g.category=next;});state.kits.forEach(k=>{if(k.category===old)k.category=next;});
+   state.collapsedGearCategories=state.collapsedGearCategories.map(c=>c===old?next:c);save();renderGear();
+  }
+ }
+ if(b.dataset.gcatDelete){
+  const cat=b.dataset.gcatDelete;
+  if(!await uiConfirm('Delete category "'+cat+'"? Its gear and kits will move to Uncategorized.'))return;
+  const used=state.gear.some(g=>g.category===cat)||state.kits.some(k=>k.category===cat);
+  state.gearCategories=state.gearCategories.filter(c=>c!==cat);
+  if(used){if(!state.gearCategories.includes(UNCAT))state.gearCategories.push(UNCAT);state.gear.forEach(g=>{if(g.category===cat)g.category=UNCAT;});state.kits.forEach(k=>{if(k.category===cat)k.category=UNCAT;});}
+  save();renderGearCategoryManager();renderGear();
+ }
+ if(b.dataset.gcatMove){
+  const list=state.gearCategories,i=list.indexOf(b.dataset.gcatMove),t=i+(b.dataset.direction==='up'?-1:1);
+  if(i>=0&&t>=0&&t<list.length){const m=list.splice(i,1)[0];list.splice(t,0,m);save();renderGearCategoryManager();renderGear();}
+ }
+ if(b.dataset.editKit)openKit(b.dataset.editKit);
+ if(b.dataset.newKitGear)openGear(null,null,'',b.dataset.newKitGear);
+ if(b.dataset.addKitTo)openAddKit({kitId:b.dataset.addKitTo});
+ if(b.dataset.collapseKitLib){const k=state.kits.find(x=>x.id===b.dataset.collapseKitLib);if(k){k.collapsed=!k.collapsed;save();renderGear();}}
+ if(b.dataset.collapseKit){const p=pack(),id=b.dataset.collapseKit;if(p){p.collapsedKits=p.collapsedKits.includes(id)?p.collapsedKits.filter(x=>x!==id):[...p.collapsedKits,id];save();renderPack();}}
+ if(b.hasAttribute('data-open-kit-dialog')){const p=pack();if(p)openAddKit({kitId:b.dataset.openKitDialog||null,packId:p.id});}
+});
+/* gear page: drag gear into / out of kits */
+let draggedGearId=null,touchGearId=null,touchGearActive=false;
+const clearGearDrop=()=>document.querySelectorAll('#gearList .drop-target,#gearList .drop-before,#gearList .drop-after,#gearList .dragging').forEach(x=>x.classList.remove('drop-target','drop-before','drop-after','dragging'));
+function applyGearDrop(id,row,zone,after){
+ const g=state.gear.find(x=>x.id===id);if(!g||!zone)return;
+ if(row&&row.dataset.gearRow===id)return;
+ const kitId=zone.dataset.gzKit||null,cat=zone.dataset.gzCat;
+ if(kitId&&!state.kits.some(k=>k.id===kitId))return;
+ g.kitId=kitId;g.category=cat;
+ if(row){
+  state.gear.splice(state.gear.indexOf(g),1);
+  const to=state.gear.findIndex(x=>x.id===row.dataset.gearRow);
+  if(to<0)state.gear.push(g);else state.gear.splice(to+(after?1:0),0,g);
+ }
+ if(kitId){const k=state.kits.find(x=>x.id===kitId);if(k)k.collapsed=false;}
+ state.collapsedGearCategories=state.collapsedGearCategories.filter(c=>c!==cat);
+ save();renderGear();
+}
+document.addEventListener('dragstart',e=>{
+ const h=e.target.closest?.('[data-drag-gear]');if(!h)return;
+ draggedGearId=h.dataset.dragGear;e.dataTransfer?.setData('text/plain',draggedGearId);
+ if(e.dataTransfer)e.dataTransfer.effectAllowed='move';h.closest('.gear-row')?.classList.add('dragging');
+});
+document.addEventListener('dragend',()=>{draggedGearId=null;clearGearDrop();});
+document.addEventListener('dragover',e=>{
+ if(!draggedGearId)return;
+ const zone=e.target.closest?.('[data-gear-zone]');if(!zone)return;
+ e.preventDefault();clearGearDrop();
+ const row=e.target.closest('[data-gear-row]');
+ if(row&&row.dataset.gearRow!==draggedGearId){const r=row.getBoundingClientRect();row.classList.add(e.clientY>r.top+r.height/2?'drop-after':'drop-before');}
+ else zone.classList.add('drop-target');
+});
+document.addEventListener('drop',e=>{
+ if(!draggedGearId)return;
+ const zone=e.target.closest?.('[data-gear-zone]');if(!zone)return;
+ e.preventDefault();const row=e.target.closest('[data-gear-row]'),r=row?.getBoundingClientRect();
+ applyGearDrop(draggedGearId,row,zone,!!row&&e.clientY>r.top+r.height/2);draggedGearId=null;
+});
+document.addEventListener('touchstart',e=>{const h=e.target.closest?.('[data-drag-gear]');if(!h)return;touchGearId=h.dataset.dragGear;touchGearActive=false;},{passive:true});
+document.addEventListener('touchmove',e=>{
+ if(!touchGearId||!e.touches?.length)return;
+ const t=e.touches[0],target=document.elementFromPoint(t.clientX,t.clientY),zone=target?.closest('[data-gear-zone]');
+ if(!zone)return;touchGearActive=true;e.preventDefault();clearGearDrop();
+ const row=target.closest('[data-gear-row]');if(row&&row.dataset.gearRow!==touchGearId){const r=row.getBoundingClientRect();row.classList.add(t.clientY>r.top+r.height/2?'drop-after':'drop-before');}else zone.classList.add('drop-target');
+},{passive:false});
+document.addEventListener('touchend',e=>{
+ if(!touchGearId)return;
+ if(touchGearActive&&e.changedTouches?.length){const t=e.changedTouches[0],target=document.elementFromPoint(t.clientX,t.clientY),zone=target?.closest('[data-gear-zone]'),row=target?.closest('[data-gear-row]');if(zone){const r=row?.getBoundingClientRect();applyGearDrop(touchGearId,row,zone,!!row&&t.clientY>r.top+r.height/2);}}
+ touchGearId=null;touchGearActive=false;clearGearDrop();
+});
+document.addEventListener('touchcancel',()=>{touchGearId=null;touchGearActive=false;clearGearDrop();});
+
+/* ---- Print: one A4 sheet (two columns), shrink-to-fit, extra pages only for very long lists ---- */
+const PRINT={max:12.5,readable:8,floor:7,step:.25,limitMm:272};
+function buildPrintHtml(p){
+ ensureCategories(p);
+ const entries=activeEntries(p),included=entries.filter(x=>!x.optional);
+ const sum=t=>included.filter(x=>x.type===t).reduce((a,x)=>a+x.g.weight*x.qty,0);
+ const base=sum('base'),cons=sum('consumable'),worn=sum('worn');
+ const rowHtml=x=>'<div class="ps-row'+(x.optional?' ps-opt':'')+'"><span class="ps-box">'+(x.packed?'✓':'')+'</span><span class="ps-name">'+esc(x.g.name)+(x.type==='consumable'?'<i>C</i>':'')+(x.type==='worn'?'<i>W</i>':'')+(x.optional?'<i>opt</i>':'')+'</span><span class="ps-qty">'+(x.qty>1?'×'+x.qty:'')+'</span><span class="ps-w">'+(x.optional?'–':weight(x.g.weight*x.qty))+'</span></div>';
+ const secWeight=rows=>weight(rows.filter(x=>!x.optional).reduce((a,x)=>a+x.g.weight*x.qty,0));
+ let secs='';
+ p.categories.forEach(cat=>{
+  const all=entries.filter(x=>x.category===cat);if(!all.length)return;
+  const kits=state.kits.map(k=>{
+   const rows=all.filter(x=>x.kitId===k.id);if(!rows.length)return '';
+   return '<div class="ps-subkit"><h4><span>'+esc(k.name)+' <em>kit</em></span><b>'+secWeight(rows)+'</b></h4>'+(k.note?'<p class="ps-note">'+esc(k.note)+'</p>':'')+rows.map(rowHtml).join('')+'</div>';
+  }).join('');
+  secs+='<section class="ps-sec"><h3><span>'+esc(cat)+'</span><b>'+secWeight(all)+'</b></h3>'+all.filter(x=>!x.kitId).map(rowHtml).join('')+kits+'</section>';
+ });
+ const goal=p.baseGoal?' · base goal '+weight(Number(p.baseGoal)):'';
+ const metric=(v,l)=>'<div class="ps-m"><b>'+weight(v)+'</b><small>'+l+'</small></div>';
+ return '<div class="ps-page"><div class="ps-head"><h1>'+esc(p.name)+'</h1><div class="ps-meta">'+entries.length+' items · '+new Date().toLocaleDateString()+goal+'</div></div>'
+  +'<div class="ps-metrics">'+metric(base,'Base')+metric(cons,'Consumable')+metric(worn,'Worn')+metric(base+cons,'Pack weight')+metric(base+cons+worn,'Skin out')+'</div>'
+  +'<div class="ps-cols">'+secs+'</div></div>';
+}
+function fitPrint(root){
+ const page=root.querySelector('.ps-page'),cols=root.querySelector('.ps-cols'),limit=PRINT.limitMm*96/25.4;
+ const fit=min=>{for(let fs=PRINT.max;fs>=min-1e-6;fs-=PRINT.step){page.style.fontSize=fs+'pt';if(page.getBoundingClientRect().height<=limit)return fs;}return null;};
+ cols.classList.remove('two');let fs=fit(PRINT.readable);               /* 1 column, readable size */
+ if(fs!==null)return {fontPt:fs,twoColumns:false};
+ cols.classList.add('two');fs=fit(PRINT.floor);                          /* 2 columns, may go below 8pt to stay on one page */
+ if(fs!==null)return {fontPt:fs,twoColumns:true};
+ page.style.fontSize=PRINT.readable+'pt';return {fontPt:PRINT.readable,twoColumns:true}; /* very long: 8pt, extra pages */
+}
+$('printPack').onclick=async()=>{
+ const p=pack();if(!p)return;
+ if(!p.items.length){await uiAlert('This backpack is empty. Add some items before printing.');return;}
+ let root=$('printRoot');if(!root){root=document.createElement('div');root.id='printRoot';document.body.appendChild(root);}
+ root.innerHTML=buildPrintHtml(p);
+ root.classList.add('measuring');const fit=fitPrint(root);root.classList.remove('measuring');
+ root.dataset.fontPt=fit.fontPt;root.dataset.columns=fit.twoColumns?2:1;
+ const oldTitle=document.title;document.title=p.name;
+ try{window.print();}finally{document.title=oldTitle;}
+};
+const onDesktopChange=()=>{if(!$('view-pack').classList.contains('hidden'))renderPack();};
+if(desktopMQ.addEventListener)desktopMQ.addEventListener('change',onDesktopChange);else if(desktopMQ.addListener)desktopMQ.addListener(onDesktopChange);
+load();show('backpacks');
+})();
+</script></body></html>

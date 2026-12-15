@@ -2,7 +2,7 @@
 
 A small, local-first backpack planner adapted from FieldKit.
 
-Open the app at [`fieldkit/index.html`](fieldkit/index.html). The app uses browser `localStorage`; it does not have accounts, cloud sync or a backend.
+Open [`index.html`](index.html). The whole app is that one file. The app uses browser `localStorage`; it does not have accounts, cloud sync or a backend.
 
 ## Backpack workflow
 - Maintain one reusable gear list and multiple independent backpacks.
@@ -17,11 +17,23 @@ Open the app at [`fieldkit/index.html`](fieldkit/index.html). The app uses brows
 
 - **Duplicate** a backpack from its page to start a new trip from an existing list (packed checkboxes reset).
 - The backpack list shows `categories · items · weight` for each backpack.
-- **Kits** are named groups of gear (with a note and total weight) managed on the Gear list page. In a backpack a kit appears as a collapsible block and you can add the whole kit or only some of its items.
-- **Print** a backpack from its page: A4, two columns, auto-sized text, with extra pages only for very long lists.
+- **Gear categories:** the gear list is organised in categories (add, rename, reorder, collapse, delete) and kits sit inside them. Drag gear between categories and kits.
+- **Kits** are named groups of gear (with a note and total weight) created on the Gear list page. In a backpack a kit sits inside a category as a collapsible block (collapsed when first added). Add the whole kit or only some of its items, move it to another category, or drag an item out of it.
+- **Select** several items (gear list or backpack contents) and move them to a category or kit in one go. A kit in a backpack can be removed with its **Remove kit** button.
+- **Print** a backpack from its page: A4, one full-width column when it fits at 8 pt or larger, otherwise two columns (down to 7 pt), with extra pages only for very long lists. Use "Save as PDF" in the print dialog for a PDF.
 
 ## Backups
-Export/import the gear list, individual backpacks or a complete **full backup**. Full backups can be copied to the clipboard and restored from pasted JSON. Restoring a full backup replaces all app data stored in the browser.
+Export/import the gear list (with its categories and kits), individual backpacks or a complete **full backup** (backup version 3; versions 1 and 2 still restore). Full backups can be copied to the clipboard and restored from pasted JSON. Restoring a full backup replaces all app data stored in the browser.
 
 ## Hosting
-This is a static site. Enable GitHub Pages for the `main` branch with the repository root as the source; the root `index.html` redirects to the app.
+This is a static site. Enable GitHub Pages for the `main` branch with the repository root as the source; `index.html` is the app.
+
+## Files
+```
+index.html            the entire application (version in the application-version meta tag)
+manifest.webmanifest
+README.md
+CHANGELOG.md
+PRODUCT_SCOPE.md
+.gitignore
+```
