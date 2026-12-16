@@ -630,6 +630,38 @@ header{background:#080808ed;border-color:#292929}
 #gearList.selecting .gear-row .actions{display:none}
 #packContents.selecting .remove-item{visibility:hidden}
 #packContents .kit-remove{margin-left:auto}
+
+:root {
+  --kit-bg: #1b241e;
+  --kit-header: #29382e;
+  --kit-border: #4a604f;
+  --kit-text: #c0c9c1;
+}
+
+#packContents .kit-block,
+#gearList .kit-lib {
+  background: var(--kit-bg);
+  border-color: var(--kit-border);
+  border-left: 3px solid #547158;
+}
+
+#packContents .kit-block > .category-head,
+#gearList .kit-lib > .category-head {
+  background: var(--kit-header);
+}
+
+#packContents .kit-block .category-name,
+#gearList .kit-lib .category-name {
+  color: var(--kit-text);
+}
+
+.kit-tag {
+  color: var(--kit-text);
+  background: #36483a;
+  border-color: var(--kit-border);
+}
+
+
 </style></head>
 <body>
 <header><div class="shell"><div class="top"><div class="brand">Pack Organizer</div><div class="save" id="saveState">Saved on this device</div></div><nav><button class="tab active" data-view="backpacks">Backpacks</button><button class="tab" data-view="gear">Gear list</button><button class="tab" data-view="data">Backups</button></nav></div></header>
